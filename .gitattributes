@@ -1,0 +1,7 @@
+* text=auto eol=crlf
+
+*.bmp binary
+*.ico binary
+*.exe binary
+*.dll binary
+*.pdb binary
