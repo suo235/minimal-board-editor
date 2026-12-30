@@ -2704,9 +2704,7 @@ namespace mbe
 
 		public void Cut()
 		{
-            Point dummyPt;
-            if (Document.Copy(out dummyPt)) {
-				Document.Delete();
+            if (Document.Cut()) {
 				RedrawAll();
 			}
 		}

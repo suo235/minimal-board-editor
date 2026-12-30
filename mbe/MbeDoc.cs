@@ -1069,6 +1069,45 @@ namespace mbe
 		}
 
 		/// <summary>
+		/// 切り取り
+		/// </summary>
+		/// <returns>切り取りを行ったときtrue</returns>
+		/// <remarks>
+		/// 位置ロックされた部品は切り取らずに元の位置に残す。
+		/// </remarks>
+		public bool Cut()
+		{
+			if (!CanCopy()) return false;
+			LinkedList<MbeObj> lockedList = new LinkedList<MbeObj>();
+			LinkedListNode<MbeObj> node = tempList.First;
+			while (node != null) {
+				LinkedListNode<MbeObj> nextNode = node.Next;
+				if (IsPositionLocked(node.Value)) {
+					tempList.Remove(node);
+					lockedList.AddLast(node.Value);
+				}
+				node = nextNode;
+			}
+
+			Point ptLT;
+			if (tempList.Count == 0 || !Copy(out ptLT)) {
+				foreach (MbeObj obj in lockedList) {
+					tempList.AddLast(obj);
+				}
+				return false;
+			}
+
+			//ロックされた部品は、残りの図面要素の消去と同じ操作としてメインリストに戻す
+			foreach (MbeObj obj in lockedList) {
+				obj.AddCount = opCount;
+				obj.ClearAllSelectFlag();
+				mainList.AddLast(obj);
+			}
+			Delete();
+			return true;
+		}
+
+		/// <summary>
 		/// 消去
 		/// </summary>
 		public void Delete()
