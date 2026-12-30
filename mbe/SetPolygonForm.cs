@@ -1,4 +1,4 @@
-/****************************************************************************
+ï»¿/****************************************************************************
     Minimal Board Editor
     Copyright (C) 2007-2022 H.Okada Suigyodo
 *****************************************************************************/
@@ -66,7 +66,7 @@ namespace mbe
         }
 
         /// <summary>
-        /// ƒƒbƒVƒ…“h‚è‚Â‚Ô‚µƒsƒbƒ`‚Ìİ’è‚Ææ“¾
+        /// ãƒ¡ãƒƒã‚·ãƒ¥å¡—ã‚Šã¤ã¶ã—ãƒ”ãƒƒãƒã®è¨­å®šã¨å–å¾—
         /// </summary>
         public int MeshPitch
         {
@@ -249,7 +249,7 @@ namespace mbe
 
         private void LoadMyStandard()
         {
-            //MyStandard’l‚Ìƒ[ƒh
+            //MyStandardå€¤ã®ãƒ­ãƒ¼ãƒ‰
             string strMyStdInfo = Properties.Settings.Default.MyStandardPolygonString;
             MbeMyStd[] myStdInfoArray = MbeMyStd.LoadMyStdInfoArray(strMyStdInfo);
 

@@ -1,4 +1,4 @@
-/****************************************************************************
+ï»¿/****************************************************************************
     Minimal Board Editor
     Copyright (C) 2007-2022 H.Okada Suigyodo
 *****************************************************************************/
@@ -35,7 +35,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒ‰ƒCƒ“•‚Ìİ’è‚Ææ“¾ 
+		/// ãƒ©ã‚¤ãƒ³å¹…ã®è¨­å®šã¨å–å¾— 
 		/// </summary>
 		public int LineWidth
 		{
@@ -55,7 +55,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		public MbeObjLine()
 		{
@@ -71,7 +71,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒRƒs[ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ”ãƒ¼ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		/// <param name="mbeObjPin"></param>
 		public MbeObjLine(MbeObjLine mbeObjLine)
@@ -82,7 +82,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// —LŒø‚©‚Ç‚¤‚©‚ğ•Ô‚·
+		/// æœ‰åŠ¹ã‹ã©ã†ã‹ã‚’è¿”ã™
 		/// </summary>
 		/// <returns></returns>
 		public override bool IsValid()
@@ -92,7 +92,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// }–ÊƒIƒuƒWƒFƒNƒg‚²‚Æ‚ÌID’l‚ğ•Ô‚·
+		/// å›³é¢ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã”ã¨ã®IDå€¤ã‚’è¿”ã™
 		/// </summary>
 		public override MbeObjID Id()
 		{
@@ -100,7 +100,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒŒƒCƒ„[’l‚Ìæ“¾‚Æİ’è
+		/// ãƒ¬ã‚¤ãƒ¤ãƒ¼å€¤ã®å–å¾—ã¨è¨­å®š
 		/// </summary>
 		public override MbeLayer.LayerValue Layer
 		{
@@ -130,7 +130,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ”z’uw’è‰Â”\‚ÈƒŒƒCƒ„[
+		/// é…ç½®æŒ‡å®šå¯èƒ½ãªãƒ¬ã‚¤ãƒ¤ãƒ¼
 		/// </summary>
 		/// <returns></returns>
 		public static ulong SelectableLayer()
@@ -163,12 +163,12 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Mb3ƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ‚Ìƒƒ“ƒo[‚Ì‰ğß‚ğs‚¤
+		/// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿æ™‚ã®ãƒ¡ãƒ³ãƒãƒ¼ã®è§£é‡ˆã‚’è¡Œã†
 		/// </summary>
-		/// <param name="str1">•Ï”–¼‚Ü‚½‚Í"+"‚Ån‚Ü‚éƒuƒƒbƒNƒ^ƒO</param>
-		/// <param name="str2">•Ï”’l</param>
-		/// <param name="readCE3">ƒuƒƒbƒN“Ç‚İ‚İ‚Ég‚¤ReadCE3ƒNƒ‰ƒX</param>
-		/// <returns>³íI—¹‚ÉReadCE3.RdStatus.NoError‚ğ•Ô‚·</returns>
+		/// <param name="str1">å¤‰æ•°åã¾ãŸã¯"+"ã§å§‹ã¾ã‚‹ãƒ–ãƒ­ãƒƒã‚¯ã‚¿ã‚°</param>
+		/// <param name="str2">å¤‰æ•°å€¤</param>
+		/// <param name="readCE3">ãƒ–ãƒ­ãƒƒã‚¯èª­ã¿è¾¼ã¿æ™‚ã«ä½¿ã†ReadCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†æ™‚ã«ReadCE3.RdStatus.NoErrorã‚’è¿”ã™</returns>
 		public override ReadCE3.RdStatus RdMb3Member(string str1, string str2, ReadCE3 readCE3)
 		{
 			switch (str1) {
@@ -192,10 +192,10 @@ namespace mbe
 
 
 		/// <summary>
-		/// ‚±‚ÌƒNƒ‰ƒX‚ÌMb3ƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ
+		/// ã“ã®ã‚¯ãƒ©ã‚¹ã®Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿
 		/// </summary>
-		/// <param name="readCE3">“Ç‚İ‚İ‘ÎÛ‚ÌReadCE3ƒNƒ‰ƒX</param>
-		/// <returns>³íI—¹‚ÉReadCE3.RdStatus.NoError ‚ğ•Ô‚·</returns>
+		/// <param name="readCE3">èª­ã¿è¾¼ã¿å¯¾è±¡ã®ReadCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†æ™‚ã«ReadCE3.RdStatus.NoError ã‚’è¿”ã™</returns>
 		public override ReadCE3.RdStatus RdMb3(ReadCE3 readCE3)
 		{
 			string str1;
@@ -219,15 +219,15 @@ namespace mbe
 
 
 		/// <summary>
-		/// WriteCE3ƒNƒ‰ƒX‚Öƒƒ“ƒo[‚Ì‘‚«‚İ
+		/// WriteCE3ã‚¯ãƒ©ã‚¹ã¸ãƒ¡ãƒ³ãƒãƒ¼ã®æ›¸ãè¾¼ã¿
 		/// </summary>
-		/// <param name="writeCE3">‘‚«‚İ‘ÎÛWriteCE3ƒNƒ‰ƒX</param>
-		/// <param name="origin">‘‚«‚İ‚ÌŒ´“_</param>
-		/// <returns>³íI—¹‚Åtrue</returns>
+		/// <param name="writeCE3">æ›¸ãè¾¼ã¿å¯¾è±¡WriteCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <param name="origin">æ›¸ãè¾¼ã¿æ™‚ã®åŸç‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†ã§true</returns>
 		public override bool WrMb3Member(WriteCE3 writeCE3, Point origin)
 		{
-			//•Û‘¶‚ÍŒİŠ·«‚Ì‚½‚ß‚ÉLineStyle‚ÌBending2‚ğg‚í‚È‚¢B
-			//Bending2‚Ìƒ‰ƒCƒ“‚Ì‚Æ‚«‚Ín“_I“_‚ğ“ü‚ê‘Ö‚¦‚Ä•Û‘¶‚·‚éB
+			//ä¿å­˜æ™‚ã¯äº’æ›æ€§ã®ãŸã‚ã«LineStyleã®Bending2ã‚’ä½¿ã‚ãªã„ã€‚
+			//Bending2ã®ãƒ©ã‚¤ãƒ³ã®ã¨ãã¯å§‹ç‚¹çµ‚ç‚¹ã‚’å…¥ã‚Œæ›¿ãˆã¦ä¿å­˜ã™ã‚‹ã€‚
 
 			Point pt0 = this.GetPos(0);
 			Point pt1 = this.GetPos(1);
@@ -252,7 +252,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Mb3ƒtƒ@ƒCƒ‹‚Ö‚Ì‘‚«‚İ
+		/// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã¸ã®æ›¸ãè¾¼ã¿
 		/// </summary>
 		/// <param name="writeCE3"></param>
 		/// <returns></returns>
@@ -266,7 +266,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// •¡»‚ğs‚¤
+		/// è¤‡è£½ã‚’è¡Œã†
 		/// </summary>
 		/// <returns></returns>
 		public override MbeObj Duplicate()
@@ -277,14 +277,14 @@ namespace mbe
 
 
 		/// <summary>
-		/// ‘I‘ğ‚ğs‚¤
+		/// é¸æŠã‚’è¡Œã†
 		/// </summary>
 		/// <param name="rc"></param>
 		/// <param name="layerMask"></param>
 		/// <param name="pointMode"></param>
-		/// <returns>‘I‘ğ‘ÎÛ‚¾‚Á‚½‚Æ‚«‚Étrue‚ğ•Ô‚·</returns>
+		/// <returns>é¸æŠå¯¾è±¡ã ã£ãŸã¨ãã«trueã‚’è¿”ã™</returns>
 		/// <remarks>
-		/// ‘I‘ğ‘ÎÛ‚¾‚Á‚½ê‡‚É‚Í‘I‘ğƒtƒ‰ƒO‚ªƒZƒbƒg‚³‚ê‚éB
+		/// é¸æŠå¯¾è±¡ã ã£ãŸå ´åˆã«ã¯é¸æŠãƒ•ãƒ©ã‚°ãŒã‚»ãƒƒãƒˆã•ã‚Œã‚‹ã€‚
 		/// </remarks>
 		public override bool SelectIt(MbeRect rc, ulong layerMask, bool pointMode)
 		{
@@ -335,7 +335,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ConChk‚Ì‚½‚ß‚Ìí‚Ìæ“¾
+		/// ConChkã®ãŸã‚ã®ç¨®ã®å–å¾—
 		/// </summary>
 		/// <param name="rc"></param>
 		/// <param name="layerMask"></param>
@@ -352,7 +352,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// •ªŠ„‰Â”\‚©‚Ç‚¤‚©‚ğ•Ô‚·B
+		/// åˆ†å‰²å¯èƒ½ã‹ã©ã†ã‹ã‚’è¿”ã™ã€‚
 		/// </summary>
 		/// <param name="pt"></param>
 		/// <param name="visibleLayer"></param>
@@ -408,9 +408,9 @@ namespace mbe
         }
 
         ///// <summary>
-        ///// •ªŠ„Bü•ªŒnƒIƒuƒWƒFƒNƒg‚ÅˆÓ–¡‚ğ‚ÂB
+        ///// åˆ†å‰²ã€‚ç·šåˆ†ç³»ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã§æ„å‘³ã‚’æŒã¤ã€‚
         ///// </summary>
-        ///// <param name="lineIndex">•ªŠ„‰Â”\‚Èü‚ÌƒCƒ“ƒfƒbƒNƒXB’Pƒƒ‰ƒCƒ“‚È‚ç–³‹B</param>
+        ///// <param name="lineIndex">åˆ†å‰²å¯èƒ½ãªç·šã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã€‚å˜ç´”ãƒ©ã‚¤ãƒ³ãªã‚‰ç„¡è¦–ã€‚</param>
         ///// <param name="ptDivAt"></param>
         ///// <returns></returns>
         //public override bool DivideAtCenter(int lineIndex, out MbeObj newObj)
@@ -425,9 +425,9 @@ namespace mbe
         //}
 
 		/// <summary>
-		/// w’è“_‚Å•ªŠ„Bü•ªŒnƒIƒuƒWƒFƒNƒg‚ÅˆÓ–¡‚ğ‚ÂB
+		/// æŒ‡å®šç‚¹ã§åˆ†å‰²ã€‚ç·šåˆ†ç³»ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã§æ„å‘³ã‚’æŒã¤ã€‚
 		/// </summary>
-		/// <param name="lineIndex">•ªŠ„‰Â”\‚Èü‚ÌƒCƒ“ƒfƒbƒNƒXB’Pƒƒ‰ƒCƒ“‚È‚ç–³‹B</param>
+		/// <param name="lineIndex">åˆ†å‰²å¯èƒ½ãªç·šã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã€‚å˜ç´”ãƒ©ã‚¤ãƒ³ãªã‚‰ç„¡è¦–ã€‚</param>
 		/// <param name="ptDivAt"></param>
 		/// <returns></returns>
 		public override bool DivideAtPoint(int lineIndex, Point pt, out MbeObj newObj)
@@ -527,7 +527,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Ú‘±ƒ`ƒFƒbƒN‚ÌƒAƒNƒeƒBƒuó‘Ô‚Ìİ’è
+		/// æ¥ç¶šãƒã‚§ãƒƒã‚¯ã®ã‚¢ã‚¯ãƒ†ã‚£ãƒ–çŠ¶æ…‹ã®è¨­å®š
 		/// </summary>
 		public override void SetConnectCheck()
 		{
@@ -537,7 +537,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// •`‰æ
+		/// æç”»
 		/// </summary>
 		/// <param name="dp"></param>
 		public override void Draw(DrawParam dp)
@@ -549,13 +549,13 @@ namespace mbe
 			Point pt1 = this.GetPos(1);
 			Point ptVia;
 
-            //—¼’[“_‚ªˆê’v‚µ‚Ä‚¢‚½‚ç•`‰æ‚µ‚È‚¢BVersion 0.48.02 2009/04/24
+            //ä¸¡ç«¯ç‚¹ãŒä¸€è‡´ã—ã¦ã„ãŸã‚‰æç”»ã—ãªã„ã€‚Version 0.48.02 2009/04/24
             if (pt0.X == pt1.X && pt0.Y == pt1.Y) {
                 return;
             }
 
             bool bendMode = getPointVia(out ptVia);
-            //Ü‚ê‹È‚ª‚è“_‚ª’[“_‚Æˆê’v‚µ‚Ä‚¢‚½‚çAÜ‚ê‹È‚ª‚èü‚Å‚Í‚È‚¢‚ÆŒ©˜ô‚·BVersion 0.48.02 2009/04/24
+            //æŠ˜ã‚Œæ›²ãŒã‚Šç‚¹ãŒç«¯ç‚¹ã¨ä¸€è‡´ã—ã¦ã„ãŸã‚‰ã€æŠ˜ã‚Œæ›²ãŒã‚Šç·šã§ã¯ãªã„ã¨è¦‹åšã™ã€‚Version 0.48.02 2009/04/24
             if (bendMode) {
                 if ((pt0.X == ptVia.X && pt0.Y == ptVia.Y) || (pt1.X == ptVia.X && pt1.Y == ptVia.Y)) {
                     bendMode = false;
@@ -573,11 +573,11 @@ namespace mbe
 			Pen pen;
 
 
-			//•`‰æ•‚Ìİ’è
+			//æç”»å¹…ã®è¨­å®š
 			w = (int)(LineWidth / dp.scale) | 1;
 
 			if (dp.mode == MbeDrawMode.Print) {
-                if ((dp.option & (uint)MbeDrawOption.PrintColor) != 0) {    //ƒJƒ‰[ˆóü
+                if ((dp.option & (uint)MbeDrawOption.PrintColor) != 0) {    //ã‚«ãƒ©ãƒ¼å°åˆ·
                     uint nColor;
                     switch (dp.layer) {
                         case MbeLayer.LayerValue.PLC:
@@ -675,13 +675,13 @@ namespace mbe
 			pen.StartCap = LineCap.Round;
 			pen.EndCap = LineCap.Round;
 			if (!bendMode) {
-                //Version 0.48.02 ”ñí‚É’Z‚¢ƒ‰ƒCƒ“ƒf[ƒ^‚Ì•`‰æ‚ªÁ‚¦‚È‚¢‚æ‚¤‚É‚·‚é
-                //DrawLine()‚ğ’¼Úg‚í‚¸‚ÉAƒƒ“ƒo[‚ÌDrawLineData()‚ğŒÄ‚Ô
+                //Version 0.48.02 éå¸¸ã«çŸ­ã„ãƒ©ã‚¤ãƒ³ãƒ‡ãƒ¼ã‚¿ã®æç”»ãŒæ¶ˆãˆãªã„ã‚ˆã†ã«ã™ã‚‹
+                //DrawLine()ã‚’ç›´æ¥ä½¿ã‚ãšã«ã€ãƒ¡ãƒ³ãƒãƒ¼ã®DrawLineData()ã‚’å‘¼ã¶
                 //dp.g.DrawLine(pen, pt0, pt1);
                 DrawLineData(dp.g,pen, pt0, pt1);
 			} else {
-                //Version 0.48.02 ”ñí‚É’Z‚¢ƒ‰ƒCƒ“ƒf[ƒ^‚Ì•`‰æ‚ªÁ‚¦‚È‚¢‚æ‚¤‚É‚·‚é
-                //DrawLine()‚ğ’¼Úg‚í‚¸‚ÉAƒƒ“ƒo[‚ÌDrawLineData()‚ğŒÄ‚Ô
+                //Version 0.48.02 éå¸¸ã«çŸ­ã„ãƒ©ã‚¤ãƒ³ãƒ‡ãƒ¼ã‚¿ã®æç”»ãŒæ¶ˆãˆãªã„ã‚ˆã†ã«ã™ã‚‹
+                //DrawLine()ã‚’ç›´æ¥ä½¿ã‚ãšã«ã€ãƒ¡ãƒ³ãƒãƒ¼ã®DrawLineData()ã‚’å‘¼ã¶
                 //dp.g.DrawLine(pen, pt0, ptVia);
                 //dp.g.DrawLine(pen, ptVia, pt1);
                 DrawLineData(dp.g, pen, pt0, ptVia);
@@ -698,13 +698,13 @@ namespace mbe
 		}
 
 
-        //Version 0.48.02 ”ñí‚É’Z‚¢ƒ‰ƒCƒ“ƒf[ƒ^‚Ì•`‰æ‚ªÁ‚¦‚È‚¢‚æ‚¤‚É‚·‚é
-        //ÀÛ‚É‚Í’·‚³‚ª‚ ‚é‚Ì‚ÉA’Z‚¢‚¹‚¢‚Å•`‰æÀ•W‚É•ÏŠ·‚µ‚½Œ‹‰ÊA’·‚³‚ªƒ[ƒ‚É‚È‚Á‚½‚à‚Ì‚à•`‰æ‚ğ‹­§‚·‚éB
+        //Version 0.48.02 éå¸¸ã«çŸ­ã„ãƒ©ã‚¤ãƒ³ãƒ‡ãƒ¼ã‚¿ã®æç”»ãŒæ¶ˆãˆãªã„ã‚ˆã†ã«ã™ã‚‹
+        //å®Ÿéš›ã«ã¯é•·ã•ãŒã‚ã‚‹ã®ã«ã€çŸ­ã„ã›ã„ã§æç”»åº§æ¨™ã«å¤‰æ›ã—ãŸçµæœã€é•·ã•ãŒã‚¼ãƒ­ã«ãªã£ãŸã‚‚ã®ã‚‚æç”»ã‚’å¼·åˆ¶ã™ã‚‹ã€‚
         private void DrawLineData(Graphics g,Pen pen, Point p0, Point p1)
         {
             if (p0.X == p1.X && p0.Y == p1.Y) {
-                //’·‚³‚É1‚ğ‘«‚µ‚ÄA®”ˆø”‚ÌDrawLine()‚ğŒÄ‚ñ‚¾‚çA‰¡’·‚É‚È‚é‚±‚Æ‚ª‚ ‚Á‚½B
-                //‚·‚Á‚«‚è‚µ‚È‚¢‚ªAfloatˆø”‚ÌDrawLine()‚É‚µ‚ÄA’·‚³‚ğ0.5‚É‚µ‚½B
+                //é•·ã•ã«1ã‚’è¶³ã—ã¦ã€æ•´æ•°å¼•æ•°ã®DrawLine()ã‚’å‘¼ã‚“ã ã‚‰ã€æ¨ªé•·ã«ãªã‚‹ã“ã¨ãŒã‚ã£ãŸã€‚
+                //ã™ã£ãã‚Šã—ãªã„ãŒã€floatå¼•æ•°ã®DrawLine()ã«ã—ã¦ã€é•·ã•ã‚’0.5ã«ã—ãŸã€‚
                 g.DrawLine(pen, (float)(p0.X), (float)(p0.Y), (float)(p1.X)+(float)0.5, (float)(p1.Y));
             }
             g.DrawLine(pen, p0, p1);
@@ -712,13 +712,13 @@ namespace mbe
 
 		
 		/// <summary>
-		/// ƒ|ƒŠƒSƒ“‚Ì‚½‚ß‚Ì—ÖŠsƒf[ƒ^‚ğ¶¬‚·‚éB
+		/// ãƒãƒªã‚´ãƒ³ã®ãŸã‚ã®è¼ªéƒ­ãƒ‡ãƒ¼ã‚¿ã‚’ç”Ÿæˆã™ã‚‹ã€‚
 		/// </summary>
 		/// <param name="outlineList"></param>
 		/// <param name="param"></param>
 		/// <remarks>
-        /// ‚±‚±‚Å¶¬‚·‚é—ÖŠsƒf[ƒ^‚Í“à‘¤‚Éd‚È‚Á‚Ä‚¢‚Ä‚à—Ç‚¢‚à‚Ì‚Æ‚·‚é
-        /// 2009/01/01 ƒ‰ƒCƒ“ƒAƒEƒgƒ‰ƒCƒ“‚Ì’[“_ƒLƒƒƒbƒvÈ—ª‚ğ~‚ß‚éBí‚É’[“_ƒLƒƒƒbƒv¶¬
+        /// ã“ã“ã§ç”Ÿæˆã™ã‚‹è¼ªéƒ­ãƒ‡ãƒ¼ã‚¿ã¯å†…å´ã«é‡ãªã£ã¦ã„ã¦ã‚‚è‰¯ã„ã‚‚ã®ã¨ã™ã‚‹
+        /// 2009/01/01 ãƒ©ã‚¤ãƒ³ã‚¢ã‚¦ãƒˆãƒ©ã‚¤ãƒ³ã®ç«¯ç‚¹ã‚­ãƒ£ãƒƒãƒ—çœç•¥ã‚’æ­¢ã‚ã‚‹ã€‚å¸¸ã«ç«¯ç‚¹ã‚­ãƒ£ãƒƒãƒ—ç”Ÿæˆ
         /// </remarks>
 		public override void GenerateOutlineData(LinkedList<MbeGapChkObjLine> outlineList, GenOutlineParam param)
 		{
@@ -770,7 +770,7 @@ namespace mbe
 				bool revBeginEnd;
 				Util.LineOutlineData(pt[i], pt[i + 1], distance, out ptOutline, out revBeginEnd);
 
-				//2022/05/26 ‚±‚±‚©‚ç ƒ‰ƒCƒ“ƒf[ƒ^‚ÌƒLƒƒƒbƒv‚Ìíœ‚ğƒXƒLƒbƒv
+				//2022/05/26 ã“ã“ã‹ã‚‰ ãƒ©ã‚¤ãƒ³ãƒ‡ãƒ¼ã‚¿ã®ã‚­ãƒ£ãƒƒãƒ—ã®å‰Šé™¤ã‚’ã‚¹ã‚­ãƒƒãƒ—
 				/*
 				bool p0Nocap = false;
                 bool p1Nocap = false;
@@ -798,7 +798,7 @@ namespace mbe
                     }
                 }
 				*/
-				//2022/05/26 ‚±‚±‚Ü‚Å ƒ‰ƒCƒ“ƒf[ƒ^‚ÌƒLƒƒƒbƒv‚Ìíœ‚ğƒXƒLƒbƒv
+				//2022/05/26 ã“ã“ã¾ã§ ãƒ©ã‚¤ãƒ³ãƒ‡ãƒ¼ã‚¿ã®ã‚­ãƒ£ãƒƒãƒ—ã®å‰Šé™¤ã‚’ã‚¹ã‚­ãƒƒãƒ—
 				
 
 
@@ -810,7 +810,7 @@ namespace mbe
 						j2 = 0;
 					}
 
-					//•s—v‚È‚Æ‚«‚Íƒ‰ƒCƒ“ƒLƒƒƒbƒv‚ğ¶¬‚µ‚È‚¢
+					//ä¸è¦ãªã¨ãã¯ãƒ©ã‚¤ãƒ³ã‚­ãƒ£ãƒƒãƒ—ã‚’ç”Ÿæˆã—ãªã„
                     //if (bendMode) {
                     //    if (p0Nocap && i == 0) {
                     //        if (j >= 5 && j <= 7) continue;
@@ -819,7 +819,7 @@ namespace mbe
                     //        if (j >= 1 && j <= 3) continue;
                     //    }
                     //} else {
-					//2022/05/26 ‚±‚±‚©‚ç ƒ‰ƒCƒ“ƒf[ƒ^‚ÌƒLƒƒƒbƒv‚Ìíœ‚ğƒXƒLƒbƒv
+					//2022/05/26 ã“ã“ã‹ã‚‰ ãƒ©ã‚¤ãƒ³ãƒ‡ãƒ¼ã‚¿ã®ã‚­ãƒ£ãƒƒãƒ—ã®å‰Šé™¤ã‚’ã‚¹ã‚­ãƒƒãƒ—
 						//if (p0Nocap) {
 						//	//System.Diagnostics.Debug.WriteLine("Skip begin cap");
 						//	if (j >= 5 && j <= 7) continue;
@@ -828,7 +828,7 @@ namespace mbe
 						//	//System.Diagnostics.Debug.WriteLine("Skip end cap");
 						//	if (j >= 1 && j <= 3) continue;
 						//}
-					//2022/05/26 ‚±‚±‚Ü‚Å ƒ‰ƒCƒ“ƒf[ƒ^‚ÌƒLƒƒƒbƒv‚Ìíœ‚ğƒXƒLƒbƒv
+					//2022/05/26 ã“ã“ã¾ã§ ãƒ©ã‚¤ãƒ³ãƒ‡ãƒ¼ã‚¿ã®ã‚­ãƒ£ãƒƒãƒ—ã®å‰Šé™¤ã‚’ã‚¹ã‚­ãƒƒãƒ—
 					
                     //}
 
@@ -844,7 +844,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// CAMƒf[ƒ^‚Ì¶¬ 
+		/// CAMãƒ‡ãƒ¼ã‚¿ã®ç”Ÿæˆ 
 		/// </summary>
 		/// <param name="camOut"></param>
 		public override void GenerateCamData(CamOut camOut)

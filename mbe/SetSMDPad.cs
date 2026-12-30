@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -123,11 +123,11 @@ namespace mbe
 
 
 
-		private int landWidth; //ƒ‰ƒ“ƒh‚Ì•
+		private int landWidth; //ãƒ©ãƒ³ãƒ‰ã®å¹…
 
-		private int landHeight; //ƒ‰ƒ“ƒh‚Ì‚‚³
+		private int landHeight; //ãƒ©ãƒ³ãƒ‰ã®é«˜ã•
 
-		private MbeObjPin.PadShape shape; //Œ`ó
+		private MbeObjPin.PadShape shape; //å½¢çŠ¶
 
 		private string pinNumber;
 
@@ -229,7 +229,7 @@ namespace mbe
 
         private void LoadMyStandard()
         {
-            //MyStandard’l‚Ìƒ[ƒh
+            //MyStandardå€¤ã®ãƒ­ãƒ¼ãƒ‰
             string strMyStdInfo = Properties.Settings.Default.MyStandardPadString;
             MbeMyStd[] myStdInfoArray = MbeMyStd.LoadMyStdInfoArray(strMyStdInfo);
 

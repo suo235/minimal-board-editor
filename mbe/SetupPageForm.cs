@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -79,8 +79,8 @@ namespace mbe
             textBoxHeader.Text = headerText;
             textBoxHeader.Enabled = printHeader;
 
-            //¶‰E”½“]ˆóüİ’è‚ÍAprintCurrentView‚Ì‚Æ‚«‚¾‚¯—LŒø
-            //printCurrentView‚Å‚Í‚È‚¢‚Æ‚«‚ÍAƒy[ƒWİ’è‚Å‚Ì¶‰E”½“]‚ª—LŒø‚É‚È‚éB
+            //å·¦å³åè»¢å°åˆ·è¨­å®šã¯ã€printCurrentViewã®ã¨ãã ã‘æœ‰åŠ¹
+            //printCurrentViewã§ã¯ãªã„ã¨ãã¯ã€ãƒšãƒ¼ã‚¸è¨­å®šã§ã®å·¦å³åè»¢ãŒæœ‰åŠ¹ã«ãªã‚‹ã€‚
             if (!printCurrentView) {
                 printMirror = false;
             }

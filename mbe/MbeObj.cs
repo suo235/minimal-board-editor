@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Drawing;
 using System.Collections.Generic;
 using System.Text;
@@ -42,13 +42,13 @@ namespace mbe
 		public double scale;
 		public MbeLayer.LayerValue layer;
 		public MbeDrawMode mode;
-        public uint option;                // 2008/09/19’Ç‰Á
-		public ulong visibleLayer;	    // 2008/02/26’Ç‰Á
+        public uint option;                // 2008/09/19è¿½åŠ 
+		public ulong visibleLayer;	    // 2008/02/26è¿½åŠ 
 	}
 
 
 	/// <summary>
-	/// MbeObj‚Ìí—Ş‚²‚Æ‚ÌID
+	/// MbeObjã®ç¨®é¡ã”ã¨ã®ID
 	/// </summary>
 	public enum MbeObjID
 	{
@@ -73,14 +73,14 @@ namespace mbe
 		protected int addCount;
 
 		/// <summary>
-		/// íœ‚µ‚½‚Æ‚«‚Ì‘€ìƒJƒEƒ“ƒg‚ğ•Û‚·‚é
+		/// å‰Šé™¤ã—ãŸã¨ãã®æ“ä½œã‚«ã‚¦ãƒ³ãƒˆã‚’ä¿æŒã™ã‚‹
 		/// </summary>
 		/// <remarks>
-		/// íœ‘O‚Í•‰‚Ì”B
-		/// íœ‘O‚Ì’Êí‚Ì’l‚Í -1BNetì¬‚âDRC‚Åˆê“I‚É‘¼‚Ì•‰’l‚ğ—^‚¦‚é‚±‚Æ‚ª‚ ‚éB
-		/// íœ‚·‚é‚ÆA0ˆÈã‚Ì‘€ìƒJƒEƒ“ƒg‚ğ•Û‚·‚éB
-		/// MainList‚ÌƒXƒLƒƒƒ“‚È‚Ç‚ÅAíœ‚¸‚İ‚©‚Ç‚¤‚©‚ğ”»’è‚·‚é‚Ì‚ÍA0ˆÈã‚©”Û‚©‚Ås‚¤B
-		/// -1‚ÆÆ‡‚µ‚È‚¢B
+		/// å‰Šé™¤å‰ã¯è² ã®æ•°ã€‚
+		/// å‰Šé™¤å‰ã®é€šå¸¸ã®å€¤ã¯ -1ã€‚Netä½œæˆã‚„DRCã§ä¸€æ™‚çš„ã«ä»–ã®è² å€¤ã‚’ä¸ãˆã‚‹ã“ã¨ãŒã‚ã‚‹ã€‚
+		/// å‰Šé™¤ã™ã‚‹ã¨ã€0ä»¥ä¸Šã®æ“ä½œã‚«ã‚¦ãƒ³ãƒˆã‚’ä¿æŒã™ã‚‹ã€‚
+		/// MainListã®ã‚¹ã‚­ãƒ£ãƒ³ãªã©ã§ã€å‰Šé™¤ãšã¿ã‹ã©ã†ã‹ã‚’åˆ¤å®šã™ã‚‹ã®ã¯ã€0ä»¥ä¸Šã‹å¦ã‹ã§è¡Œã†ã€‚
+		/// -1ã¨ç…§åˆã—ãªã„ã€‚
 		/// </remarks>
 		protected int deleteCount;
 
@@ -99,12 +99,12 @@ namespace mbe
 		protected bool connectionCheckActive;
 
 		/// <summary>
-		/// ˆê“I‚ÈƒvƒƒpƒeƒB—p•¶š—ñ
+		/// ä¸€æ™‚çš„ãªãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ç”¨æ–‡å­—åˆ—
 		/// </summary>
 		/// <remarks>
-		/// ƒtƒ@ƒCƒ‹•Û‘¶‚Ì‘ÎÛ‚Æ‚µ‚È‚¢
-		/// —p“r
-		/// ENetì¬ADRC‚ÌÛ‚É•”•i‚©‚ç’Šo‚µ‚½ƒsƒ“‚É•”•i–¼‚ğ•Û‚³‚¹‚é
+		/// ãƒ•ã‚¡ã‚¤ãƒ«ä¿å­˜ã®å¯¾è±¡ã¨ã—ãªã„
+		/// ç”¨é€”
+		/// ãƒ»Netä½œæˆã€DRCã®éš›ã«éƒ¨å“ã‹ã‚‰æŠ½å‡ºã—ãŸãƒ”ãƒ³ã«éƒ¨å“åã‚’ä¿æŒã•ã›ã‚‹
 		/// </remarks>
 		protected string strTempProp;
 
@@ -112,7 +112,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		protected  MbeObj()
 		{
@@ -126,7 +126,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒRƒs[ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ”ãƒ¼ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		/// <param name="mbeObj"></param>
 		protected  MbeObj(MbeObj mbeObj)
@@ -148,10 +148,10 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// “¯‚¶êŠ‚É“¯‚¶ƒIƒuƒWƒFƒNƒg‚ªd‚È‚é‚Ì‚ğ–h‚®
+		/// åŒã˜å ´æ‰€ã«åŒã˜ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãŒé‡ãªã‚‹ã®ã‚’é˜²ã
 		/// </summary>
 		/// <param name="obj"></param>
-		/// <returns>”äŠr‘ÎÛ‚Æd‚È‚ç‚È‚¢‚Æ‚«‚Étrue</returns>
+		/// <returns>æ¯”è¼ƒå¯¾è±¡ã¨é‡ãªã‚‰ãªã„ã¨ãã«true</returns>
 		public virtual bool CheckRejectOverlay(MbeObj obj)
 		{
 			if (Id() != obj.Id()) return false;
@@ -164,11 +164,11 @@ namespace mbe
 
 
 		/// <summary>
-		/// MBE‚Ìƒf[ƒ^‚É’Ç‰Á‚µ‚½‚Æ‚«‚Ìì‹ÆƒJƒEƒ“ƒg‚Ìæ“¾‚Æİ’è
+		/// MBEã®ãƒ‡ãƒ¼ã‚¿ã«è¿½åŠ ã—ãŸã¨ãã®ä½œæ¥­ã‚«ã‚¦ãƒ³ãƒˆã®å–å¾—ã¨è¨­å®š
 		/// </summary>
 		/// <remarks>
-		/// æ“¾’l‚Ì-1‚Í–¢İ’èB
-		/// İ’è‚Í³‚Ì’l‚Ì‚İ‰Â”\B
+		/// å–å¾—å€¤ã®-1ã¯æœªè¨­å®šã€‚
+		/// è¨­å®šã¯æ­£ã®å€¤ã®ã¿å¯èƒ½ã€‚
 		/// </remarks>
 		public int AddCount
 		{
@@ -184,11 +184,11 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// MBE‚Ìƒf[ƒ^‚©‚çíœ‚µ‚½‚Æ‚«‚Ìì‹ÆƒJƒEƒ“ƒg‚Ìæ“¾‚Æİ’è
+		/// MBEã®ãƒ‡ãƒ¼ã‚¿ã‹ã‚‰å‰Šé™¤ã—ãŸã¨ãã®ä½œæ¥­ã‚«ã‚¦ãƒ³ãƒˆã®å–å¾—ã¨è¨­å®š
 		/// </summary>
 		/// <remarks>
-		/// æ“¾’l‚Ì-1‚Í–¢İ’èB
-		/// İ’è‚Í³‚Ì’l‚Ì‚İ‰Â”\B
+		/// å–å¾—å€¤ã®-1ã¯æœªè¨­å®šã€‚
+		/// è¨­å®šã¯æ­£ã®å€¤ã®ã¿å¯èƒ½ã€‚
 		/// </remarks>
 		public int DeleteCount
 		{
@@ -203,7 +203,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// MBE‚Ìƒf[ƒ^‚©‚çíœ‚µ‚½‚Æ‚«‚Ìì‹ÆƒJƒEƒ“ƒg‚ğ–¢İ’è‚É–ß‚·
+		/// MBEã®ãƒ‡ãƒ¼ã‚¿ã‹ã‚‰å‰Šé™¤ã—ãŸã¨ãã®ä½œæ¥­ã‚«ã‚¦ãƒ³ãƒˆã‚’æœªè¨­å®šã«æˆ»ã™
 		/// </summary>
 		public void ClearDeleteCount()
 		{
@@ -211,7 +211,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒŒƒCƒ„[’l‚Ìæ“¾‚Æİ’è
+		/// ãƒ¬ã‚¤ãƒ¤ãƒ¼å€¤ã®å–å¾—ã¨è¨­å®š
 		/// </summary>
 		public virtual MbeLayer.LayerValue Layer
 		{
@@ -235,7 +235,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// •\¦‚³‚ê‚é‚×‚«ƒŒƒCƒ„[
+		/// è¡¨ç¤ºã•ã‚Œã‚‹ã¹ããƒ¬ã‚¤ãƒ¤ãƒ¼
 		/// </summary>
 		/// <returns></returns>
 		public virtual ulong ShouldBeVisibleLayer()
@@ -286,7 +286,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// w’è‚µ‚½ƒCƒ“ƒfƒbƒNƒX‚ÌˆÊ’u‚Ìİ’è
+		/// æŒ‡å®šã—ãŸã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®ä½ç½®ã®è¨­å®š
 		/// </summary>
 		/// <param name="pos"></param>
 		/// <param name="index"></param>
@@ -298,7 +298,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// w’è‚µ‚½ƒCƒ“ƒfƒbƒNƒX‚ÌXˆÊ’u‚Ìİ’è
+		/// æŒ‡å®šã—ãŸã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®Xä½ç½®ã®è¨­å®š
 		/// </summary>
 		/// <param name="pos"></param>
 		/// <param name="index"></param>
@@ -310,7 +310,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// w’è‚µ‚½ƒCƒ“ƒfƒbƒNƒX‚ÌYˆÊ’u‚Ìİ’è
+		/// æŒ‡å®šã—ãŸã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®Yä½ç½®ã®è¨­å®š
 		/// </summary>
 		/// <param name="pos"></param>
 		/// <param name="index"></param>
@@ -322,7 +322,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// w’è‚µ‚½ƒCƒ“ƒfƒbƒNƒX‚ÌˆÊ’u‚Ìæ“¾
+		/// æŒ‡å®šã—ãŸã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®ä½ç½®ã®å–å¾—
 		/// </summary>
 		/// <param name="pos"></param>
 		/// <param name="index"></param>
@@ -340,10 +340,10 @@ namespace mbe
 
 
 		/// <summary>
-		/// ˆÚ“®
+		/// ç§»å‹•
 		/// </summary>
-		/// <param name="selectedOnly">‘I‘ğƒtƒ‰ƒO‚ª—§‚Á‚Ä‚¢‚é‚à‚Ì‚¾‚¯ˆÚ“®‚·‚éê‡‚Ítrue</param>
-		/// <param name="offset">ˆÚ“®—Ê</param>
+		/// <param name="selectedOnly">é¸æŠãƒ•ãƒ©ã‚°ãŒç«‹ã£ã¦ã„ã‚‹ã‚‚ã®ã ã‘ç§»å‹•ã™ã‚‹å ´åˆã¯true</param>
+		/// <param name="offset">ç§»å‹•é‡</param>
 		public virtual void Move(bool selectedOnly, Point offset, Point ptAbs, bool moveSingle)
 		{
 			for (int i = 0; i < posCount; i++) {
@@ -354,7 +354,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‰ñ“]
+		/// å›è»¢
 		/// </summary>
 		/// <param name="selectedOnly"></param>
 		/// <param name="ptCenter"></param>
@@ -388,7 +388,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// w’è‚µ‚½ƒCƒ“ƒfƒbƒNƒX‚ÌˆÊ’u‚Ì‘I‘ğƒtƒ‰ƒO‚Ìæ“¾
+		/// æŒ‡å®šã—ãŸã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®ä½ç½®ã®é¸æŠãƒ•ãƒ©ã‚°ã®å–å¾—
 		/// </summary>
 		/// <param name="pos"></param>
 		/// <param name="index"></param>
@@ -400,7 +400,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‘S‚Ä‚Ì‘I‘ğƒtƒ‰ƒO‚ÌƒZƒbƒg
+		/// å…¨ã¦ã®é¸æŠãƒ•ãƒ©ã‚°ã®ã‚»ãƒƒãƒˆ
 		/// </summary>
 		public virtual void SetAllSelectFlag()
 		{
@@ -410,7 +410,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‘S‚Ä‚Ì‘I‘ğƒtƒ‰ƒO‚ÌƒNƒŠƒA
+		/// å…¨ã¦ã®é¸æŠãƒ•ãƒ©ã‚°ã®ã‚¯ãƒªã‚¢
 		/// </summary>
 		public virtual void ClearAllSelectFlag()
 		{
@@ -420,9 +420,9 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‘I‘ğ‚³‚ê‚Ä‚¢‚é‚©‚Ç‚¤‚©‚Ì”»’è
+		/// é¸æŠã•ã‚Œã¦ã„ã‚‹ã‹ã©ã†ã‹ã®åˆ¤å®š
 		/// </summary>
-		/// <returns>‘I‘ğ‚³‚ê‚Ä‚¢‚é‚Æ‚«true‚ğ•Ô‚·</returns>
+		/// <returns>é¸æŠã•ã‚Œã¦ã„ã‚‹ã¨ãtrueã‚’è¿”ã™</returns>
 		public virtual bool IsSelected()
 		{
 			for (int i = 0; i < posCount; i++) {
@@ -432,7 +432,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// M†–¼‚Ìİ’è‚Ææ“¾
+		/// ä¿¡å·åã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public string SigName
 		{
@@ -447,7 +447,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// —LŒø‚©‚Ç‚¤‚©‚ğ•Ô‚·
+		/// æœ‰åŠ¹ã‹ã©ã†ã‹ã‚’è¿”ã™
 		/// </summary>
 		/// <returns></returns>
 		public virtual bool IsValid()
@@ -457,22 +457,22 @@ namespace mbe
 
 
 		/// <summary>
-		/// }–ÊƒIƒuƒWƒFƒNƒg‚²‚Æ‚ÌID’l‚ğ•Ô‚·
+		/// å›³é¢ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã”ã¨ã®IDå€¤ã‚’è¿”ã™
 		/// </summary>
 		public abstract MbeObjID Id();
 
 		/// <summary>
-		/// CAMƒf[ƒ^‚Ì¶¬ 
+		/// CAMãƒ‡ãƒ¼ã‚¿ã®ç”Ÿæˆ 
 		/// </summary>
 		/// <param name="camOut"></param>
 		public abstract void GenerateCamData(CamOut camOut);
 
 		/// <summary>
-		/// ƒ|ƒŠƒSƒ“‚Ì‚½‚ß‚Ì—ÖŠsƒf[ƒ^‚ğ¶¬‚·‚éB
+		/// ãƒãƒªã‚´ãƒ³ã®ãŸã‚ã®è¼ªéƒ­ãƒ‡ãƒ¼ã‚¿ã‚’ç”Ÿæˆã™ã‚‹ã€‚
 		/// </summary>
 		/// <param name="outlineList"></param>
 		/// <param name="param"></param>
-		/// <remarks>‚±‚±‚Å¶¬‚·‚é—ÖŠsƒf[ƒ^‚Í“à‘¤‚Éd‚È‚Á‚Ä‚¢‚Ä‚à—Ç‚¢‚à‚Ì‚Æ‚·‚é</remarks>
+		/// <remarks>ã“ã“ã§ç”Ÿæˆã™ã‚‹è¼ªéƒ­ãƒ‡ãƒ¼ã‚¿ã¯å†…å´ã«é‡ãªã£ã¦ã„ã¦ã‚‚è‰¯ã„ã‚‚ã®ã¨ã™ã‚‹</remarks>
 		public virtual void GenerateOutlineData(LinkedList<MbeGapChkObjLine> outlineList, GenOutlineParam param)
 		{
 		}
@@ -484,12 +484,12 @@ namespace mbe
 
 
 		/// <summary>
-		/// Mb3ƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ‚Ìƒƒ“ƒo[‚Ì‰ğß‚ğs‚¤
+		/// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿æ™‚ã®ãƒ¡ãƒ³ãƒãƒ¼ã®è§£é‡ˆã‚’è¡Œã†
 		/// </summary>
-		/// <param name="str1">•Ï”–¼‚Ü‚½‚Í"+"‚Ån‚Ü‚éƒuƒƒbƒNƒ^ƒO</param>
-		/// <param name="str2">•Ï”’l</param>
-		/// <param name="readCE3">ƒuƒƒbƒN“Ç‚İ‚İ‚Ég‚¤ReadCE3ƒNƒ‰ƒX</param>
-		/// <returns>³íI—¹‚ÉReadCE3.RdStatus.NoError‚ğ•Ô‚·</returns>
+		/// <param name="str1">å¤‰æ•°åã¾ãŸã¯"+"ã§å§‹ã¾ã‚‹ãƒ–ãƒ­ãƒƒã‚¯ã‚¿ã‚°</param>
+		/// <param name="str2">å¤‰æ•°å€¤</param>
+		/// <param name="readCE3">ãƒ–ãƒ­ãƒƒã‚¯èª­ã¿è¾¼ã¿æ™‚ã«ä½¿ã†ReadCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†æ™‚ã«ReadCE3.RdStatus.NoErrorã‚’è¿”ã™</returns>
 		public virtual ReadCE3.RdStatus RdMb3Member(string str1, string str2, ReadCE3 readCE3)
 		{
 			//ReadCE3.RdStatus result = ReadCE3.RdStatus.NoError;
@@ -533,14 +533,14 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‚±‚ÌƒNƒ‰ƒX‚ÌMb3ƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ
+		/// ã“ã®ã‚¯ãƒ©ã‚¹ã®Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿
 		/// </summary>
-		/// <param name="readCE3">“Ç‚İ‚İ‘ÎÛ‚ÌReadCE3ƒNƒ‰ƒX</param>
-		/// <returns>³íI—¹‚ÉReadCE3.RdStatus.NoError‚ğ•Ô‚·</returns>
+		/// <param name="readCE3">èª­ã¿è¾¼ã¿å¯¾è±¡ã®ReadCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†æ™‚ã«ReadCE3.RdStatus.NoErrorã‚’è¿”ã™</returns>
 		public abstract ReadCE3.RdStatus RdMb3(ReadCE3 readCE3);
 
 		/// <summary>
-		/// Mb3ƒtƒ@ƒCƒ‹‚Öƒƒ“ƒo[‚Ì‘‚«‚İ
+		/// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã¸ãƒ¡ãƒ³ãƒãƒ¼ã®æ›¸ãè¾¼ã¿
 		/// </summary>
 		/// <param name="writeCE3"></param>
 		/// <returns></returns>
@@ -556,27 +556,27 @@ namespace mbe
 		}
 		
 		/// <summary>
-		/// Mb3ƒtƒ@ƒCƒ‹‚Ö‚Ì‘‚«‚İ
+		/// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã¸ã®æ›¸ãè¾¼ã¿
 		/// </summary>
 		/// <param name="writeCE3"></param>
 		/// <returns></returns>
 		public abstract bool WrMb3(WriteCE3 writeCE3,Point origin);
 
 		/// <summary>
-		/// •¡»‚ğs‚¤
+		/// è¤‡è£½ã‚’è¡Œã†
 		/// </summary>
 		/// <returns></returns>
 		public abstract MbeObj Duplicate();
 
 		/// <summary>
-		/// ‘I‘ğ‚ğs‚¤
+		/// é¸æŠã‚’è¡Œã†
 		/// </summary>
 		/// <param name="rc"></param>
 		/// <param name="layerMask"></param>
 		/// <param name="pointMode"></param>
-		/// <returns>‘I‘ğ‘ÎÛ‚¾‚Á‚½‚Æ‚«‚Étrue‚ğ•Ô‚·</returns>
+		/// <returns>é¸æŠå¯¾è±¡ã ã£ãŸã¨ãã«trueã‚’è¿”ã™</returns>
 		/// <remarks>
-		/// ‘I‘ğ‘ÎÛ‚¾‚Á‚½ê‡‚É‚Í‘I‘ğƒtƒ‰ƒO‚ªƒZƒbƒg‚³‚ê‚éB
+		/// é¸æŠå¯¾è±¡ã ã£ãŸå ´åˆã«ã¯é¸æŠãƒ•ãƒ©ã‚°ãŒã‚»ãƒƒãƒˆã•ã‚Œã‚‹ã€‚
 		/// </remarks>
 		public virtual bool SelectIt(MbeRect rc, ulong layerMask, bool pointMode)
 		{
@@ -595,7 +595,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ConChk‚Ì‚½‚ß‚Ìí‚Ìæ“¾
+		/// ConChkã®ãŸã‚ã®ç¨®ã®å–å¾—
 		/// </summary>
 		/// <param name="rc"></param>
 		/// <param name="layerMask"></param>
@@ -606,13 +606,13 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ü•ª‚É“_‚ª‹ß‚¢‚©‚Ç‚¤‚©‚Ìƒ`ƒFƒbƒN
+		/// ç·šåˆ†ã«ç‚¹ãŒè¿‘ã„ã‹ã©ã†ã‹ã®ãƒã‚§ãƒƒã‚¯
 		/// </summary>
-		/// <param name="lineEnd1">ü•ª‚Ì’[“_1</param>
-		/// <param name="lineEnd2">ü•ª‚Ì’[“_2</param>
-		/// <param name="pt">•ªŠ„‰Â”\‚©–â‚¢‡‚í‚¹‚é“_À•W</param>
-		/// <param name="threshold">…•½‚’¼‚Ì‹——£è‡’l</param>
-		/// <param name="ptDivAt">•ªŠ„“_</param>
+		/// <param name="lineEnd1">ç·šåˆ†ã®ç«¯ç‚¹1</param>
+		/// <param name="lineEnd2">ç·šåˆ†ã®ç«¯ç‚¹2</param>
+		/// <param name="pt">åˆ†å‰²å¯èƒ½ã‹å•ã„åˆã‚ã›ã‚‹ç‚¹åº§æ¨™</param>
+		/// <param name="threshold">æ°´å¹³å‚ç›´ã®è·é›¢é–¾å€¤</param>
+		/// <param name="ptDivAt">åˆ†å‰²ç‚¹</param>
 		/// <returns></returns>
 		public static bool IsNearLine(Point lineEnd1, Point lineEnd2, Point pt, int threshold, out Point ptDivAt)
 		{
@@ -623,7 +623,7 @@ namespace mbe
 			int y2 = lineEnd2.Y;
 			int xp = pt.X;
 			int yp = pt.Y;
-			if (x1 == x2) {			// ü•ª‚Í‚’¼
+			if (x1 == x2) {			// ç·šåˆ†ã¯å‚ç›´
 				if (y1 < y2) {
 					if (yp <= y1 || y2 <= yp) return false;
 				} else {
@@ -632,7 +632,7 @@ namespace mbe
 				if (Math.Abs(xp - x1) > threshold) return false;
 				ptDivAt = new Point(x1, yp);
 				return true;
-			} else if (y1 == y2) {	// ü•ª‚Í…•½
+			} else if (y1 == y2) {	// ç·šåˆ†ã¯æ°´å¹³
 				if (x1 < x2) {
 					if (xp <= x1 || x2 <= xp) return false;
 				} else {
@@ -662,11 +662,11 @@ namespace mbe
 
 
 		/// <summary>
-		/// •ªŠ„‰Â”\‚©‚Ç‚¤‚©‚ğ•Ô‚·Bü•ªŒnƒIƒuƒWƒFƒNƒg‚ÅˆÓ–¡‚ğ‚ÂB
+		/// åˆ†å‰²å¯èƒ½ã‹ã©ã†ã‹ã‚’è¿”ã™ã€‚ç·šåˆ†ç³»ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã§æ„å‘³ã‚’æŒã¤ã€‚
 		/// </summary>
-		/// <param name="pt">–â‚¢‡‚í‚¹‚é“_</param>
-		/// <param name="lineIndex">•ªŠ„‰Â”\‚Èü‚ÌƒCƒ“ƒfƒbƒNƒXB’Pƒƒ‰ƒCƒ“‚È‚çí‚É0</param>
-		/// <param name="ptDivAt">•ªŠ„‚·‚éƒ|ƒCƒ“ƒg</param>
+		/// <param name="pt">å•ã„åˆã‚ã›ã‚‹ç‚¹</param>
+		/// <param name="lineIndex">åˆ†å‰²å¯èƒ½ãªç·šã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã€‚å˜ç´”ãƒ©ã‚¤ãƒ³ãªã‚‰å¸¸ã«0</param>
+		/// <param name="ptDivAt">åˆ†å‰²ã™ã‚‹ãƒã‚¤ãƒ³ãƒˆ</param>
 		/// <returns></returns>
 		public virtual bool CanDivide(Point pt,ulong visibleLayer,int threshold, out int lineIndex, out Point ptDivAt)
 		{
@@ -676,9 +676,9 @@ namespace mbe
 		}
 
         ///// <summary>
-        ///// ’†‰›‚Å•ªŠ„Bü•ªŒnƒIƒuƒWƒFƒNƒg‚ÅˆÓ–¡‚ğ‚ÂB
+        ///// ä¸­å¤®ã§åˆ†å‰²ã€‚ç·šåˆ†ç³»ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã§æ„å‘³ã‚’æŒã¤ã€‚
         ///// </summary>
-        ///// <param name="lineIndex">•ªŠ„‰Â”\‚Èü‚ÌƒCƒ“ƒfƒbƒNƒXB’Pƒƒ‰ƒCƒ“‚È‚ç–³‹B</param>
+        ///// <param name="lineIndex">åˆ†å‰²å¯èƒ½ãªç·šã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã€‚å˜ç´”ãƒ©ã‚¤ãƒ³ãªã‚‰ç„¡è¦–ã€‚</param>
         ///// <param name="ptDivAt"></param>
         ///// <returns></returns>
         //public virtual bool DivideAtCenter(int lineIndex, out MbeObj newObj)
@@ -688,9 +688,9 @@ namespace mbe
         //}
 
 		/// <summary>
-		/// w’è“_‚Å•ªŠ„Bü•ªŒnƒIƒuƒWƒFƒNƒg‚ÅˆÓ–¡‚ğ‚ÂB
+		/// æŒ‡å®šç‚¹ã§åˆ†å‰²ã€‚ç·šåˆ†ç³»ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã§æ„å‘³ã‚’æŒã¤ã€‚
 		/// </summary>
-		/// <param name="lineIndex">•ªŠ„‰Â”\‚Èü‚ÌƒCƒ“ƒfƒbƒNƒXB’Pƒƒ‰ƒCƒ“‚È‚ç–³‹B</param>
+		/// <param name="lineIndex">åˆ†å‰²å¯èƒ½ãªç·šã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã€‚å˜ç´”ãƒ©ã‚¤ãƒ³ãªã‚‰ç„¡è¦–ã€‚</param>
 		/// <param name="ptDivAt"></param>
 		/// <returns></returns>
 		public virtual bool DivideAtPoint(int lineIndex,Point pt, out MbeObj newObj)
@@ -702,14 +702,14 @@ namespace mbe
 
 
 		/// <summary>
-		/// }–Ê—v‘f‚ÌÀ•W‚ğ•`‰æÀ•W‚É•ÏŠ·‚·‚é
+		/// å›³é¢è¦ç´ ã®åº§æ¨™ã‚’æç”»åº§æ¨™ã«å¤‰æ›ã™ã‚‹
 		/// </summary>
-		/// <param name="point">}–Ê—v‘f‚ÌÀ•W</param>
-		/// <param name="scale">k¬—¦</param>
-		/// <returns>•`‰æÀ•W</returns>
+		/// <param name="point">å›³é¢è¦ç´ ã®åº§æ¨™</param>
+		/// <param name="scale">ç¸®å°ç‡</param>
+		/// <returns>æç”»åº§æ¨™</returns>
 		/// <remarks>
-		/// MbeView‚ÌRealToDraw‚Æ“¯“™‹@”\
-		/// •`‰æÀ•W‚ÍA}–ÊŒ´“_‚ğ(0,0)‚Æ‚·‚éB
+		/// MbeViewã®RealToDrawã¨åŒç­‰æ©Ÿèƒ½
+		/// æç”»åº§æ¨™ã¯ã€å›³é¢åŸç‚¹ã‚’(0,0)ã¨ã™ã‚‹ã€‚
 		/// </remarks>
 		public static Point ToDrawDim(Point point, double scale)
 		{
@@ -722,13 +722,13 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// •`‰æ(abstract ƒƒ\ƒbƒh)
+		/// æç”»(abstract ãƒ¡ã‚½ãƒƒãƒ‰)
 		/// </summary>
 		/// <param name="dp"></param>
 		public abstract void Draw(DrawParam dp);
 
 		/// <summary>
-		/// ƒXƒiƒbƒvƒ}[ƒN‚Ì•`‰æİ’è
+		/// ã‚¹ãƒŠãƒƒãƒ—ãƒãƒ¼ã‚¯ã®æç”»è¨­å®š
 		/// </summary>
 		//public static bool DrawSnapMarkFlag
 		//{
@@ -742,7 +742,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒsƒ“”Ô†‚Ì•`‰æİ’è
+		/// ãƒ”ãƒ³ç•ªå·ã®æç”»è¨­å®š
 		/// </summary>
 		public static bool DrawPinNumFlag
 		{
@@ -752,7 +752,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒXƒiƒbƒvƒ}[ƒN‚Ì•`‰æ
+		/// ã‚¹ãƒŠãƒƒãƒ—ãƒãƒ¼ã‚¯ã®æç”»
 		/// </summary>
 		/// <param name="g"></param>
 		/// <param name="pt"></param>
@@ -776,7 +776,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒ^[ƒQƒbƒgƒ}[ƒN‚Ì•`‰æ
+		/// ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãƒãƒ¼ã‚¯ã®æç”»
 		/// </summary>
 		/// <param name="g"></param>
 		/// <param name="pt"></param>
@@ -802,7 +802,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// Ú‘±ƒ`ƒFƒbƒN‚ÅƒAƒNƒeƒBƒu‚É‚È‚Á‚Ä‚¢‚é‚©‚Ç‚¤‚©‚ğ•Ô‚·
+		/// æ¥ç¶šãƒã‚§ãƒƒã‚¯ã§ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã«ãªã£ã¦ã„ã‚‹ã‹ã©ã†ã‹ã‚’è¿”ã™
 		/// </summary>
 		public bool ConnectionCheckActive
 		{
@@ -811,16 +811,16 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Ú‘±ƒ`ƒFƒbƒN‚ÌƒAƒNƒeƒBƒuó‘Ô‚Ìİ’è
+		/// æ¥ç¶šãƒã‚§ãƒƒã‚¯ã®ã‚¢ã‚¯ãƒ†ã‚£ãƒ–çŠ¶æ…‹ã®è¨­å®š
 		/// </summary>
-		/// <remarks>”h¶ƒNƒ‰ƒX‚ÅÄ’è‹`‚µ‚È‚¢ŒÀ‚èƒAƒNƒeƒBƒu‚É‚Å‚«‚È‚¢</remarks>
+		/// <remarks>æ´¾ç”Ÿã‚¯ãƒ©ã‚¹ã§å†å®šç¾©ã—ãªã„é™ã‚Šã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã«ã§ããªã„</remarks>
 		public virtual void SetConnectCheck()
 		{
 			connectionCheckActive = false;
 		}
 
 		/// <summary>
-		/// Ú‘±ƒ`ƒFƒbƒN‚ÌƒAƒNƒeƒBƒuó‘Ô‚ÌƒNƒŠƒA
+		/// æ¥ç¶šãƒã‚§ãƒƒã‚¯ã®ã‚¢ã‚¯ãƒ†ã‚£ãƒ–çŠ¶æ…‹ã®ã‚¯ãƒªã‚¢
 		/// </summary>
 		public virtual void ClearConnectCheck()
 		{
@@ -835,7 +835,7 @@ namespace mbe
 
 
         /// <summary>
-        /// •`‰æ”ÍˆÍ‚ğ“¾‚é
+        /// æç”»ç¯„å›²ã‚’å¾—ã‚‹
         /// </summary>
         /// <returns></returns>
         public virtual MbeRect OccupationRect()
@@ -850,7 +850,7 @@ namespace mbe
         }
 
         /// <summary>
-        /// ƒZƒ“ƒ^[ƒ|ƒ“ƒ`ƒ‚[ƒh‚Ì‚Æ‚«‚ÌƒhƒŠƒ‹Œa‚ğŒˆ‚ß‚é
+        /// ã‚»ãƒ³ã‚¿ãƒ¼ãƒãƒ³ãƒãƒ¢ãƒ¼ãƒ‰ã®ã¨ãã®ãƒ‰ãƒªãƒ«å¾„ã‚’æ±ºã‚ã‚‹
         /// </summary>
         public static int PrintCenterPunchModeDiameter(int drill)
         {
@@ -867,7 +867,7 @@ namespace mbe
 	{
 		
 		/// <summary>
-		/// ReadCE3‚ÌƒXƒgƒŠ[ƒ€‚©‚çAstartWord‚Ån‚Ü‚éMbeObj‚ğ“Ç‚İæ‚é
+		/// ReadCE3ã®ã‚¹ãƒˆãƒªãƒ¼ãƒ ã‹ã‚‰ã€startWordã§å§‹ã¾ã‚‹MbeObjã‚’èª­ã¿å–ã‚‹
 		/// </summary>
 		/// <param name="readMb3"></param>
 		/// <param name="startWord"></param>

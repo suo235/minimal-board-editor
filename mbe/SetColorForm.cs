@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -14,7 +14,7 @@ namespace mbe
 		private const int COLOR_SAMPLE_WIDTH = 16;
 
 		/// <summary>
-		/// Fİ’è‚ª•Ï‚í‚Á‚½‚Æ‚«‚Ì’Ê’mƒfƒŠƒQ[ƒg
+		/// è‰²è¨­å®šãŒå¤‰ã‚ã£ãŸã¨ãã®é€šçŸ¥ãƒ‡ãƒªã‚²ãƒ¼ãƒˆ
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -22,7 +22,7 @@ namespace mbe
         public delegate void ColorChangeHandler();
 
 		/// <summary>
-		/// ‘I‘ğƒŒƒCƒ„[î•ñ‚ª•Ï‚í‚Á‚½‚Æ‚«‚Ì’Ê’mƒnƒ“ƒhƒ‰
+		/// é¸æŠãƒ¬ã‚¤ãƒ¤ãƒ¼æƒ…å ±ãŒå¤‰ã‚ã£ãŸã¨ãã®é€šçŸ¥ãƒãƒ³ãƒ‰ãƒ©
 		/// </summary>
 		public event ColorChangeHandler ColorChange;
 
@@ -48,11 +48,11 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒtƒH[ƒ€‚ªƒ[ƒh‚³‚ê‚½‚Æ‚«‚Ìƒnƒ“ƒhƒ‰
+		/// ãƒ•ã‚©ãƒ¼ãƒ ãŒãƒ­ãƒ¼ãƒ‰ã•ã‚ŒãŸã¨ãã®ãƒãƒ³ãƒ‰ãƒ©
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
-		/// <remarks>ƒŠƒXƒgƒ{ƒbƒNƒX‚É•¶š—ñ‚ğ“o˜^</remarks>
+		/// <remarks>ãƒªã‚¹ãƒˆãƒœãƒƒã‚¯ã‚¹ã«æ–‡å­—åˆ—ã‚’ç™»éŒ²</remarks>
 		private void FormLoad(object sender, EventArgs e)
 		{
 			int layerCount = MbeLayer.valueTable.Length;
@@ -73,7 +73,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒI[ƒi[ƒhƒƒEƒŠƒXƒgƒ{ƒbƒNƒX‚Ì•`‰æ
+		/// ã‚ªãƒ¼ãƒŠãƒ¼ãƒ‰ãƒ­ã‚¦ãƒªã‚¹ãƒˆãƒœãƒƒã‚¯ã‚¹ã®æç”»
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -127,7 +127,7 @@ namespace mbe
 		}
 
         /// <summary>
-        /// ƒI[ƒi[ƒhƒƒEƒŠƒXƒgƒ{ƒbƒNƒX‚Ì•`‰æ
+        /// ã‚ªãƒ¼ãƒŠãƒ¼ãƒ‰ãƒ­ã‚¦ãƒªã‚¹ãƒˆãƒœãƒƒã‚¯ã‚¹ã®æç”»
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
@@ -169,7 +169,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒŠƒXƒgƒ{ƒbƒNƒX‚ªƒNƒŠƒbƒN‚³‚ê‚½‚Æ‚«‚Ìƒnƒ“ƒhƒ‰
+		/// ãƒªã‚¹ãƒˆãƒœãƒƒã‚¯ã‚¹ãŒã‚¯ãƒªãƒƒã‚¯ã•ã‚ŒãŸã¨ãã®ãƒãƒ³ãƒ‰ãƒ©
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -179,8 +179,8 @@ namespace mbe
 
 			if(listBoxColorDisplay.SelectedIndex<=-1)return;
 
-			int index = listBoxColorDisplay.SelectedIndex;	//ƒŒƒCƒ„[‚ÌƒCƒ“ƒfƒbƒNƒX
-			int index2 = index - MbeLayer.valueTable.Length;	//ƒŒƒCƒ„[ˆÈŠO‚ÌƒCƒ“ƒfƒbƒNƒX
+			int index = listBoxColorDisplay.SelectedIndex;	//ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+			int index2 = index - MbeLayer.valueTable.Length;	//ãƒ¬ã‚¤ãƒ¤ãƒ¼ä»¥å¤–ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
 
 			uint nCol = 0;
 			if (index < MbeLayer.valueTable.Length) {
@@ -257,7 +257,7 @@ namespace mbe
 		}
 
         /// <summary>
-        /// ˆóü—pFƒŠƒXƒgƒ{ƒbƒNƒX‚ªƒNƒŠƒbƒN‚³‚ê‚½‚Æ‚«‚Ìƒnƒ“ƒhƒ‰
+        /// å°åˆ·ç”¨è‰²ãƒªã‚¹ãƒˆãƒœãƒƒã‚¯ã‚¹ãŒã‚¯ãƒªãƒƒã‚¯ã•ã‚ŒãŸã¨ãã®ãƒãƒ³ãƒ‰ãƒ©
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
@@ -265,7 +265,7 @@ namespace mbe
         {
             if (listBoxColorPrint.SelectedIndex <= -1) return;
 
-            int index = listBoxColorPrint.SelectedIndex;	//ƒŒƒCƒ„[‚ÌƒCƒ“ƒfƒbƒNƒX
+            int index = listBoxColorPrint.SelectedIndex;	//ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
 
             uint nCol = 0;
             if (index < MbeLayer.valueTable.Length) {

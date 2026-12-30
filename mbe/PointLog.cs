@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Drawing;
@@ -9,12 +9,12 @@ namespace mbe
 	class PointLog
 	{
 		/// <summary>
-		/// ƒ{ƒ^ƒ“‰Ÿ‰ºÀ•W”z—ñ‚ÌƒTƒCƒY
+		/// ãƒœã‚¿ãƒ³æŠ¼ä¸‹åº§æ¨™é…åˆ—ã®ã‚µã‚¤ã‚º
 		/// </summary>
 		protected const int PT_ARY_LENGTH = 64;
 
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		public PointLog()
 		{
@@ -23,7 +23,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒCƒ“ƒfƒbƒNƒX‚Ì‰Šú‰»
+		/// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®åˆæœŸåŒ–
 		/// </summary>
 		public void InitIndex()
 		{
@@ -31,7 +31,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Œ»İ‚ÌƒCƒ“ƒfƒbƒNƒX’l‚ğ•Ô‚·
+		/// ç¾åœ¨ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹å€¤ã‚’è¿”ã™
 		/// </summary>
 		public int CurrentIndex
 		{
@@ -39,7 +39,7 @@ namespace mbe
 		}
 		
 		/// <summary>
-		/// À•W‚ğ’Ç‰Á‚·‚é
+		/// åº§æ¨™ã‚’è¿½åŠ ã™ã‚‹
 		/// </summary>
 		/// <param name="pt"></param>
 		public void SetPoint(Point pt)
@@ -51,7 +51,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// w’è‚µ‚½ƒCƒ“ƒfƒbƒNƒX‚ÌÀ•W‚ğæ“¾‚·‚é
+		/// æŒ‡å®šã—ãŸã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®åº§æ¨™ã‚’å–å¾—ã™ã‚‹
 		/// </summary>
 		/// <param name="index"></param>
 		/// <returns></returns>

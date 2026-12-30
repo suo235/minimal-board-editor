@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -191,7 +191,7 @@ namespace mbe
 
         private void LoadMyStandard()
         {
-            //MyStandard’l‚Ìƒ[ƒh
+            //MyStandardå€¤ã®ãƒ­ãƒ¼ãƒ‰
             string strMyStdInfo = Properties.Settings.Default.MyStandardTextString;
             MbeMyStd[] myStdInfoArray = MbeMyStd.LoadMyStdInfoArray(strMyStdInfo);
 

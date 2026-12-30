@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.IO;
 using System.Text;
 
@@ -13,9 +13,9 @@ namespace CE3IO
 		protected bool newLine;
 
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
-		/// <remarks>‚ ‚Æ‚©‚çTextWriter‚ğAttach‚·‚é</remarks>
+		/// <remarks>ã‚ã¨ã‹ã‚‰TextWriterã‚’Attachã™ã‚‹</remarks>
 		public WriteCE3()
 		{
 			//
@@ -25,7 +25,7 @@ namespace CE3IO
 		}
 
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		public WriteCE3(TextWriter writer)
 		{
@@ -34,7 +34,7 @@ namespace CE3IO
 		}
 
 		/// <summary>
-		/// ‘‚«‚İ‘ÎÛ‚ÌTextReader‚ğİ’è
+		/// æ›¸ãè¾¼ã¿å¯¾è±¡ã®TextReaderã‚’è¨­å®š
 		/// </summary>
 		/// <param name="reader"></param>
 		public void Attach(TextWriter writer)
@@ -44,11 +44,11 @@ namespace CE3IO
 		}
 
 		/// <summary>
-		/// ƒŒƒR[ƒh‚Ì‘‚«‚İ
+		/// ãƒ¬ã‚³ãƒ¼ãƒ‰ã®æ›¸ãè¾¼ã¿
 		/// </summary>
 		/// <param name="str"></param>
 		/// <remarks>
-		/// s“ªˆÈŠO‚È‚çƒJƒ“ƒ}‚ğ‘Å‚Á‚Ä‚©‚çƒŒƒR[ƒh‚ğ‘‚«‚Ş
+		/// è¡Œé ­ä»¥å¤–ãªã‚‰ã‚«ãƒ³ãƒã‚’æ‰“ã£ã¦ã‹ã‚‰ãƒ¬ã‚³ãƒ¼ãƒ‰ã‚’æ›¸ãè¾¼ã‚€
 		/// </remarks>
 		public void WriteRecord(string str)
 		{
@@ -61,7 +61,7 @@ namespace CE3IO
 		}
 
 		/// <summary>
-		/// ‰üs
+		/// æ”¹è¡Œ
 		/// </summary>
 		public void WriteNewLine()
 		{
@@ -70,10 +70,10 @@ namespace CE3IO
 		}
 
 		/// <summary>
-		/// ®”ƒŒƒR[ƒh‚Ì‘‚«‚İ
+		/// æ•´æ•°ãƒ¬ã‚³ãƒ¼ãƒ‰ã®æ›¸ãè¾¼ã¿
 		/// </summary>
-		/// <param name="name">•Ï”–¼</param>
-		/// <param name="val">®”ƒpƒ‰ƒ[ƒ^</param>
+		/// <param name="name">å¤‰æ•°å</param>
+		/// <param name="val">æ•´æ•°ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿</param>
 		public void WriteRecordInt(string name, int val)
 		{
 			WriteRecord(name + ":" + val);
@@ -81,10 +81,10 @@ namespace CE3IO
 
 
         /// <summary>
-        /// ulongƒŒƒR[ƒh‚Ì‘‚«‚İ
+        /// ulongãƒ¬ã‚³ãƒ¼ãƒ‰ã®æ›¸ãè¾¼ã¿
         /// </summary>
-        /// <param name="name">•Ï”–¼</param>
-        /// <param name="val">ƒpƒ‰ƒ[ƒ^</param>
+        /// <param name="name">å¤‰æ•°å</param>
+        /// <param name="val">ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿</param>
         public void WriteRecordUlong(string name, ulong val)
         {
             WriteRecord(name + ":" + val);
@@ -92,10 +92,10 @@ namespace CE3IO
 
         
         /// <summary>
-		/// •¶š—ñƒŒƒR[ƒh‚Ì‘‚«‚İ
+		/// æ–‡å­—åˆ—ãƒ¬ã‚³ãƒ¼ãƒ‰ã®æ›¸ãè¾¼ã¿
 		/// </summary>
-		/// <param name="name">•Ï”–¼</param>
-		/// <param name="val">•¶š—ñƒpƒ‰ƒ[ƒ^</param>
+		/// <param name="name">å¤‰æ•°å</param>
+		/// <param name="val">æ–‡å­—åˆ—ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿</param>
 		public void WriteRecordString(string name, string val)
 		{
 			StringBuilder strDst = new StringBuilder();

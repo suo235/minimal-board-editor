@@ -1,4 +1,4 @@
-using CE3IO;
+ï»¿using CE3IO;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -237,9 +237,9 @@ namespace mbe
 
             LoadToolMark();
             
-			//tBarMajor‚Íƒc[ƒ‹ƒo[‚ª•\¦‚µ‚Ä‚¢‚éƒ‚[ƒh
-			//tBarMajor‚ÆÀÛ‚Éƒ‚[ƒh‚ªˆÙ‚È‚é‚Æ‚«‚Éƒc[ƒ‹ƒo[‚ªXV‚³‚ê‚éB
-			//‰Šú’l‚ÍSelectorModeˆÈŠO‚Ì‚Ç‚ê‚©‚Æ‚·‚éB
+			//tBarMajorã¯ãƒ„ãƒ¼ãƒ«ãƒãƒ¼ãŒè¡¨ç¤ºã—ã¦ã„ã‚‹ãƒ¢ãƒ¼ãƒ‰
+			//tBarMajorã¨å®Ÿéš›ã«ãƒ¢ãƒ¼ãƒ‰ãŒç•°ãªã‚‹ã¨ãã«ãƒ„ãƒ¼ãƒ«ãƒãƒ¼ãŒæ›´æ–°ã•ã‚Œã‚‹ã€‚
+			//åˆæœŸå€¤ã¯SelectorModeä»¥å¤–ã®ã©ã‚Œã‹ã¨ã™ã‚‹ã€‚
 			tBarMajor = MbeView.ModeMajor.SetGridOriginMode;
 
 
@@ -261,7 +261,7 @@ namespace mbe
             Program.inhibitHatchBrushPolygonframe = (Properties.Settings.Default.InhibitHatchBrushPolygonframe > 0 ? true : false);
             Properties.Settings.Default.InhibitHatchBrushPolygonframe = (Program.inhibitHatchBrushPolygonframe ? 1 : 0);
             //Program.drawTextSolidly = (Properties.Settings.Default.DrawTextSolidly > 0 ? true : false);
-            Program.drawTextSolidly = true; //0.51.10 ˆê“I‘[’u
+            Program.drawTextSolidly = true; //0.51.10 ä¸€æ™‚çš„æªç½®
             Properties.Settings.Default.DrawTextSolidly = (Program.drawTextSolidly ? 1 : 0);
 
             
@@ -293,7 +293,7 @@ namespace mbe
                 }
                 return;
 			} else {
-				e.Cancel = true; //true‚ğİ’è‚·‚é‚ÆƒNƒ[ƒY‚ğƒLƒƒƒ“ƒZƒ‹‚Å‚«‚éB
+				e.Cancel = true; //trueã‚’è¨­å®šã™ã‚‹ã¨ã‚¯ãƒ­ãƒ¼ã‚ºã‚’ã‚­ãƒ£ãƒ³ã‚»ãƒ«ã§ãã‚‹ã€‚
 			}
         }
 
@@ -329,11 +329,11 @@ namespace mbe
 
             this.toolStripSnapPointProperty.Text = mbeView.ComponentPinProperty;
 
-			statusStrip1.Refresh();//‚±‚ê‚ğ“ü‚ê‚È‚¢‚Æ‚·‚®‚ÉXV‚³‚ê‚È‚¢
+			statusStrip1.Refresh();//ã“ã‚Œã‚’å…¥ã‚Œãªã„ã¨ã™ãã«æ›´æ–°ã•ã‚Œãªã„
 
 		}
 
-		//Setƒƒjƒ…[
+		//Setãƒ¡ãƒ‹ãƒ¥ãƒ¼
 		//private void OnMenuSetGrid(object sender, EventArgs e)
 		//{
 		//    System.Diagnostics.Debug.WriteLine("OnMenuSetGrid");
@@ -352,12 +352,12 @@ namespace mbe
 		}
 
 		///// <summary>
-		///// Viewƒƒjƒ…[‚ªŠJ‚©‚ê‚½‚Æ‚«‚Ìˆ—
+		///// Viewãƒ¡ãƒ‹ãƒ¥ãƒ¼ãŒé–‹ã‹ã‚ŒãŸã¨ãã®å‡¦ç†
 		///// </summary>
 		///// <param name="sender"></param>
 		///// <param name="e"></param>
 		///// <remarks>
-		///// zoom€–Ú‚Ì—LŒø–³Œø‚ğİ’è
+		///// zoomé …ç›®ã®æœ‰åŠ¹ç„¡åŠ¹ã‚’è¨­å®š
 		///// </remarks>
 		//private void OnOpeningMenuView(object sender, EventArgs e)
 		//{
@@ -368,9 +368,9 @@ namespace mbe
 		//}
 
 		/// <summary>
-		/// Viewƒƒjƒ…[‚ÌƒAƒCƒeƒ€‚ÌƒCƒl[ƒuƒ‹‚Ìİ’è
+		/// Viewãƒ¡ãƒ‹ãƒ¥ãƒ¼ã®ã‚¢ã‚¤ãƒ†ãƒ ã®ã‚¤ãƒãƒ¼ãƒ–ãƒ«ã®è¨­å®š
 		/// </summary>
-		/// <remarks>ƒ^ƒCƒ}[ƒCƒxƒ“ƒg‚ÅŒÄ‚Î‚ê‚é</remarks>
+		/// <remarks>ã‚¿ã‚¤ãƒãƒ¼ã‚¤ãƒ™ãƒ³ãƒˆã§å‘¼ã°ã‚Œã‚‹</remarks>
 		private void SetMenuViewItemEnable()
 		{
 			double scale = mbeView.DisplayScale;
@@ -380,12 +380,12 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// SetGridƒƒjƒ…[‚ªŠJ‚©‚ê‚½‚Æ‚«‚Ìˆ—
+		/// SetGridãƒ¡ãƒ‹ãƒ¥ãƒ¼ãŒé–‹ã‹ã‚ŒãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
 		/// <remarks>
-		/// ƒ‚[ƒh‚É‘Î‰‚µ‚½ƒ`ƒFƒbƒN‚ğ‚Â‚¯‚é
+		/// ãƒ¢ãƒ¼ãƒ‰ã«å¯¾å¿œã—ãŸãƒã‚§ãƒƒã‚¯ã‚’ã¤ã‘ã‚‹
 		/// </remarks>
 		private void OnOpeningMenuSetGrid(object sender, EventArgs e)
 		{
@@ -439,18 +439,18 @@ namespace mbe
             double y = (double)(mbeView.CurrentGridInfo.Vertical) / 10000;
             toolStripGridVal.Text = String.Format("Grid[{0:#0.0###}mm,{1:#0.0###}mm]", x, y);
 
-            statusStrip1.Refresh();//‚±‚ê‚ğ“ü‚ê‚È‚¢‚Æ‚·‚®‚ÉXV‚³‚ê‚È‚¢
+            statusStrip1.Refresh();//ã“ã‚Œã‚’å…¥ã‚Œãªã„ã¨ã™ãã«æ›´æ–°ã•ã‚Œãªã„
         }
 
 
 		/// <summary>
-		/// mbeView‚ª‘I‘ğƒŒƒCƒ„[î•ñ‚ğ•ÏX‚µ‚½‚±‚Æ‚ğsetLayerWindow‚ÉƒZƒbƒg‚·‚é
+		/// mbeViewãŒé¸æŠãƒ¬ã‚¤ãƒ¤ãƒ¼æƒ…å ±ã‚’å¤‰æ›´ã—ãŸã“ã¨ã‚’setLayerWindowã«ã‚»ãƒƒãƒˆã™ã‚‹
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
 		/// <remarks>
-		/// MainForm‚©AMbeView©g‚ªƒ‚[ƒh‚ğ•ÏX‚·‚é‚ÆA‘I‘ğƒŒƒCƒ„[
-		/// •\¦ƒŒƒCƒ„[‚ª•Ï‚í‚éB‚±‚ê‚ğƒŒƒCƒ„[İ’èƒEƒBƒ“ƒhƒE‚É’Ê’m‚·‚éB
+		/// MainFormã‹ã€MbeViewè‡ªèº«ãŒãƒ¢ãƒ¼ãƒ‰ã‚’å¤‰æ›´ã™ã‚‹ã¨ã€é¸æŠãƒ¬ã‚¤ãƒ¤ãƒ¼
+		/// è¡¨ç¤ºãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒå¤‰ã‚ã‚‹ã€‚ã“ã‚Œã‚’ãƒ¬ã‚¤ãƒ¤ãƒ¼è¨­å®šã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã«é€šçŸ¥ã™ã‚‹ã€‚
 		/// </remarks>
 		private void OnLayerSelectChange(object sender, LayerInfoEventArgs e)
 		{
@@ -458,7 +458,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// mbeView©g‚ªƒ‚[ƒh‚ğ•ÏX‚µ‚½‚Æ‚«‚Ìˆ—
+		/// mbeViewè‡ªèº«ãŒãƒ¢ãƒ¼ãƒ‰ã‚’å¤‰æ›´ã—ãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -475,7 +475,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// mbeView‚©‚çƒ‚[ƒhî•ñ‚ğ“¾‚ÄAƒc[ƒ‹ƒo[‚Ìƒ{ƒ^ƒ“‚Ìó‘Ô‚ğİ’è‚·‚éB
+		/// mbeViewã‹ã‚‰ãƒ¢ãƒ¼ãƒ‰æƒ…å ±ã‚’å¾—ã¦ã€ãƒ„ãƒ¼ãƒ«ãƒãƒ¼ã®ãƒœã‚¿ãƒ³ã®çŠ¶æ…‹ã‚’è¨­å®šã™ã‚‹ã€‚
 		/// </summary>
 		private void SetModeInfo()
 		{
@@ -524,7 +524,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Toolƒƒjƒ…[‚ÌƒZƒŒƒNƒ^‚ğ‘I‘ğ‚µ‚½‚Æ‚«‚Ìˆ—
+		/// Toolãƒ¡ãƒ‹ãƒ¥ãƒ¼ã®ã‚»ãƒ¬ã‚¯ã‚¿ã‚’é¸æŠã—ãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -535,7 +535,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒc[ƒ‹ƒo[‚ÌƒZƒŒƒNƒ^‚ğƒNƒŠƒbƒN‚µ‚½‚Æ‚«‚Ìˆ—
+		/// ãƒ„ãƒ¼ãƒ«ãƒãƒ¼ã®ã‚»ãƒ¬ã‚¯ã‚¿ã‚’ã‚¯ãƒªãƒƒã‚¯ã—ãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -545,7 +545,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Toolƒƒjƒ…[‚ÌConChk‚ğ‘I‘ğ‚µ‚½‚Æ‚«‚Ìˆ—
+		/// Toolãƒ¡ãƒ‹ãƒ¥ãƒ¼ã®ConChkã‚’é¸æŠã—ãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -555,7 +555,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒc[ƒ‹ƒo[‚ÌConChkƒNƒŠƒbƒN‚µ‚½‚Æ‚«‚Ìˆ—
+		/// ãƒ„ãƒ¼ãƒ«ãƒãƒ¼ã®ConChkã‚¯ãƒªãƒƒã‚¯ã—ãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -566,7 +566,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// Toolƒƒjƒ…[‚ÌHole‚ğ‘I‘ğ‚µ‚½‚Æ‚«‚Ìˆ—
+		/// Toolãƒ¡ãƒ‹ãƒ¥ãƒ¼ã®Holeã‚’é¸æŠã—ãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -576,7 +576,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒc[ƒ‹ƒo[‚ÌHole‚ğƒNƒŠƒbƒN‚µ‚½‚Æ‚«‚Ìˆ—
+		/// ãƒ„ãƒ¼ãƒ«ãƒãƒ¼ã®Holeã‚’ã‚¯ãƒªãƒƒã‚¯ã—ãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -587,7 +587,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// Toolƒƒjƒ…[‚ÌPadTH‚ğ‘I‘ğ‚µ‚½‚Æ‚«‚Ìˆ—
+		/// Toolãƒ¡ãƒ‹ãƒ¥ãƒ¼ã®PadTHã‚’é¸æŠã—ãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -597,7 +597,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒc[ƒ‹ƒo[‚ÌPinTH‚ğƒNƒŠƒbƒN‚µ‚½‚Æ‚«‚Ìˆ—
+		/// ãƒ„ãƒ¼ãƒ«ãƒãƒ¼ã®PinTHã‚’ã‚¯ãƒªãƒƒã‚¯ã—ãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -607,7 +607,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Toolƒƒjƒ…[‚ÌPAD‚ğ‘I‘ğ‚µ‚½‚Æ‚«‚Ìˆ—
+		/// Toolãƒ¡ãƒ‹ãƒ¥ãƒ¼ã®PADã‚’é¸æŠã—ãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -617,7 +617,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒc[ƒ‹ƒo[‚ÌPAD‚ğƒNƒŠƒbƒN‚µ‚½‚Æ‚«‚Ìˆ—
+		/// ãƒ„ãƒ¼ãƒ«ãƒãƒ¼ã®PADã‚’ã‚¯ãƒªãƒƒã‚¯ã—ãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -627,7 +627,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Toolƒƒjƒ…[‚ÌLine‚ğ‘I‘ğ‚µ‚½‚Æ‚«‚Ìˆ—
+		/// Toolãƒ¡ãƒ‹ãƒ¥ãƒ¼ã®Lineã‚’é¸æŠã—ãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -637,7 +637,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒc[ƒ‹ƒo[‚ÌLine‚ğƒNƒŠƒbƒN‚µ‚½‚Æ‚«‚Ìˆ—
+		/// ãƒ„ãƒ¼ãƒ«ãƒãƒ¼ã®Lineã‚’ã‚¯ãƒªãƒƒã‚¯ã—ãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -697,7 +697,7 @@ namespace mbe
         }
 
 		/// <summary>
-		/// SetLayerWindow‚Å‘I‘ğƒŒƒCƒ„[‚ğ•ÏX‚µ‚½‚Æ‚«‚Ìˆ—
+		/// SetLayerWindowã§é¸æŠãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’å¤‰æ›´ã—ãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -708,7 +708,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// SetLayerWindow‚Å‰Â‹ƒŒƒCƒ„[‚ğ•ÏX‚µ‚½‚Æ‚«‚Ìˆ—
+		/// SetLayerWindowã§å¯è¦–ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’å¤‰æ›´ã—ãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -718,7 +718,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// SetLayerWindow‚ÅƒŒƒCƒ„[•\¦F‚ğ•ÏX‚µ‚½‚Æ‚«‚Ìˆ—
+		/// SetLayerWindowã§ãƒ¬ã‚¤ãƒ¤ãƒ¼è¡¨ç¤ºè‰²ã‚’å¤‰æ›´ã—ãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -738,7 +738,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒ^ƒCƒgƒ‹ƒo[•¶š—ñ‚Ìİ’è
+		/// ã‚¿ã‚¤ãƒˆãƒ«ãƒãƒ¼æ–‡å­—åˆ—ã®è¨­å®š
 		/// </summary>
 		protected void SetTitle()
 		{
@@ -766,23 +766,23 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒtƒ@ƒCƒ‹ƒI[ƒvƒ“‚©FILE-NEW‚É‚¨‚¢‚ÄŒ»İ‚Ìƒ[ƒN‚ÌƒNƒŠƒA‚ğ‘±s‚·‚é‚©q‚Ë‚é
+		/// ãƒ•ã‚¡ã‚¤ãƒ«ã‚ªãƒ¼ãƒ—ãƒ³ã‹FILE-NEWã«ãŠã„ã¦ç¾åœ¨ã®ãƒ¯ãƒ¼ã‚¯ã®ã‚¯ãƒªã‚¢ã‚’ç¶šè¡Œã™ã‚‹ã‹å°‹ã­ã‚‹
 		/// </summary>
-		/// <returns>Œ»İ‚Ìƒ[ƒN‚ğƒNƒŠƒA‚Å‚«‚é‚Æ‚«‚Ítrue‚ğ•Ô‚·</returns>
+		/// <returns>ç¾åœ¨ã®ãƒ¯ãƒ¼ã‚¯ã‚’ã‚¯ãƒªã‚¢ã§ãã‚‹ã¨ãã¯trueã‚’è¿”ã™</returns>
 		private bool QueryCloseCurrentWork(string msgTitle)
 		{
 			mbeView.Document.ReleaseTemp();
 			mbeView.RedrawAll();
 			if (!mbeView.Document.DocModified){
-				return true;	// Modified‚Å‚È‚¯‚ê‚Îtrue‚ğ•Ô‚·
+				return true;	// Modifiedã§ãªã‘ã‚Œã°trueã‚’è¿”ã™
 			} else {
 				string fname = mbeView.Document.DocumentName;
 				if (fname.Length == 0) fname = "Untitled";
-				//u•Û‘¶‚µ‚Ü‚·‚©?vyes no cancel
+				//ã€Œä¿å­˜ã—ã¾ã™ã‹?ã€yes no cancel
 				DialogResult dr = MessageBox.Show("Save changes to " + fname + "?", msgTitle ,
 					MessageBoxButtons.YesNoCancel,MessageBoxIcon.Question);
 				if (dr == DialogResult.Cancel) {
-					return false;	//Às‚µ‚È‚¢
+					return false;	//å®Ÿè¡Œã—ãªã„
 				} else if (dr == DialogResult.Yes) {
 					bool saveResult;
 					if (mbeView.Document.DocumentPath.Length == 0) {
@@ -793,7 +793,7 @@ namespace mbe
 					if (!saveResult) return false;
 					else return true;
 				} else {
-					return true;	//No‚ğ‘I‘ğB•Û‘¶‚¹‚¸‚É‘±s
+					return true;	//Noã‚’é¸æŠã€‚ä¿å­˜ã›ãšã«ç¶šè¡Œ
 				}
 			}
 
@@ -819,18 +819,18 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒtƒ@ƒCƒ‹ƒI[ƒvƒ“‚ÌÀÛ
+		/// ãƒ•ã‚¡ã‚¤ãƒ«ã‚ªãƒ¼ãƒ—ãƒ³ã®å®Ÿéš›
 		/// </summary>
 		private bool DoFileOpen(string path)
 		{
-            //0.48.04 Šg’£q‚ªmb3‚Å‚È‚¢‚Æ‚«‚Í‰½‚à‚¹‚¸‚É–ß‚é
+            //0.48.04 æ‹¡å¼µå­ãŒmb3ã§ãªã„ã¨ãã¯ä½•ã‚‚ã›ãšã«æˆ»ã‚‹
             string ext = Path.GetExtension(path);
             if (string.Compare(ext, ".mb3", true) != 0) return false;
 
-            //0.48.04 Œ»İ‚ÌƒhƒLƒ…ƒƒ“ƒg‚ª‹ó‚Å‚È‚¢‚Æ‚«‚ÍA•ÊƒEƒBƒ“ƒhƒE‚ÅŠJ‚­ƒƒWƒbƒN‚ğOnMenuFileOpen()‚©‚çˆÚ“®‚µ‚Ä‚«‚½
+            //0.48.04 ç¾åœ¨ã®ãƒ‰ã‚­ãƒ¥ãƒ¡ãƒ³ãƒˆãŒç©ºã§ãªã„ã¨ãã¯ã€åˆ¥ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã§é–‹ããƒ­ã‚¸ãƒƒã‚¯ã‚’OnMenuFileOpen()ã‹ã‚‰ç§»å‹•ã—ã¦ããŸ
             if (!DocumentIsVoid()) {
                 string argpath = "\"" + path + "\"";
-                //MONOŠÂ‹«‚Å‚ÍAÀsƒtƒ@ƒCƒ‹‚ÌƒpƒX‚Ì‘O‚É"mono "‚ğ•t‰Á‚·‚éB
+                //MONOç’°å¢ƒã§ã¯ã€å®Ÿè¡Œãƒ•ã‚¡ã‚¤ãƒ«ã®ãƒ‘ã‚¹ã®å‰ã«"mono "ã‚’ä»˜åŠ ã™ã‚‹ã€‚
                 string appPath;
                 if (Program.monoRuntime) {
                     appPath = "mono " + Application.ExecutablePath;
@@ -846,7 +846,7 @@ namespace mbe
 			bool createdNew = Util.checkFileMutex(fullpath, out tempMutex);
 			if (!createdNew)
 			{
-                //ƒI[ƒvƒ“‚µ‚æ‚¤‚Æ‚µ‚½‚çAmutex‚ª‹ó‚¢‚Ä‚¢‚È‚©‚Á‚½¨‚·‚Å‚ÉŠJ‚¢‚Ä‚¢‚é
+                //ã‚ªãƒ¼ãƒ—ãƒ³ã—ã‚ˆã†ã¨ã—ãŸã‚‰ã€mutexãŒç©ºã„ã¦ã„ãªã‹ã£ãŸâ†’ã™ã§ã«é–‹ã„ã¦ã„ã‚‹
                 MessageBox.Show("This file is already open in another window.","MBE", MessageBoxButtons.OK, MessageBoxIcon.Error);
 				try
 				{
@@ -857,13 +857,13 @@ namespace mbe
 				{
 					System.Diagnostics.Debug.WriteLine("catch tempMutex");
 				}
-				//ŠJ‚©‚¸‚ÉƒAƒvƒŠ‚ğI—¹‚·‚é
+				//é–‹ã‹ãšã«ã‚¢ãƒ—ãƒªã‚’çµ‚äº†ã™ã‚‹
                 Application.Exit();
                 return false;
 			}
 
 			if (mbeView.Document.FileOpen(path) != ReadCE3.RdStatus.NoError) {
-				//ÀÛ‚Ìƒtƒ@ƒCƒ‹‚ÌƒI[ƒvƒ“‚Å‚µ‚­‚¶‚Á‚½B
+				//å®Ÿéš›ã®ãƒ•ã‚¡ã‚¤ãƒ«ã®ã‚ªãƒ¼ãƒ—ãƒ³ã§ã—ãã˜ã£ãŸã€‚
 				mbeView.Document.ClearAll();
 				try
 				{
@@ -890,7 +890,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒtƒ@ƒCƒ‹ƒI[ƒvƒ“
+		/// ãƒ•ã‚¡ã‚¤ãƒ«ã‚ªãƒ¼ãƒ—ãƒ³
 		/// </summary>
 		private void OnMenuFileOpen(object sender, EventArgs e)
 		{
@@ -904,7 +904,7 @@ namespace mbe
 			openFileDialog.DefaultExt = "mb3";
 			DialogResult dr= openFileDialog.ShowDialog();
 			if (dr == DialogResult.OK) {
-                //ƒhƒLƒ…ƒƒ“ƒg‚ª‹ó‚©‚Ç‚¤‚©‚Ìƒ`ƒFƒbƒN‚ÍADoFileOpen()‚ÉˆÚ“® 0.48.04
+                //ãƒ‰ã‚­ãƒ¥ãƒ¡ãƒ³ãƒˆãŒç©ºã‹ã©ã†ã‹ã®ãƒã‚§ãƒƒã‚¯ã¯ã€DoFileOpen()ã«ç§»å‹• 0.48.04
                 //if (!DocumentIsVoid()) {
                 //    string path = "\""+openFileDialog.FileName+"\"";
                 //    System.Diagnostics.Process.Start(Application.ExecutablePath, path);
@@ -926,7 +926,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒtƒ@ƒCƒ‹•Û‘¶‚É¸”s‚µ‚½‚Æ‚«‚ÌƒƒbƒZ[ƒW‚Ì•\¦
+		/// ãƒ•ã‚¡ã‚¤ãƒ«ä¿å­˜ã«å¤±æ•—ã—ãŸã¨ãã®ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã®è¡¨ç¤º
 		/// </summary>
 		/// <param name="fname"></param>
 		private void ShowMsgFailToSave(string fname)
@@ -936,7 +936,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ã‘‚«•Û‘¶‚ÌÀÛ
+		/// ä¸Šæ›¸ãä¿å­˜ã®å®Ÿéš›
 		/// </summary>
 		private bool DoFileSave()
 		{
@@ -963,7 +963,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ã‘‚«•Û‘¶‚Ìƒnƒ“ƒhƒ‰
+		/// ä¸Šæ›¸ãä¿å­˜ã®ãƒãƒ³ãƒ‰ãƒ©
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -973,10 +973,10 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// –¼‘O‚ğ•t‚¯‚Ä•Û‘¶‚ÌÀÛ
+		/// åå‰ã‚’ä»˜ã‘ã¦ä¿å­˜ã®å®Ÿéš›
 		/// </summary>
 		/// <remarks>
-		/// ƒtƒ@ƒCƒ‹‚Ì•Û‘¶‚ğ‚µ‚½‚Æ‚«‚Ítrue‚ğ•Ô‚·
+		/// ãƒ•ã‚¡ã‚¤ãƒ«ã®ä¿å­˜ã‚’ã—ãŸã¨ãã¯trueã‚’è¿”ã™
 		/// </remarks>
 		private bool DoFileSaveAs()
 		{
@@ -1006,7 +1006,7 @@ namespace mbe
 
 				if (!createdNew)
 				{
-                    //‚»‚Ìƒtƒ@ƒCƒ‹–¼‚Å‚ÍAmutex‚ª‹ó‚¢‚Ä‚¢‚È‚©‚Á‚½¨‚·‚Å‚ÉŠJ‚¢‚Ä‚¢‚é
+                    //ãã®ãƒ•ã‚¡ã‚¤ãƒ«åã§ã¯ã€mutexãŒç©ºã„ã¦ã„ãªã‹ã£ãŸâ†’ã™ã§ã«é–‹ã„ã¦ã„ã‚‹
                     MessageBox.Show("This file is already open.\n Please save with a different name.", "MBE", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     try
                     {
@@ -1067,14 +1067,14 @@ namespace mbe
 
 
 		/// <summary>
-		/// Editƒƒjƒ…[‚ÌƒAƒCƒeƒ€‚ÌƒCƒl[ƒuƒ‹‚Ìİ’è
+		/// Editãƒ¡ãƒ‹ãƒ¥ãƒ¼ã®ã‚¢ã‚¤ãƒ†ãƒ ã®ã‚¤ãƒãƒ¼ãƒ–ãƒ«ã®è¨­å®š
 		/// </summary>
 		/// <remarks>
-        /// IdleƒCƒxƒ“ƒg‚ÅŒÄ‚Î‚ê‚é
+        /// Idleã‚¤ãƒ™ãƒ³ãƒˆã§å‘¼ã°ã‚Œã‚‹
         /// 
-        /// 2010/06/27’Ç‹L
-        /// ƒ^ƒCƒ}[ƒCƒxƒ“ƒg‚ÅŒÄ‚Î‚ê‚é‚æ‚¤‚É‚µ‚½‚Ì‚ÍƒVƒ‡[ƒgƒJƒbƒg‚Ì—LŒø–³Œø‚ªİ’è‚³‚ê‚È‚¢‚©‚ç
-        /// Šeƒƒjƒ…[€–Ú‚Ìƒnƒ“ƒhƒ‰‚ÉƒK[ƒh‚ª‚©‚©‚Á‚Ä‚¢‚é‚È‚çAƒƒjƒ…[‚ª•Â‚¶‚½‚Æ‚«‚É‚Í‚·‚×‚ÄƒCƒl[ƒuƒ‹‚É‚·‚ê‚Î‚¢‚¢?
+        /// 2010/06/27è¿½è¨˜
+        /// ã‚¿ã‚¤ãƒãƒ¼ã‚¤ãƒ™ãƒ³ãƒˆã§å‘¼ã°ã‚Œã‚‹ã‚ˆã†ã«ã—ãŸã®ã¯ã‚·ãƒ§ãƒ¼ãƒˆã‚«ãƒƒãƒˆã®æœ‰åŠ¹ç„¡åŠ¹ãŒè¨­å®šã•ã‚Œãªã„ã‹ã‚‰
+        /// å„ãƒ¡ãƒ‹ãƒ¥ãƒ¼é …ç›®ã®ãƒãƒ³ãƒ‰ãƒ©ã«ã‚¬ãƒ¼ãƒ‰ãŒã‹ã‹ã£ã¦ã„ã‚‹ãªã‚‰ã€ãƒ¡ãƒ‹ãƒ¥ãƒ¼ãŒé–‰ã˜ãŸã¨ãã«ã¯ã™ã¹ã¦ã‚¤ãƒãƒ¼ãƒ–ãƒ«ã«ã™ã‚Œã°ã„ã„?
         /// 
         /// </remarks>
 		private void SetMenuEditItemEnable()
@@ -1482,7 +1482,7 @@ namespace mbe
 		private void SaveWindowState()
 		{
 			FormWindowState ws = this.WindowState;
-            if (ws == FormWindowState.Minimized) return;//Å¬‰»‚Ì‚Æ‚«‚ÍƒEƒBƒ“ƒhƒEƒXƒe[ƒg‚ğ•Û‘¶‚µ‚È‚¢
+            if (ws == FormWindowState.Minimized) return;//æœ€å°åŒ–ã®ã¨ãã¯ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚¹ãƒ†ãƒ¼ãƒˆã‚’ä¿å­˜ã—ãªã„
 			Properties.Settings.Default.MainWindowState = (ws == FormWindowState.Maximized ? 1 : 0);
 			Properties.Settings.Default.MainWindowWidth = Size.Width;
 			Properties.Settings.Default.MainWindowHeight = Size.Height;
@@ -1613,9 +1613,9 @@ namespace mbe
             return true;
         }
 
-        //0.48.04 ƒhƒ‰ƒbƒO•ƒhƒƒbƒv
-        //ƒƒCƒ“ƒtƒH[ƒ€‚ÌƒvƒƒpƒeƒB‚ÅAllowDrop‚ğtrue‚É‚·‚é‚±‚Æ
-        //ƒhƒ‰ƒbƒO‚µ‚Ä‚«‚½‚ç
+        //0.48.04 ãƒ‰ãƒ©ãƒƒã‚°ï¼†ãƒ‰ãƒ­ãƒƒãƒ—
+        //ãƒ¡ã‚¤ãƒ³ãƒ•ã‚©ãƒ¼ãƒ ã®ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ã§AllowDropã‚’trueã«ã™ã‚‹ã“ã¨
+        //ãƒ‰ãƒ©ãƒƒã‚°ã—ã¦ããŸã‚‰
         private void MainForm_DragEnter(object sender, DragEventArgs e)
         {
             if (e.Data.GetDataPresent(DataFormats.FileDrop)) {
@@ -1624,7 +1624,7 @@ namespace mbe
                 e.Effect = DragDropEffects.None;
             }
         }
-        //ƒhƒƒbƒv‚µ‚½‚ç
+        //ãƒ‰ãƒ­ãƒƒãƒ—ã—ãŸã‚‰
         private void MainForm_DragDrop(object sender, DragEventArgs e)
         {
             string[] s = (string[])e.Data.GetData(DataFormats.FileDrop, false);

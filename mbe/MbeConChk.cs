@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Drawing;
 using System.Collections.Generic;
 using System.Text;
@@ -96,7 +96,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// obj‚ªchkPoint‚ÆÚ‘±‚³‚ê‚Ä‚¢‚é‚©‚Ì”»’è‚ğs‚¤
+		/// objãŒchkPointã¨æ¥ç¶šã•ã‚Œã¦ã„ã‚‹ã‹ã®åˆ¤å®šã‚’è¡Œã†
 		/// </summary>
 		/// <param name="chkPoint"></param>
 		/// <param name="obj"></param>
@@ -109,7 +109,7 @@ namespace mbe
 			if(obj.Id() == MbeObjID.MbePTH){
 				if(obj.GetPos(0).Equals(chkPoint.pt)){
 					obj.SetConnectCheck();
-					AddObjPoint(obj);	//”½‘Î–Ê‚ÉchkPoint‚Ì’Ç‰Á
+					AddObjPoint(obj);	//åå¯¾é¢ã«chkPointã®è¿½åŠ 
 					return true;
 				}
 			}else if(obj.Id() == MbeObjID.MbePinSMD){
@@ -147,7 +147,7 @@ namespace mbe
 			}else if(obj.Id() == MbeObjID.MbeComponent){
 				bool result = false;
 				foreach(MbeObj objContent in ((MbeObjComponent)obj).ContentsObj){
-					result |= testObj(chkPoint, objContent);	//Ä‹AŒÄ‚Ño‚µ
+					result |= testObj(chkPoint, objContent);	//å†å¸°å‘¼ã³å‡ºã—
 				}
 				return result;
 			}
@@ -166,7 +166,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒIƒuƒWƒFƒNƒg‚Ì“_‚ğ’Ç‰Á‚·‚é
+		/// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç‚¹ã‚’è¿½åŠ ã™ã‚‹
 		/// </summary>
 		/// <param name="obj"></param>
 		/// <returns></returns>
@@ -199,7 +199,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// “_‚Ì’Ç‰Á
+		/// ç‚¹ã®è¿½åŠ 
 		/// </summary>
 		/// <param name="pt"></param>
 		/// <param name="layer"></param>
@@ -219,7 +219,7 @@ namespace mbe
             bool appendSOL = ((layer & (ulong)MbeLayer.LayerValue.SOL)!= 0);
 
 			foreach(MbeConChkElm elm in chkPointList){
-				if(elm.pt.Equals(pt)){//ˆÊ’u‚ª“¯‚¶“_‚ª“o˜^Ï‚İ
+				if(elm.pt.Equals(pt)){//ä½ç½®ãŒåŒã˜ç‚¹ãŒç™»éŒ²æ¸ˆã¿
                     if (elm.layer == (ulong)MbeLayer.LayerValue.CMP) appendCMP = false;
                     if (elm.layer == (ulong)MbeLayer.LayerValue.L2)  appendL2 = false;
                     if (elm.layer == (ulong)MbeLayer.LayerValue.L3)  appendL3 = false;

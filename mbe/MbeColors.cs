@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Drawing;
@@ -7,12 +7,12 @@ using System.Drawing.Drawing2D;
 namespace mbe
 {
 	/// <summary>
-	/// •`‰æFƒNƒ‰ƒX
+	/// æç”»è‰²ã‚¯ãƒ©ã‚¹
 	/// </summary>
 	class MbeColors
 	{
 		/// <summary>
-		/// ®”’lF‚ğƒnƒCƒ‰ƒCƒg‚µ‚ÄColor‚ğì¬‚·‚é
+		/// æ•´æ•°å€¤è‰²ã‚’ãƒã‚¤ãƒ©ã‚¤ãƒˆã—ã¦Colorã‚’ä½œæˆã™ã‚‹
 		/// </summary>
 		/// <param name="colorint"></param>
 		/// <returns></returns>
@@ -30,48 +30,48 @@ namespace mbe
 			return Color.FromArgb(a, r, g, b);
 		}
 
-		public const uint DEFAULT_COLOR_BACKGROUND          = 0xFF000000;   // ”wŒi
-        public const uint DEFAULT_COLOR_BG_NOT_WORK_AREA    = 0xFF303030;   // ”ñƒ[ƒNƒGƒŠƒA(Œ´“_‚Ì¶A‰º)‚Ì”wŒiF
-        public const uint DEFAULT_COLOR_SELECT_FRAME        = 0xFF808080;   // ‘I‘ğ˜g
-        public const uint DEFAULT_COLOR_CROSS_CURSOR        = 0xFFC08000;   // \šƒJ[ƒ\ƒ‹
-        public const uint DEFAULT_COLOR_ORIGIN_MARK         = 0xFF808080;   // Œ´“_ƒ}[ƒN
-        public const uint DEFAULT_COLOR_GRID_ORIGIN_MARK    = 0xFF808000;   // ƒOƒŠƒbƒhŒ´“_ƒ}[ƒN
-        public const uint DEFAULT_COLOR_SNAP_POINT          = 0xFF808080;   // ƒXƒiƒbƒvˆÊ’uƒ}[ƒN
-        public const uint DEFAULT_COLOR_ACTIVE_SNAP_POINT   = 0xFFFFFFFF;   // ƒAƒNƒeƒBƒu‚ÈƒXƒiƒbƒvˆÊ’uƒ}[ƒN
-        public const uint DEFAULT_COLOR_PIN_NUM             = 0xFF808080;   // ƒsƒ“”Ô†
-        public const uint DEFAULT_COLOR_GRID                = 0xFFD0D0D0;   // ƒOƒŠƒbƒh
-        public const uint DEFAULT_COLOR_INPUTERR            = 0xFFFF8000;   // “ü—ÍƒGƒ‰[’Ê’mF(ƒRƒ“ƒgƒ[ƒ‹‚Ì”wŒi)
+		public const uint DEFAULT_COLOR_BACKGROUND          = 0xFF000000;   // èƒŒæ™¯
+        public const uint DEFAULT_COLOR_BG_NOT_WORK_AREA    = 0xFF303030;   // éãƒ¯ãƒ¼ã‚¯ã‚¨ãƒªã‚¢(åŸç‚¹ã®å·¦ã€ä¸‹)ã®èƒŒæ™¯è‰²
+        public const uint DEFAULT_COLOR_SELECT_FRAME        = 0xFF808080;   // é¸æŠæ 
+        public const uint DEFAULT_COLOR_CROSS_CURSOR        = 0xFFC08000;   // åå­—ã‚«ãƒ¼ã‚½ãƒ«
+        public const uint DEFAULT_COLOR_ORIGIN_MARK         = 0xFF808080;   // åŸç‚¹ãƒãƒ¼ã‚¯
+        public const uint DEFAULT_COLOR_GRID_ORIGIN_MARK    = 0xFF808000;   // ã‚°ãƒªãƒƒãƒ‰åŸç‚¹ãƒãƒ¼ã‚¯
+        public const uint DEFAULT_COLOR_SNAP_POINT          = 0xFF808080;   // ã‚¹ãƒŠãƒƒãƒ—ä½ç½®ãƒãƒ¼ã‚¯
+        public const uint DEFAULT_COLOR_ACTIVE_SNAP_POINT   = 0xFFFFFFFF;   // ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãªã‚¹ãƒŠãƒƒãƒ—ä½ç½®ãƒãƒ¼ã‚¯
+        public const uint DEFAULT_COLOR_PIN_NUM             = 0xFF808080;   // ãƒ”ãƒ³ç•ªå·
+        public const uint DEFAULT_COLOR_GRID                = 0xFFD0D0D0;   // ã‚°ãƒªãƒƒãƒ‰
+        public const uint DEFAULT_COLOR_INPUTERR            = 0xFFFF8000;   // å…¥åŠ›ã‚¨ãƒ©ãƒ¼é€šçŸ¥è‰²(ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ«ã®èƒŒæ™¯)
 
-        public const uint DEFAULT_COLOR_DIM                 = 0xFFB8C9C0;   // ŠOŒ`F
-        public const uint DEFAULT_COLOR_DRL                 = 0xFFC0C0C0;   // ƒhƒŠƒ‹ŒŠ—ÖŠs
-        public const uint DEFAULT_COLOR_STC                 = 0xFFAC5959;   // •”•i–Êƒ\ƒ‹ƒ_ƒŒƒWƒXƒg
-        public const uint DEFAULT_COLOR_STS                 = 0xFF4F4F9D;   // ”¼“c–Êƒ\ƒ‹ƒ_ƒŒƒWƒXƒg
-        public const uint DEFAULT_COLOR_DOC                 = 0xFFDCBCA5;   // •”•i–ÊƒhƒLƒ…ƒƒ“ƒg
-        public const uint DEFAULT_COLOR_PLC                 = 0xFFFCC403;   // •”•i–ÊƒVƒ‹ƒN
-        public const uint DEFAULT_COLOR_PLS                 = 0xFF3588A4;   // ”¼“c–ÊƒVƒ‹ƒN
-        public const uint DEFAULT_COLOR_CMP                 = 0xFFFF8080;   // •”•i–Êƒpƒ^[ƒ“
-        public const uint DEFAULT_COLOR_L2                  = 0xFF800000;   // L2ƒpƒ^[ƒ“
-        public const uint DEFAULT_COLOR_L3                  = 0xFF403080;   // L3ƒpƒ^[ƒ“
-        public const uint DEFAULT_COLOR_MMC                 = 0xFF804040;   // •”•i–Êƒƒ^ƒ‹ƒ}ƒXƒN
-        public const uint DEFAULT_COLOR_MMS                 = 0xFF505080;   // ”¼“c–Êƒƒ^ƒ‹ƒ}ƒXƒN
-        public const uint DEFAULT_COLOR_SOL                 = 0xFF6060C0;   // ”¼“c–Êƒpƒ^[ƒ“
+        public const uint DEFAULT_COLOR_DIM                 = 0xFFB8C9C0;   // å¤–å½¢è‰²
+        public const uint DEFAULT_COLOR_DRL                 = 0xFFC0C0C0;   // ãƒ‰ãƒªãƒ«ç©´è¼ªéƒ­
+        public const uint DEFAULT_COLOR_STC                 = 0xFFAC5959;   // éƒ¨å“é¢ã‚½ãƒ«ãƒ€ãƒ¬ã‚¸ã‚¹ãƒˆ
+        public const uint DEFAULT_COLOR_STS                 = 0xFF4F4F9D;   // åŠç”°é¢ã‚½ãƒ«ãƒ€ãƒ¬ã‚¸ã‚¹ãƒˆ
+        public const uint DEFAULT_COLOR_DOC                 = 0xFFDCBCA5;   // éƒ¨å“é¢ãƒ‰ã‚­ãƒ¥ãƒ¡ãƒ³ãƒˆ
+        public const uint DEFAULT_COLOR_PLC                 = 0xFFFCC403;   // éƒ¨å“é¢ã‚·ãƒ«ã‚¯
+        public const uint DEFAULT_COLOR_PLS                 = 0xFF3588A4;   // åŠç”°é¢ã‚·ãƒ«ã‚¯
+        public const uint DEFAULT_COLOR_CMP                 = 0xFFFF8080;   // éƒ¨å“é¢ãƒ‘ã‚¿ãƒ¼ãƒ³
+        public const uint DEFAULT_COLOR_L2                  = 0xFF800000;   // L2ãƒ‘ã‚¿ãƒ¼ãƒ³
+        public const uint DEFAULT_COLOR_L3                  = 0xFF403080;   // L3ãƒ‘ã‚¿ãƒ¼ãƒ³
+        public const uint DEFAULT_COLOR_MMC                 = 0xFF804040;   // éƒ¨å“é¢ãƒ¡ã‚¿ãƒ«ãƒã‚¹ã‚¯
+        public const uint DEFAULT_COLOR_MMS                 = 0xFF505080;   // åŠç”°é¢ãƒ¡ã‚¿ãƒ«ãƒã‚¹ã‚¯
+        public const uint DEFAULT_COLOR_SOL                 = 0xFF6060C0;   // åŠç”°é¢ãƒ‘ã‚¿ãƒ¼ãƒ³
         public const uint DEFAULT_COLOR_PTH                 = 0xFF00A000;   // PTH
 
 
-        public const uint DEFAULT_PRINT_COLOR_DIM           = 0xFFB8C9C0;   // ˆóüF ŠOŒ`F
-        public const uint DEFAULT_PRINT_COLOR_DRL           = 0xFFC0C0C0;   // ˆóüF ƒhƒŠƒ‹ŒŠ—ÖŠs
-        public const uint DEFAULT_PRINT_COLOR_STC           = 0xFFAC5959;   // ˆóüF •”•i–Êƒ\ƒ‹ƒ_ƒŒƒWƒXƒg
-        public const uint DEFAULT_PRINT_COLOR_STS           = 0xFF4F4F9D;   // ˆóüF ”¼“c–Êƒ\ƒ‹ƒ_ƒŒƒWƒXƒg
-        public const uint DEFAULT_PRINT_COLOR_DOC           = 0xFFDCBCA5;   // ˆóüF •”•i–ÊƒhƒLƒ…ƒƒ“ƒg
-        public const uint DEFAULT_PRINT_COLOR_PLC           = 0xFFFCC403;   // ˆóüF •”•i–ÊƒVƒ‹ƒN
-        public const uint DEFAULT_PRINT_COLOR_PLS           = 0xFF3588A4;   // ˆóüF ”¼“c–ÊƒVƒ‹ƒN
-        public const uint DEFAULT_PRINT_COLOR_CMP           = 0xFFFF8080;   // ˆóüF •”•i–Êƒpƒ^[ƒ“
-        public const uint DEFAULT_PRINT_COLOR_L2            = 0xFF800000;   // ˆóüF L2ƒpƒ^[ƒ“
-        public const uint DEFAULT_PRINT_COLOR_L3            = 0xFF403080;   // ˆóüF L3ƒpƒ^[ƒ“
-        public const uint DEFAULT_PRINT_COLOR_MMC           = 0xFF804040;   // ˆóüF •”•i–Êƒƒ^ƒ‹ƒ}ƒXƒN
-        public const uint DEFAULT_PRINT_COLOR_MMS           = 0xFF505080;   // ˆóüF ”¼“c–Êƒƒ^ƒ‹ƒ}ƒXƒN
-        public const uint DEFAULT_PRINT_COLOR_SOL           = 0xFF6060C0;   // ˆóüF ”¼“c–Êƒpƒ^[ƒ“
-        public const uint DEFAULT_PRINT_COLOR_PTH           = 0xFF00A000;   // ˆóüF PTH
+        public const uint DEFAULT_PRINT_COLOR_DIM           = 0xFFB8C9C0;   // å°åˆ·è‰² å¤–å½¢è‰²
+        public const uint DEFAULT_PRINT_COLOR_DRL           = 0xFFC0C0C0;   // å°åˆ·è‰² ãƒ‰ãƒªãƒ«ç©´è¼ªéƒ­
+        public const uint DEFAULT_PRINT_COLOR_STC           = 0xFFAC5959;   // å°åˆ·è‰² éƒ¨å“é¢ã‚½ãƒ«ãƒ€ãƒ¬ã‚¸ã‚¹ãƒˆ
+        public const uint DEFAULT_PRINT_COLOR_STS           = 0xFF4F4F9D;   // å°åˆ·è‰² åŠç”°é¢ã‚½ãƒ«ãƒ€ãƒ¬ã‚¸ã‚¹ãƒˆ
+        public const uint DEFAULT_PRINT_COLOR_DOC           = 0xFFDCBCA5;   // å°åˆ·è‰² éƒ¨å“é¢ãƒ‰ã‚­ãƒ¥ãƒ¡ãƒ³ãƒˆ
+        public const uint DEFAULT_PRINT_COLOR_PLC           = 0xFFFCC403;   // å°åˆ·è‰² éƒ¨å“é¢ã‚·ãƒ«ã‚¯
+        public const uint DEFAULT_PRINT_COLOR_PLS           = 0xFF3588A4;   // å°åˆ·è‰² åŠç”°é¢ã‚·ãƒ«ã‚¯
+        public const uint DEFAULT_PRINT_COLOR_CMP           = 0xFFFF8080;   // å°åˆ·è‰² éƒ¨å“é¢ãƒ‘ã‚¿ãƒ¼ãƒ³
+        public const uint DEFAULT_PRINT_COLOR_L2            = 0xFF800000;   // å°åˆ·è‰² L2ãƒ‘ã‚¿ãƒ¼ãƒ³
+        public const uint DEFAULT_PRINT_COLOR_L3            = 0xFF403080;   // å°åˆ·è‰² L3ãƒ‘ã‚¿ãƒ¼ãƒ³
+        public const uint DEFAULT_PRINT_COLOR_MMC           = 0xFF804040;   // å°åˆ·è‰² éƒ¨å“é¢ãƒ¡ã‚¿ãƒ«ãƒã‚¹ã‚¯
+        public const uint DEFAULT_PRINT_COLOR_MMS           = 0xFF505080;   // å°åˆ·è‰² åŠç”°é¢ãƒ¡ã‚¿ãƒ«ãƒã‚¹ã‚¯
+        public const uint DEFAULT_PRINT_COLOR_SOL           = 0xFF6060C0;   // å°åˆ·è‰² åŠç”°é¢ãƒ‘ã‚¿ãƒ¼ãƒ³
+        public const uint DEFAULT_PRINT_COLOR_PTH           = 0xFF00A000;   // å°åˆ·è‰² PTH
 
 
 		private static uint nColorBackground = DEFAULT_COLOR_BACKGROUND;
@@ -168,11 +168,11 @@ namespace mbe
 			
 
 		/// <summary>
-		/// İ’èƒf[ƒ^‚©‚çFİ’è‚ğ“Ç‚İ‚Ş
+		/// è¨­å®šãƒ‡ãƒ¼ã‚¿ã‹ã‚‰è‰²è¨­å®šã‚’èª­ã¿è¾¼ã‚€
 		/// </summary>
 		/// <remarks>
-		/// İ’èƒf[ƒ^‚ÌƒfƒtƒHƒ‹ƒg’l‚Í‚·‚×‚Ä0B
-		/// İ’èƒf[ƒ^‚©‚ç“Ç‚İ‚Ü‚ê‚½’l‚ª0‚È‚çŠù’è’l‚Æ‚È‚éB
+		/// è¨­å®šãƒ‡ãƒ¼ã‚¿ã®ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆå€¤ã¯ã™ã¹ã¦0ã€‚
+		/// è¨­å®šãƒ‡ãƒ¼ã‚¿ã‹ã‚‰èª­ã¿è¾¼ã¾ã‚ŒãŸå€¤ãŒ0ãªã‚‰æ—¢å®šå€¤ã¨ãªã‚‹ã€‚
 		/// </remarks>
 		public static void LoadSettings()
 		{
@@ -302,7 +302,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// İ’èƒf[ƒ^‚ÉFİ’è‚ğ•Û‘¶‚·‚é
+		/// è¨­å®šãƒ‡ãƒ¼ã‚¿ã«è‰²è¨­å®šã‚’ä¿å­˜ã™ã‚‹
 		/// </summary>
 		public static void StoreSettings()
 		{
@@ -386,7 +386,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ”wŒiF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// èƒŒæ™¯è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint Background
 		{
@@ -396,7 +396,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ”wŒiF‚Ìæ“¾
+		/// èƒŒæ™¯è‰²ã®å–å¾—
 		/// </summary>
 		public static Color ColorBackground
 		{
@@ -404,7 +404,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ”ñì‹ÆƒGƒŠƒA‚Ì”wŒiF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// éä½œæ¥­ã‚¨ãƒªã‚¢ã®èƒŒæ™¯è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint BgNotWorkArea
 		{
@@ -414,7 +414,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ”ñì‹ÆƒGƒŠƒA‚Ì”wŒiF‚Ìæ“¾
+		/// éä½œæ¥­ã‚¨ãƒªã‚¢ã®èƒŒæ™¯è‰²ã®å–å¾—
 		/// </summary>
 		public static Color ColorBgNotWorkArea
 		{
@@ -422,7 +422,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// “ü—ÍƒGƒ‰[’Ê’mF(ƒRƒ“ƒgƒ[ƒ‹‚Ì”wŒi)‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// å…¥åŠ›ã‚¨ãƒ©ãƒ¼é€šçŸ¥è‰²(ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ«ã®èƒŒæ™¯)ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint InputErr
 		{
@@ -431,7 +431,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// “ü—ÍƒGƒ‰[’Ê’mF(ƒRƒ“ƒgƒ[ƒ‹‚Ì”wŒi)‚Ìæ“¾
+		/// å…¥åŠ›ã‚¨ãƒ©ãƒ¼é€šçŸ¥è‰²(ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ«ã®èƒŒæ™¯)ã®å–å¾—
 		/// </summary>
 		public static Color ColorInputErr
 		{
@@ -440,7 +440,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ŠOŒ`F‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// å¤–å½¢è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint Outline
 		{
@@ -449,7 +449,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ŠOŒ`F‚Ìæ“¾
+		/// å¤–å½¢è‰²ã®å–å¾—
 		/// </summary>
 		public static Color ColorOutline
 		{
@@ -459,7 +459,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ‘I‘ğ˜gF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// é¸æŠæ è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint SelectFrame
 		{
@@ -468,7 +468,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‘I‘ğ˜gF‚Ìæ“¾
+		/// é¸æŠæ è‰²ã®å–å¾—
 		/// </summary>
 		public static Color ColorSelectFrame
 		{
@@ -476,7 +476,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// \šƒJ[ƒ\ƒ‹F‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// åå­—ã‚«ãƒ¼ã‚½ãƒ«è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint CrossCursor
 		{
@@ -485,7 +485,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// \šƒJ[ƒ\ƒ‹F‚Ìæ“¾
+		/// åå­—ã‚«ãƒ¼ã‚½ãƒ«è‰²ã®å–å¾—
 		/// </summary>
 		public static Color ColorCrossCursor
 		{
@@ -495,7 +495,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// Œ´“_ƒ}[ƒNF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// åŸç‚¹ãƒãƒ¼ã‚¯è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint OriginMark
 		{
@@ -504,7 +504,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Œ´“_ƒ}[ƒNF‚Ìæ“¾
+		/// åŸç‚¹ãƒãƒ¼ã‚¯è‰²ã®å–å¾—
 		/// </summary>
 		public static Color ColorOriginMark
 		{
@@ -513,7 +513,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒOƒŠƒbƒhŒ´“_ƒ}[ƒNF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// ã‚°ãƒªãƒƒãƒ‰åŸç‚¹ãƒãƒ¼ã‚¯è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint GridOriginMark
 		{
@@ -522,7 +522,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒOƒŠƒbƒhŒ´“_ƒ}[ƒNF‚Ìæ“¾
+		/// ã‚°ãƒªãƒƒãƒ‰åŸç‚¹ãƒãƒ¼ã‚¯è‰²ã®å–å¾—
 		/// </summary>
 		public static Color ColorGridOriginMark
 		{
@@ -531,7 +531,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒXƒiƒbƒvˆÊ’uƒ}[ƒN‚ÌF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// ã‚¹ãƒŠãƒƒãƒ—ä½ç½®ãƒãƒ¼ã‚¯ã®è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint SnapPoint
 		{
@@ -540,7 +540,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒXƒiƒbƒvˆÊ’uƒ}[ƒNF‚Ìæ“¾
+		/// ã‚¹ãƒŠãƒƒãƒ—ä½ç½®ãƒãƒ¼ã‚¯è‰²ã®å–å¾—
 		/// </summary>
 		public static Color ColorSnapPoint
 		{
@@ -548,7 +548,7 @@ namespace mbe
 		}
 
         /// <summary>
-        /// ƒXƒiƒbƒvˆÊ’uƒ}[ƒN‚ÌF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// ã‚¹ãƒŠãƒƒãƒ—ä½ç½®ãƒãƒ¼ã‚¯ã®è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint ActiveSnapPoint
         {
@@ -557,7 +557,7 @@ namespace mbe
         }
 
         /// <summary>
-        /// ƒXƒiƒbƒvˆÊ’uƒ}[ƒNF‚Ìæ“¾
+        /// ã‚¹ãƒŠãƒƒãƒ—ä½ç½®ãƒãƒ¼ã‚¯è‰²ã®å–å¾—
         /// </summary>
         public static Color ColorActiveSnapPoint
         {
@@ -567,7 +567,7 @@ namespace mbe
         
         
         /// <summary>
-		/// ƒsƒ“”Ô†‚ÌF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// ãƒ”ãƒ³ç•ªå·ã®è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint PinNum
 		{
@@ -576,7 +576,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒsƒ“”Ô†‚ÌF‚Ìæ“¾
+		/// ãƒ”ãƒ³ç•ªå·ã®è‰²ã®å–å¾—
 		/// </summary>
 		public static Color ColorPinNum
 		{
@@ -584,7 +584,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒOƒŠƒbƒh‚ÌF‚Ì®”’l‚Ìİ’è‚Ææ“¾ 
+		/// ã‚°ãƒªãƒƒãƒ‰ã®è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾— 
 		/// </summary>
 		public static uint Grid
 		{
@@ -593,7 +593,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒOƒŠƒbƒh‚ÌF‚Ìæ“¾
+		/// ã‚°ãƒªãƒƒãƒ‰ã®è‰²ã®å–å¾—
 		/// </summary>
 		public static Color ColorGrid
 		{
@@ -601,7 +601,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒXƒ‹[ƒz[ƒ‹ƒpƒbƒhF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// ã‚¹ãƒ«ãƒ¼ãƒ›ãƒ¼ãƒ«ãƒ‘ãƒƒãƒ‰è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint PTH
 		{
@@ -611,7 +611,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ”¼“c–Êƒpƒ^[ƒ“F‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// åŠç”°é¢ãƒ‘ã‚¿ãƒ¼ãƒ³è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint SOL
 		{
@@ -620,7 +620,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// •”•i–Êƒpƒ^[ƒ“F‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// éƒ¨å“é¢ãƒ‘ã‚¿ãƒ¼ãƒ³è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint CMP
 		{
@@ -631,7 +631,7 @@ namespace mbe
 
 
         /// <summary>
-        /// L2ƒpƒ^[ƒ“F‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// L2ãƒ‘ã‚¿ãƒ¼ãƒ³è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint L2
         {
@@ -642,7 +642,7 @@ namespace mbe
 
 
         /// <summary>
-        /// L3ƒpƒ^[ƒ“F‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// L3ãƒ‘ã‚¿ãƒ¼ãƒ³è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint L3
         {
@@ -652,7 +652,7 @@ namespace mbe
 
 
         /// <summary>
-        /// MMCF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// MMCè‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint MMC
         {
@@ -662,7 +662,7 @@ namespace mbe
 
 
         /// <summary>
-        /// MMSF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// MMSè‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint MMS
         {
@@ -673,7 +673,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ”¼“c–Êƒ\ƒ‹ƒ_ƒŒƒWƒXƒgF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// åŠç”°é¢ã‚½ãƒ«ãƒ€ãƒ¬ã‚¸ã‚¹ãƒˆè‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint STS
 		{
@@ -683,7 +683,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// •”•i–Êƒ\ƒ‹ƒ_ƒŒƒWƒXƒgF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// éƒ¨å“é¢ã‚½ãƒ«ãƒ€ãƒ¬ã‚¸ã‚¹ãƒˆè‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint STC
 		{
@@ -694,7 +694,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ”¼“c–ÊƒVƒ‹ƒNF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// åŠç”°é¢ã‚·ãƒ«ã‚¯è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint PLS
 		{
@@ -704,7 +704,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// •”•i–ÊƒVƒ‹ƒNF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// éƒ¨å“é¢ã‚·ãƒ«ã‚¯è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint PLC
 		{
@@ -714,7 +714,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒfƒBƒƒ“ƒWƒ‡ƒ“‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// ãƒ‡ã‚£ãƒ¡ãƒ³ã‚¸ãƒ§ãƒ³ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint DIM
 		{
@@ -725,7 +725,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒhƒŠƒ‹‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// ãƒ‰ãƒªãƒ«ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint DRL
 		{
@@ -734,7 +734,7 @@ namespace mbe
 		}
 
         ///// <summary>
-        ///// ƒhƒŠƒ‹ŒŠ—ÖŠs‚ÌF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        ///// ãƒ‰ãƒªãƒ«ç©´è¼ªéƒ­ã®è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         ///// </summary>
         //public static uint Drl
         //{
@@ -743,7 +743,7 @@ namespace mbe
         //}
 
         ///// <summary>
-        ///// ƒhƒŠƒ‹ŒŠ—ÖŠs‚ÌF‚Ìæ“¾
+        ///// ãƒ‰ãƒªãƒ«ç©´è¼ªéƒ­ã®è‰²ã®å–å¾—
         ///// </summary>
         //public static Color ColorDrl
         //{
@@ -752,7 +752,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒhƒLƒ…ƒƒ“ƒgF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+		/// ãƒ‰ã‚­ãƒ¥ãƒ¡ãƒ³ãƒˆè‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public static uint DOC
 		{
@@ -763,7 +763,7 @@ namespace mbe
 
 //////////////////////////////////////////////////////////////////////////////////////////
         /// <summary>
-        /// ƒXƒ‹[ƒz[ƒ‹ƒpƒbƒhˆóüF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// ã‚¹ãƒ«ãƒ¼ãƒ›ãƒ¼ãƒ«ãƒ‘ãƒƒãƒ‰å°åˆ·è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint PRINT_PTH
         {
@@ -773,7 +773,7 @@ namespace mbe
 
 
         /// <summary>
-        /// ”¼“c–Êƒpƒ^[ƒ“ˆóüF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// åŠç”°é¢ãƒ‘ã‚¿ãƒ¼ãƒ³å°åˆ·è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint PRINT_SOL
         {
@@ -783,7 +783,7 @@ namespace mbe
 
 
         /// <summary>
-        /// •”•i–Êƒpƒ^[ƒ“ˆóüF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// éƒ¨å“é¢ãƒ‘ã‚¿ãƒ¼ãƒ³å°åˆ·è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint PRINT_CMP
         {
@@ -792,7 +792,7 @@ namespace mbe
         }
 
         /// <summary>
-        /// L2ƒpƒ^[ƒ“ˆóüF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// L2ãƒ‘ã‚¿ãƒ¼ãƒ³å°åˆ·è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint PRINT_L2
         {
@@ -803,7 +803,7 @@ namespace mbe
 
 
         /// <summary>
-        /// L3ƒpƒ^[ƒ“ˆóüF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// L3ãƒ‘ã‚¿ãƒ¼ãƒ³å°åˆ·è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint PRINT_L3
         {
@@ -814,7 +814,7 @@ namespace mbe
 
 
         /// <summary>
-        /// MMCˆóüF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// MMCå°åˆ·è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint PRINT_MMC
         {
@@ -824,7 +824,7 @@ namespace mbe
 
 
         /// <summary>
-        /// MMSˆóüF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// MMSå°åˆ·è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint PRINT_MMS
         {
@@ -834,7 +834,7 @@ namespace mbe
 
 
         /// <summary>
-        /// ”¼“c–Êƒ\ƒ‹ƒ_ƒŒƒWƒXƒgˆóüF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// åŠç”°é¢ã‚½ãƒ«ãƒ€ãƒ¬ã‚¸ã‚¹ãƒˆå°åˆ·è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint PRINT_STS
         {
@@ -844,7 +844,7 @@ namespace mbe
 
 
         /// <summary>
-        /// •”•i–Êƒ\ƒ‹ƒ_ƒŒƒWƒXƒgˆóüF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// éƒ¨å“é¢ã‚½ãƒ«ãƒ€ãƒ¬ã‚¸ã‚¹ãƒˆå°åˆ·è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint PRINT_STC
         {
@@ -853,7 +853,7 @@ namespace mbe
         }
 
         /// <summary>
-        /// ”¼“c–ÊƒVƒ‹ƒNˆóüF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// åŠç”°é¢ã‚·ãƒ«ã‚¯å°åˆ·è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint PRINT_PLS
         {
@@ -863,7 +863,7 @@ namespace mbe
 
 
         /// <summary>
-        /// •”•i–ÊƒVƒ‹ƒNˆóüF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// éƒ¨å“é¢ã‚·ãƒ«ã‚¯å°åˆ·è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint PRINT_PLC
         {
@@ -873,7 +873,7 @@ namespace mbe
 
 
         /// <summary>
-        /// ƒfƒBƒƒ“ƒWƒ‡ƒ“ˆóüF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// ãƒ‡ã‚£ãƒ¡ãƒ³ã‚¸ãƒ§ãƒ³å°åˆ·è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint PRINT_DIM
         {
@@ -884,7 +884,7 @@ namespace mbe
 
 
         /// <summary>
-        /// ƒhƒŠƒ‹ˆóüF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// ãƒ‰ãƒªãƒ«å°åˆ·è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint PRINT_DRL
         {
@@ -894,7 +894,7 @@ namespace mbe
 
 
         /// <summary>
-        /// ƒhƒLƒ…ƒƒ“ƒgˆóüF‚Ì®”’l‚Ìİ’è‚Ææ“¾
+        /// ãƒ‰ã‚­ãƒ¥ãƒ¡ãƒ³ãƒˆå°åˆ·è‰²ã®æ•´æ•°å€¤ã®è¨­å®šã¨å–å¾—
         /// </summary>
         public static uint PRINT_DOC
         {

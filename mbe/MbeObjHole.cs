@@ -1,4 +1,4 @@
-/****************************************************************************
+ï»¿/****************************************************************************
     Minimal Board Editor
     Copyright (C) 2007-2022 H.Okada Suigyodo
 *****************************************************************************/
@@ -28,13 +28,13 @@ namespace mbe
 		public const int MAX_DIA =  80000; //8mm
 
 		/// <summary>
-		/// ƒ\ƒ‹ƒ_ƒŒƒWƒXƒg‚Ìƒ}[ƒWƒ“‰Šú’l
+		/// ã‚½ãƒ«ãƒ€ãƒ¬ã‚¸ã‚¹ãƒˆã®ãƒãƒ¼ã‚¸ãƒ³åˆæœŸå€¤
 		/// </summary>
 		protected const int DEFAULT_SRMARGIN = 2000; //0.2mm
 
 
 			/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		public MbeObjHole()
 		{
@@ -49,7 +49,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒRƒs[ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ”ãƒ¼ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		/// <param name="mbeObjPin"></param>
 		public MbeObjHole(MbeObjHole mbeObjHole)
@@ -59,7 +59,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒhƒŠƒ‹Œa‚Ìæ“¾‚Æİ’è
+		/// ãƒ‰ãƒªãƒ«å¾„ã®å–å¾—ã¨è¨­å®š
 		/// </summary>
 		public int Diameter
 		{
@@ -76,7 +76,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// }–ÊƒIƒuƒWƒFƒNƒg‚²‚Æ‚ÌID’l‚ğ•Ô‚·
+		/// å›³é¢ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã”ã¨ã®IDå€¤ã‚’è¿”ã™
 		/// </summary>
 		public override MbeObjID Id()
 		{
@@ -84,7 +84,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒŒƒCƒ„[’l‚Ìæ“¾‚Æİ’è
+		/// ãƒ¬ã‚¤ãƒ¤ãƒ¼å€¤ã®å–å¾—ã¨è¨­å®š
 		/// </summary>
 		public override MbeLayer.LayerValue Layer
 		{
@@ -101,7 +101,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ”z’uw’è‰Â”\‚ÈƒŒƒCƒ„[
+		/// é…ç½®æŒ‡å®šå¯èƒ½ãªãƒ¬ã‚¤ãƒ¤ãƒ¼
 		/// </summary>
 		/// <returns></returns>
 		public static ulong SelectableLayer()
@@ -120,12 +120,12 @@ namespace mbe
 
 
 		/// <summary>
-		/// Mb3ƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ‚Ìƒƒ“ƒo[‚Ì‰ğß‚ğs‚¤
+		/// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿æ™‚ã®ãƒ¡ãƒ³ãƒãƒ¼ã®è§£é‡ˆã‚’è¡Œã†
 		/// </summary>
-		/// <param name="str1">•Ï”–¼‚Ü‚½‚Í"+"‚Ån‚Ü‚éƒuƒƒbƒNƒ^ƒO</param>
-		/// <param name="str2">•Ï”’l</param>
-		/// <param name="readCE3">ƒuƒƒbƒN“Ç‚İ‚İ‚Ég‚¤ReadCE3ƒNƒ‰ƒX</param>
-		/// <returns>³íI—¹‚ÉReadCE3.RdStatus.NoError‚ğ•Ô‚·</returns>
+		/// <param name="str1">å¤‰æ•°åã¾ãŸã¯"+"ã§å§‹ã¾ã‚‹ãƒ–ãƒ­ãƒƒã‚¯ã‚¿ã‚°</param>
+		/// <param name="str2">å¤‰æ•°å€¤</param>
+		/// <param name="readCE3">ãƒ–ãƒ­ãƒƒã‚¯èª­ã¿è¾¼ã¿æ™‚ã«ä½¿ã†ReadCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†æ™‚ã«ReadCE3.RdStatus.NoErrorã‚’è¿”ã™</returns>
 		public override ReadCE3.RdStatus RdMb3Member(string str1, string str2, ReadCE3 readCE3)
 		{
 			switch (str1) {
@@ -140,10 +140,10 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‚±‚ÌƒNƒ‰ƒX‚ÌMb3ƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ
+		/// ã“ã®ã‚¯ãƒ©ã‚¹ã®Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿
 		/// </summary>
-		/// <param name="readCE3">“Ç‚İ‚İ‘ÎÛ‚ÌReadCE3ƒNƒ‰ƒX</param>
-		/// <returns>³íI—¹‚ÉReadCE3.RdStatus.NoError ‚ğ•Ô‚·</returns>
+		/// <param name="readCE3">èª­ã¿è¾¼ã¿å¯¾è±¡ã®ReadCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†æ™‚ã«ReadCE3.RdStatus.NoError ã‚’è¿”ã™</returns>
 		public override ReadCE3.RdStatus RdMb3(ReadCE3 readCE3)
 		{
 			string str1;
@@ -166,7 +166,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Mb3ƒtƒ@ƒCƒ‹‚Öƒƒ“ƒo[‚Ì‘‚«‚İ
+		/// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã¸ãƒ¡ãƒ³ãƒãƒ¼ã®æ›¸ãè¾¼ã¿
 		/// </summary>
 		/// <param name="writeCE3"></param>
 		/// <returns></returns>
@@ -178,7 +178,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Mb3ƒtƒ@ƒCƒ‹‚Ö‚Ì‘‚«‚İ
+		/// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã¸ã®æ›¸ãè¾¼ã¿
 		/// </summary>
 		/// <param name="writeCE3"></param>
 		/// <returns></returns>
@@ -192,7 +192,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// •¡»‚ğs‚¤
+		/// è¤‡è£½ã‚’è¡Œã†
 		/// </summary>
 		/// <returns></returns>
 		public override MbeObj Duplicate()
@@ -202,7 +202,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// •`‰æ
+		/// æç”»
 		/// </summary>
 		/// <param name="dp"></param>
 		public override void Draw(DrawParam dp)
@@ -250,10 +250,10 @@ namespace mbe
 			//wd = (int)(Diameter / dp.scale) | 1;
 
 
-			#region F‚Ìİ’è
+			#region è‰²ã®è¨­å®š
 			if (dp.mode == MbeDrawMode.Print) {
                 cold = Color.White;
-                if ((dp.option & (uint)MbeDrawOption.PrintColor) != 0) {    //ƒJƒ‰[ˆóü
+                if ((dp.option & (uint)MbeDrawOption.PrintColor) != 0) {    //ã‚«ãƒ©ãƒ¼å°åˆ·
                     uint nColor;
 
                     switch (dp.layer) {
@@ -310,9 +310,9 @@ namespace mbe
 				dp.g.FillEllipse(brush, rc);
 				brush.Dispose();
 
-                //DRLƒŒƒCƒ„[‚Ö‚Ì•`‰æ‚Å‚ÍA—ÖŠs‚ğ•`‚­B
-                //ˆóü‚ÍƒvƒŠƒ“ƒ^‚Ì”\—Í‚É¶‰E‚³‚ê‚É‚­‚¢‚æ‚¤‚É•‚ğİ’è‚·‚éB
-                //ƒZƒ“ƒ^[ƒ|ƒ“ƒ`ƒ‚[ƒh‚Å‚ÍAŠ´ŒõŠî”Â‚É‚æ‚é©ì‚ğ‘z’è‚µ‚Ä‚â‚â‘¾‚ß‚Ìƒ‰ƒCƒ“‚Æ‚·‚éB
+                //DRLãƒ¬ã‚¤ãƒ¤ãƒ¼ã¸ã®æç”»ã§ã¯ã€è¼ªéƒ­ã‚’æãã€‚
+                //å°åˆ·æ™‚ã¯ãƒ—ãƒªãƒ³ã‚¿ã®èƒ½åŠ›ã«å·¦å³ã•ã‚Œã«ãã„ã‚ˆã†ã«å¹…ã‚’è¨­å®šã™ã‚‹ã€‚
+                //ã‚»ãƒ³ã‚¿ãƒ¼ãƒãƒ³ãƒãƒ¢ãƒ¼ãƒ‰ã§ã¯ã€æ„Ÿå…‰åŸºæ¿ã«ã‚ˆã‚‹è‡ªä½œã‚’æƒ³å®šã—ã¦ã‚„ã‚„å¤ªã‚ã®ãƒ©ã‚¤ãƒ³ã¨ã™ã‚‹ã€‚
 				int w = 1;
 
 				if (dp.mode == MbeDrawMode.Print) {
@@ -350,11 +350,11 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒ|ƒŠƒSƒ“‚Ì‚½‚ß‚Ì—ÖŠsƒf[ƒ^‚ğ¶¬‚·‚éB
+		/// ãƒãƒªã‚´ãƒ³ã®ãŸã‚ã®è¼ªéƒ­ãƒ‡ãƒ¼ã‚¿ã‚’ç”Ÿæˆã™ã‚‹ã€‚
 		/// </summary>
 		/// <param name="outlineList"></param>
 		/// <param name="param"></param>
-		/// <remarks>‚±‚±‚Å¶¬‚·‚é—ÖŠsƒf[ƒ^‚Í“à‘¤‚Éd‚È‚Á‚Ä‚¢‚Ä‚à—Ç‚¢‚à‚Ì‚Æ‚·‚é</remarks>
+		/// <remarks>ã“ã“ã§ç”Ÿæˆã™ã‚‹è¼ªéƒ­ãƒ‡ãƒ¼ã‚¿ã¯å†…å´ã«é‡ãªã£ã¦ã„ã¦ã‚‚è‰¯ã„ã‚‚ã®ã¨ã™ã‚‹</remarks>
 		public override void GenerateOutlineData(LinkedList<MbeGapChkObjLine> outlineList, GenOutlineParam param)
 		{
 			//if (param.layer != Layer) return;
@@ -415,7 +415,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// CAMƒf[ƒ^‚Ì¶¬ 
+		/// CAMãƒ‡ãƒ¼ã‚¿ã®ç”Ÿæˆ 
 		/// </summary>
 		/// <param name="camOut"></param>
 		public override void GenerateCamData(CamOut camOut)
@@ -445,7 +445,7 @@ namespace mbe
 		}
 
         /// <summary>
-        /// •`‰æ”ÍˆÍ‚ğ“¾‚é
+        /// æç”»ç¯„å›²ã‚’å¾—ã‚‹
         /// </summary>
         /// <returns></returns>
         public override MbeRect OccupationRect()

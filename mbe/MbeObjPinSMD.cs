@@ -1,4 +1,4 @@
-/****************************************************************************
+ï»¿/****************************************************************************
     Minimal Board Editor
     Copyright (C) 2007-2022 H.Okada Suigyodo
 *****************************************************************************/
@@ -18,7 +18,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		public MbeObjPinSMD()
 		{
@@ -31,7 +31,7 @@ namespace mbe
 		}
 
         /// <summary>
-        /// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+        /// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
         /// </summary>
         public MbeObjPinSMD(bool bPad)
         {
@@ -50,24 +50,24 @@ namespace mbe
 
 
         /// <summary>
-        /// ƒƒ^ƒ‹ƒ}ƒXƒN‚Ìk¬—Ê‰Šú’l
+        /// ãƒ¡ã‚¿ãƒ«ãƒã‚¹ã‚¯ã®ç¸®å°é‡åˆæœŸå€¤
         /// </summary>
         protected const int DEFAULT_MMREDUCE = 0; //0mm
 
         /// <summary>
-        /// ƒƒ^ƒ‹ƒ}ƒXƒN‚Ìk¬—ÊÅ‘å’l
+        /// ãƒ¡ã‚¿ãƒ«ãƒã‚¹ã‚¯ã®ç¸®å°é‡æœ€å¤§å€¤
         /// </summary>
         protected const int MAX_MMREDUCE = 2000; //0.2mm
 
         /// <summary>
-        /// ƒƒ^ƒ‹ƒ}ƒXƒN‚Ìk¬—ÊÅ¬’l
+        /// ãƒ¡ã‚¿ãƒ«ãƒã‚¹ã‚¯ã®ç¸®å°é‡æœ€å°å€¤
         /// </summary>
         protected const int MIN_MMREDUCE = 0; //0mm
 
 
         private bool constructedAsPad;
         protected int mmreduce;
-        private bool no_MM;   //ƒƒ^ƒ‹ƒ}ƒXƒNŒŠ‚ğŠJ‚¯‚È‚¢
+        private bool no_MM;   //ãƒ¡ã‚¿ãƒ«ãƒã‚¹ã‚¯ç©´ã‚’é–‹ã‘ãªã„
 
         public bool No_MM
         {
@@ -75,7 +75,7 @@ namespace mbe
             set { no_MM = value; }
         }
 
-        //private bool no_ResistMask;    //ƒŒƒWƒXƒg‚ğŠJ‚¯‚È‚¢
+        //private bool no_ResistMask;    //ãƒ¬ã‚¸ã‚¹ãƒˆã‚’é–‹ã‘ãªã„
         //public bool No_ResistMask
         //{
         //    get { return no_ResistMask; }
@@ -84,7 +84,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒRƒs[ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ”ãƒ¼ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		/// <param name="mbeObjPin"></param>
 		public MbeObjPinSMD(MbeObjPinSMD mbeObjPinSmd)
@@ -96,7 +96,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒŒƒCƒ„[’l‚Ìæ“¾‚Æİ’è
+		/// ãƒ¬ã‚¤ãƒ¤ãƒ¼å€¤ã®å–å¾—ã¨è¨­å®š
 		/// </summary>
 		public override MbeLayer.LayerValue Layer
 		{
@@ -106,18 +106,18 @@ namespace mbe
 			}
 			set
 			{
-                // >>> 2008/4/20 PAD‚ğƒVƒ‹ƒN‚É”z’u‰Â”\‚É‚·‚é
+                // >>> 2008/4/20 PADã‚’ã‚·ãƒ«ã‚¯ã«é…ç½®å¯èƒ½ã«ã™ã‚‹
                 if (value == MbeLayer.LayerValue.PLC || value == MbeLayer.LayerValue.PLS) {
                     layer = value;
                     snapLayer = (ulong)value;
                     return;
                 }
-                // <<< 2008/4/20 PAD‚ğƒVƒ‹ƒN‚É”z’u‰Â”\‚É‚·‚é
+                // <<< 2008/4/20 PADã‚’ã‚·ãƒ«ã‚¯ã«é…ç½®å¯èƒ½ã«ã™ã‚‹
 
 				if (MbeLayer.IsComponentSide(value)) {
 					layer = MbeLayer.LayerValue.CMP;
 					snapLayer =
-                            //(ulong)MbeLayer.LayerValue.PTH |      //2010/01/06ƒRƒƒ“ƒgƒAƒEƒg
+                            //(ulong)MbeLayer.LayerValue.PTH |      //2010/01/06ã‚³ãƒ¡ãƒ³ãƒˆã‚¢ã‚¦ãƒˆ
 							(ulong)MbeLayer.LayerValue.CMP |
                             (ulong)MbeLayer.LayerValue.MMC |
                             (ulong)MbeLayer.LayerValue.STC;
@@ -125,7 +125,7 @@ namespace mbe
 				} else {
 					layer = MbeLayer.LayerValue.SOL;
 					snapLayer =
-                        //(ulong)MbeLayer.LayerValue.PTH |      //2010/01/06ƒRƒƒ“ƒgƒAƒEƒg
+                        //(ulong)MbeLayer.LayerValue.PTH |      //2010/01/06ã‚³ãƒ¡ãƒ³ãƒˆã‚¢ã‚¦ãƒˆ
 							(ulong)MbeLayer.LayerValue.SOL |
                             (ulong)MbeLayer.LayerValue.MMS |
                             (ulong)MbeLayer.LayerValue.STS;
@@ -134,16 +134,16 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ”z’uw’è‰Â”\‚ÈƒŒƒCƒ„[
+		/// é…ç½®æŒ‡å®šå¯èƒ½ãªãƒ¬ã‚¤ãƒ¤ãƒ¼
 		/// </summary>
 		/// <returns></returns>
 		public static ulong SelectableLayer()
 		{
 			return
-                // >>> 2008/4/20 PAD‚ğƒVƒ‹ƒN‚É”z’u‰Â”\‚É‚·‚é
+                // >>> 2008/4/20 PADã‚’ã‚·ãƒ«ã‚¯ã«é…ç½®å¯èƒ½ã«ã™ã‚‹
                     (ulong)MbeLayer.LayerValue.PLC |
                     (ulong)MbeLayer.LayerValue.PLS |
-                // <<< 2008/4/20 PAD‚ğƒVƒ‹ƒN‚É”z’u‰Â”\‚É‚·‚é
+                // <<< 2008/4/20 PADã‚’ã‚·ãƒ«ã‚¯ã«é…ç½®å¯èƒ½ã«ã™ã‚‹
                     (ulong)MbeLayer.LayerValue.CMP |
 					(ulong)MbeLayer.LayerValue.SOL;
 		}
@@ -162,7 +162,7 @@ namespace mbe
 		}
 
         /// <summary>
-        ///  ƒƒ^ƒ‹ƒ}ƒXƒNk¬—Ê‚Ìİ’è
+        ///  ãƒ¡ã‚¿ãƒ«ãƒã‚¹ã‚¯ç¸®å°é‡ã®è¨­å®š
         /// </summary>
         public int MmReduce
         {
@@ -178,7 +178,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// }–ÊƒIƒuƒWƒFƒNƒg‚²‚Æ‚ÌID’l‚ğ•Ô‚·
+		/// å›³é¢ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã”ã¨ã®IDå€¤ã‚’è¿”ã™
 		/// </summary>
 		public override MbeObjID Id()
 		{
@@ -187,12 +187,12 @@ namespace mbe
 
 
         /// <summary>
-        /// Mb3ƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ‚Ìƒƒ“ƒo[‚Ì‰ğß‚ğs‚¤
+        /// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿æ™‚ã®ãƒ¡ãƒ³ãƒãƒ¼ã®è§£é‡ˆã‚’è¡Œã†
         /// </summary>
-        /// <param name="str1">•Ï”–¼‚Ü‚½‚Í"+"‚Ån‚Ü‚éƒuƒƒbƒNƒ^ƒO</param>
-        /// <param name="str2">•Ï”’l</param>
-        /// <param name="readCE3">ƒuƒƒbƒN“Ç‚İ‚İ‚Ég‚¤ReadCE3ƒNƒ‰ƒX</param>
-        /// <returns>³íI—¹‚ÉReadCE3.RdStatus.NoError‚ğ•Ô‚·</returns>
+        /// <param name="str1">å¤‰æ•°åã¾ãŸã¯"+"ã§å§‹ã¾ã‚‹ãƒ–ãƒ­ãƒƒã‚¯ã‚¿ã‚°</param>
+        /// <param name="str2">å¤‰æ•°å€¤</param>
+        /// <param name="readCE3">ãƒ–ãƒ­ãƒƒã‚¯èª­ã¿è¾¼ã¿æ™‚ã«ä½¿ã†ReadCE3ã‚¯ãƒ©ã‚¹</param>
+        /// <returns>æ­£å¸¸çµ‚äº†æ™‚ã«ReadCE3.RdStatus.NoErrorã‚’è¿”ã™</returns>
         public override ReadCE3.RdStatus RdMb3Member(string str1, string str2, ReadCE3 readCE3)
         {
             int n;
@@ -224,10 +224,10 @@ namespace mbe
 
 
 		/// <summary>
-		/// ‚±‚ÌƒNƒ‰ƒX‚ÌMb3ƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ
+		/// ã“ã®ã‚¯ãƒ©ã‚¹ã®Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿
 		/// </summary>
-		/// <param name="readCE3">“Ç‚İ‚İ‘ÎÛ‚ÌReadCE3ƒNƒ‰ƒX</param>
-		/// <returns>³íI—¹‚É ReadCE3.RdStatus.NoError‚ğ•Ô‚·</returns>
+		/// <param name="readCE3">èª­ã¿è¾¼ã¿å¯¾è±¡ã®ReadCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†æ™‚ã« ReadCE3.RdStatus.NoErrorã‚’è¿”ã™</returns>
 		public override ReadCE3.RdStatus RdMb3(ReadCE3 readCE3)
 		{
 			string str1;
@@ -253,11 +253,11 @@ namespace mbe
 		}
 
         /// <summary>
-        /// WriteCE3ƒNƒ‰ƒX‚Öƒƒ“ƒo[‚Ì‘‚«‚İ
+        /// WriteCE3ã‚¯ãƒ©ã‚¹ã¸ãƒ¡ãƒ³ãƒãƒ¼ã®æ›¸ãè¾¼ã¿
         /// </summary>
-        /// <param name="writeCE3">‘‚«‚İ‘ÎÛWriteCE3ƒNƒ‰ƒX</param>
-        /// <param name="origin">‘‚«‚İ‚ÌŒ´“_</param>
-        /// <returns>³íI—¹‚Åtrue</returns>
+        /// <param name="writeCE3">æ›¸ãè¾¼ã¿å¯¾è±¡WriteCE3ã‚¯ãƒ©ã‚¹</param>
+        /// <param name="origin">æ›¸ãè¾¼ã¿æ™‚ã®åŸç‚¹</param>
+        /// <returns>æ­£å¸¸çµ‚äº†ã§true</returns>
         public override bool WrMb3Member(WriteCE3 writeCE3, Point origin)
         {
             base.WrMb3Member(writeCE3, origin);
@@ -275,7 +275,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// Mb3ƒtƒ@ƒCƒ‹‚Ö‚Ì‘‚«‚İ
+		/// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã¸ã®æ›¸ãè¾¼ã¿
 		/// </summary>
 		/// <param name="writeCE3"></param>
 		/// <returns></returns>
@@ -295,7 +295,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// •¡»‚ğs‚¤
+		/// è¤‡è£½ã‚’è¡Œã†
 		/// </summary>
 		/// <returns></returns>
 		public override MbeObj Duplicate()
@@ -328,7 +328,7 @@ namespace mbe
 			Pen pen;
 
 
-			#region •`‰æƒTƒCƒY‚Ìİ’è
+			#region æç”»ã‚µã‚¤ã‚ºã®è¨­å®š
 
 			switch (dp.layer) {
 				case MbeLayer.LayerValue.PLC:
@@ -370,9 +370,9 @@ namespace mbe
 
 			#endregion
 
-			#region F‚Ìİ’è
+			#region è‰²ã®è¨­å®š
 			if (dp.mode == MbeDrawMode.Print) {
-                if ((dp.option & (uint)MbeDrawOption.PrintColor) != 0) {    //ƒJƒ‰[ˆóü
+                if ((dp.option & (uint)MbeDrawOption.PrintColor) != 0) {    //ã‚«ãƒ©ãƒ¼å°åˆ·
                     uint nColor;
                     switch (dp.layer) {
                         case MbeLayer.LayerValue.PLC:
@@ -451,7 +451,7 @@ namespace mbe
 			}
 			#endregion
 
-			#region ÀÛ‚Ì•`‰æ‚ÌÀs
+			#region å®Ÿéš›ã®æç”»ã®å®Ÿè¡Œ
 			switch (dp.layer) {
                 case MbeLayer.LayerValue.PLC:
                 case MbeLayer.LayerValue.PLS:
@@ -506,8 +506,8 @@ namespace mbe
                                 if (dp.layer == MbeLayer.LayerValue.CMP ||
                                     dp.layer == MbeLayer.LayerValue.SOL) {
                                     if (DrawPinNumFlag) {
-                                        int fontsize = (w < h ? w : h) / 2;	//‚‚³‚Æ•‚Ì¬‚³‚¢•û
-                                        bool vertical = (w < h);			//•‚ª‘å‚«‚¯‚ê‚Îc‘‚«
+                                        int fontsize = (w < h ? w : h) / 2;	//é«˜ã•ã¨å¹…ã®å°ã•ã„æ–¹
+                                        bool vertical = (w < h);			//å¹…ãŒå¤§ãã‘ã‚Œã°ç¸¦æ›¸ã
                                         DrawPinNum(dp.g, PinNum, pt, fontsize, vertical);
                                     }
                                 }
@@ -529,7 +529,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// CAMƒf[ƒ^‚Ì¶¬ 
+		/// CAMãƒ‡ãƒ¼ã‚¿ã®ç”Ÿæˆ 
 		/// </summary>
 		/// <param name="camOut"></param>
 		public override void GenerateCamData(CamOut camOut)
@@ -574,11 +574,11 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒ|ƒŠƒSƒ“‚Ì‚½‚ß‚Ì—ÖŠsƒf[ƒ^‚ğ¶¬‚·‚éB
+		/// ãƒãƒªã‚´ãƒ³ã®ãŸã‚ã®è¼ªéƒ­ãƒ‡ãƒ¼ã‚¿ã‚’ç”Ÿæˆã™ã‚‹ã€‚
 		/// </summary>
 		/// <param name="outlineList"></param>
 		/// <param name="param"></param>
-		/// <remarks>‚±‚±‚Å¶¬‚·‚é—ÖŠsƒf[ƒ^‚Í“à‘¤‚Éd‚È‚Á‚Ä‚¢‚Ä‚à—Ç‚¢‚à‚Ì‚Æ‚·‚é</remarks>
+		/// <remarks>ã“ã“ã§ç”Ÿæˆã™ã‚‹è¼ªéƒ­ãƒ‡ãƒ¼ã‚¿ã¯å†…å´ã«é‡ãªã£ã¦ã„ã¦ã‚‚è‰¯ã„ã‚‚ã®ã¨ã™ã‚‹</remarks>
 		public override void GenerateOutlineData(LinkedList<MbeGapChkObjLine> outlineList, GenOutlineParam param)
 		{
 			if (param.layer != Layer) return;

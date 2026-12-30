@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -7,11 +7,11 @@ namespace mbe
 	public class MbeLayer
 	{
 		/// <summary>
-		/// ƒŒƒCƒ„[ƒrƒbƒg enum”’l
+		/// ãƒ¬ã‚¤ãƒ¤ãƒ¼ãƒ“ãƒƒãƒˆ enumæ•°å€¤
 		/// </summary>
 		/// <remarks>
-		/// (LayerValue &amp; 0x0000000000000AAA)‚ªƒ[ƒ‚É‚È‚ç‚È‚¢‚Æ‚«‚Í”¼“c–Ê‘¤
-		/// (LayerValue &amp; 0xFF00000000000000)‚ªƒ[ƒ‚É‚È‚ç‚È‚¢ƒŒƒCƒ„[‚Í–ÊˆË‘¶«‚È‚µ
+		/// (LayerValue &amp; 0x0000000000000AAA)ãŒã‚¼ãƒ­ã«ãªã‚‰ãªã„ã¨ãã¯åŠç”°é¢å´
+		/// (LayerValue &amp; 0xFF00000000000000)ãŒã‚¼ãƒ­ã«ãªã‚‰ãªã„ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¯é¢ä¾å­˜æ€§ãªã—
 		/// </remarks>
 		public enum LayerValue : ulong
 		{
@@ -50,7 +50,7 @@ namespace mbe
             }
         }
 
-		public enum LayerIndex	//‚±‚Ì‡˜‚Å•`‰æ‚³‚ê‚é
+		public enum LayerIndex	//ã“ã®é †åºã§æç”»ã•ã‚Œã‚‹
 		{
 			PTH=0,
             MMC,
@@ -70,7 +70,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒŒƒCƒ„[–¼ •¶š—ñƒe[ƒuƒ‹
+		/// ãƒ¬ã‚¤ãƒ¤ãƒ¼å æ–‡å­—åˆ—ãƒ†ãƒ¼ãƒ–ãƒ«
 		/// </summary>
 		public static readonly string[] nameTable = 
 		{ 
@@ -91,7 +91,7 @@ namespace mbe
 		};
 
 		/// <summary>
-		/// ƒŒƒCƒ„[ ƒrƒbƒg’lƒe[ƒuƒ‹
+		/// ãƒ¬ã‚¤ãƒ¤ãƒ¼ ãƒ“ãƒƒãƒˆå€¤ãƒ†ãƒ¼ãƒ–ãƒ«
 		/// </summary>
 		public static readonly LayerValue[] valueTable =
 		{
@@ -113,7 +113,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// LayerValue’l‚É‘Î‰‚·‚éƒŒƒCƒ„[–¼‚ğ“¾‚é
+		/// LayerValueå€¤ã«å¯¾å¿œã™ã‚‹ãƒ¬ã‚¤ãƒ¤ãƒ¼åã‚’å¾—ã‚‹
 		/// </summary>
 		/// <param name="layer"></param>
 		/// <returns></returns>
@@ -129,7 +129,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// name ‚É‘Î‰‚·‚é LayerValue‚ğ•Ô‚·B
+		/// name ã«å¯¾å¿œã™ã‚‹ LayerValueã‚’è¿”ã™ã€‚
 		/// </summary>
 		/// <param name="name"></param>
 		/// <returns></returns>
@@ -145,7 +145,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// •”•i–ÊA‚Ü‚½‚Í–ÊˆË‘¶«‚Ì‚È‚¢ƒŒƒCƒ„[‚©‚Ç‚¤‚©‚ğ’²‚×‚é
+		/// éƒ¨å“é¢ã€ã¾ãŸã¯é¢ä¾å­˜æ€§ã®ãªã„ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‹ã©ã†ã‹ã‚’èª¿ã¹ã‚‹
 		/// </summary>
 		/// <param name="value"></param>
 		/// <returns></returns>
@@ -155,7 +155,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒŒƒCƒ„[’l‚ğ–Ê”½“]‚·‚é
+		/// ãƒ¬ã‚¤ãƒ¤ãƒ¼å€¤ã‚’é¢åè»¢ã™ã‚‹
 		/// </summary>
 		/// <param name="value"></param>
 		/// <returns></returns>
@@ -173,7 +173,7 @@ namespace mbe
                 case LayerValue.MMC:    return LayerValue.MMS;
                 case LayerValue.MMS:    return LayerValue.MMC;
 
-				default: return value; //DIM,DOC,PTH,DRL‚ÍƒŒƒCƒ„[‚ğ”½“]‚µ‚È‚¢
+				default: return value; //DIM,DOC,PTH,DRLã¯ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’åè»¢ã—ãªã„
 			}
 		}
 	}

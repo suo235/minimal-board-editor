@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows.Forms;
@@ -11,14 +11,14 @@ namespace mbe
 {
 	partial class MbeView
 	{
-		#region ƒfƒtƒHƒ‹ƒgƒJƒ‰[’è”
+		#region ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚«ãƒ©ãƒ¼å®šæ•°
 		public const Int32 DEFAULT_COLOR_ORIGIN_MARK = 0x808080;
 		#endregion
 
 		protected Int32 colorOriginMark = DEFAULT_COLOR_ORIGIN_MARK;
 		
 
-		//Œ´“_w’èF‚Ìİ’è‚Ææ“¾
+		//åŸç‚¹æŒ‡å®šè‰²ã®è¨­å®šã¨å–å¾—
 		public Int32 ColorOriginMark
 		{
 			get
