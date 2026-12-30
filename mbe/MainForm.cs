@@ -867,14 +867,15 @@ namespace mbe
 				mbeView.Document.ClearAll();
 				try
 				{
-                    Util.fileMutex.ReleaseMutex();
-                    Util.fileMutex.Dispose();
+                    tempMutex.ReleaseMutex();
+                    tempMutex.Dispose();
                 }
 				catch
 				{
-                    System.Diagnostics.Debug.WriteLine("catch fileMutex");
+                    System.Diagnostics.Debug.WriteLine("catch tempMutex");
                 }
-                Application.Exit();
+                MessageBox.Show("Failed to open " + Path.GetFileName(path), "MBE",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
 				return false;
             }
 			else
