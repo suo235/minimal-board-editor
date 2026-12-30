@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using System.IO;
 using System.Drawing;
 using System.Collections.Generic;
@@ -227,7 +228,7 @@ namespace mbe
                             } else {
                                 width = (double)camd.width / 10000;
                             }
-							str = string.Format("%AD{0}C,{1:0.0000}*%", dCode, width);
+							str = string.Format(CultureInfo.InvariantCulture, "%AD{0}C,{1:0.0000}*%", dCode, width);
 						} else {
                             if (m_CamOutUnit == CamOUtUnit.INCH) {
                                 width = (double)camd.width / 254000;
@@ -236,7 +237,7 @@ namespace mbe
                                 width = (double)camd.width / 10000;
                                 height = (double)camd.height / 10000;
                             }
-							str = string.Format("%AD{0}O,{1:0.0000}X{2:0.0000}*%", dCode, width, height);
+							str = string.Format(CultureInfo.InvariantCulture, "%AD{0}O,{1:0.0000}X{2:0.0000}*%", dCode, width, height);
 						}
 					} else if (camd.shape == CamOutBaseData.Shape.Rect) {
                         if (m_CamOutUnit == CamOUtUnit.INCH) {
@@ -246,7 +247,7 @@ namespace mbe
                             width = (double)camd.width / 10000;
                             height = (double)camd.height / 10000;
                         }
-						str = string.Format("%AD{0}R,{1:0.0000}X{2:0.0000}*%", dCode, width, height);
+						str = string.Format(CultureInfo.InvariantCulture, "%AD{0}R,{1:0.0000}X{2:0.0000}*%", dCode, width, height);
 					} else {
 						continue;
 					}
@@ -364,7 +365,7 @@ namespace mbe
                     } else {
                         dia = (double)camd.width / 10000;
                     }
-					str = string.Format("{0}C{1:0.0000}", tCode, dia);
+					str = string.Format(CultureInfo.InvariantCulture, "{0}C{1:0.0000}", tCode, dia);
 					streamWriter.WriteLine(str);
 				}
 			}
@@ -405,7 +406,7 @@ namespace mbe
                 } else {
                     double dx = (double)x/10000;
                     double dy = (double)y/10000;
-                    str = string.Format("X{0:###.000}Y{1:###.000}", dx, dy);
+                    str = string.Format(CultureInfo.InvariantCulture, "X{0:###.000}Y{1:###.000}", dx, dy);
                 }
 				streamWriter.WriteLine(str);
 			}
@@ -452,7 +453,7 @@ namespace mbe
                                     dia = (double)camd.width / 10000;
                                 }
                                 string platedInfo = (camd.shape == CamOutBaseData.Shape.Drill ? "NPTH" : "PTH ");
-                                string str = string.Format("{0}       {1:0.0000}     {2}     {3}", tCode, dia, platedInfo, drillCount);
+                                string str = string.Format(CultureInfo.InvariantCulture, "{0}       {1:0.0000}     {2}     {3}", tCode, dia, platedInfo, drillCount);
                                 streamWriter.WriteLine(str);
                                 camd = baseDataList[index];
                                 break;

@@ -4,6 +4,7 @@
 *****************************************************************************/
 
 using System;
+using System.Globalization;
 using System.IO;
 using System.Drawing;
 using System.Collections.Generic;
@@ -1595,14 +1596,14 @@ namespace mbe
                 foreach(MbeObjComponent obj in componentList){
                     string str;
                     MbeObjComponent mbeComp = (MbeObjComponent)obj;
-                    str = string.Format("{0},{1:##0.0####},{2:##0.0####},", mbeComp.RefNumText,
+                    str = string.Format(CultureInfo.InvariantCulture, "{0},{1:##0.0####},{2:##0.0####},", mbeComp.RefNumText,
                                                                             ((double)(mbeComp.GetPos(0).X))/10000,
                                                                             ((double)(mbeComp.GetPos(0).Y))/10000);
                     streamWriter.Write(str);
                     if(mbeComp.AngleX10 <0){
                         str = "#####,";
                     }else{
-                        str = string.Format("{0},",((double)(mbeComp.AngleX10))/10);
+                        str = string.Format(CultureInfo.InvariantCulture, "{0},",((double)(mbeComp.AngleX10))/10);
                     }
                     streamWriter.Write(str);
                     str = string.Format("{0},{1},{2}",(mbeComp.Layer== MbeLayer.LayerValue.CMP ? "Component":"Solder"),mbeComp.SigName,mbeComp.PackageName);
