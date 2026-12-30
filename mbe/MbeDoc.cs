@@ -584,14 +584,14 @@ namespace mbe
 					Point ptRB = new Point(divideAt.X + 100, divideAt.Y - 100);
 					MbeRect rc = new MbeRect(ptLT, ptRB);
 
-					if (obj.SelectIt(rc, 0xFFFFFFFF, false)) {
+					if (obj.SelectIt(rc, 0xFFFFFFFFFFFFFFFF, false)) {
 						MbeObj tempObj = obj.Duplicate();
 						obj.ClearAllSelectFlag();
 						obj.DeleteCount = opCount;
 						tempList.AddLast(tempObj);
 					}
 					if (newObj != null) {
-						if (newObj.SelectIt(rc, 0xFFFFFFFF, false)) {
+						if (newObj.SelectIt(rc, 0xFFFFFFFFFFFFFFFF, false)) {
 							MbeObj tempObj = newObj.Duplicate();
 							newObj.ClearAllSelectFlag();
 							newObj.DeleteCount = opCount;
