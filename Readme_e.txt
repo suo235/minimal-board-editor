@@ -1,11 +1,10 @@
-Minimal Board Editor (MBE) Version 0.53.02
-                                               27 Oct 2018
+Minimal Board Editor (MBE) Version 0.54.02
+                                               26 Aug 2025
 
 1. About MBE
 -------------
 MBE is a Print Circuit Board editor software.
-It needs .NET Framework 2.0 or later and it works on 
-Windows XP/Vista/7/8.x/10.
+It needs .NET Framework 4.8 and it works on Windows 10/11.
 
 You can design PCB of the following specifications.
   *Up to 300mm square.
@@ -19,18 +18,16 @@ There are excellent free gerber viewes in Internet.
 *******************
 
 This package is an archive of a solution folder created with
-Visual Studio 2008 C#.
+Visual Studio 2022 C#.
 
-Though I use Visual Stusio 2008 Standard Edition, 
-You can also build MBE with Visual C# 2008 Express Edition
+I use Visual Studio 2022 Community Edition.
 
 
 2. Install
 -----------
 
-Beforehand, please install .NET Framework 2.0 or later.
-(.NET Framework has already been installed in Windows Vista.) 
-You can get .NET Framework from Download Center of Microsoft's WEB site.
+Beforehand, please install .NET Framework 4.8.
+(.NET Framework 4.8 has already been installed in Windows 10 or later.)
 
 The following files are necessary for execution.
   * mbe\bin\Release\mbe.exe        -- executable file
@@ -43,7 +40,7 @@ Please make an appropriate folder, and copy these files in that.
 --------------
 
 Please refer to the online manual
-  http://www.suigyodo.com/online/e/manual/mbe/index.htm
+  https://www.suigyodo.com/online/e/manual/mbe/index.htm
 
 
 4. License
@@ -56,5 +53,5 @@ This program is distributed under the 2 clause BSD license.
 SUIGYODO  Hitoshi Okada
 
 hitoshi@suigyodo.com
-http://www.suigyodo.com/online/e
+https://www.suigyodo.com/online/e
 ---------------------------------
