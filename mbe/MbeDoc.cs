@@ -401,10 +401,15 @@ namespace mbe
 		{
 			if (offset.X == 0 && offset.Y == 0) return;
 			bool moveSingle = (tempList.Count == 1);	//Arcの端点移動のときだけ有効
+			bool moved = false;
 		    foreach (MbeObj obj in tempList) {
+				if (IsPositionLocked(obj)) continue;
 				obj.Move(selectedOnly, offset, ptAbs, moveSingle);
+				moved = true;
 			}
-			tempModified = true;
+			if (moved) {
+				tempModified = true;
+			}
 		}
 
 
@@ -413,11 +418,27 @@ namespace mbe
             if (x == 0 && y == 0) return;
             Point offset = new Point(x, y);
             Point ptAbs = new Point(0, 0);
+            bool moved = false;
             foreach (MbeObj obj in tempList) {
+                if (IsPositionLocked(obj)) continue;
                 obj.Move(true, offset, ptAbs, false);
+                moved = true;
             }
-            tempModified = true;
+            if (moved) {
+                tempModified = true;
+            }
         }
+
+		/// <summary>
+		/// 移動、回転、裏返しの対象から除外する図面要素かどうかを返す
+		/// </summary>
+		/// <param name="obj"></param>
+		/// <returns>位置ロックされた部品本体が選択されているときtrue</returns>
+		protected static bool IsPositionLocked(MbeObj obj)
+		{
+			if (obj.Id() != MbeObjID.MbeComponent) return false;
+			return ((MbeObjComponent)obj).IsSelectedBodyLocked();
+		}
 
 
 
@@ -503,6 +524,7 @@ namespace mbe
             pointProperty = "";
 
 			foreach (MbeObj obj in tempList) {
+				if (IsPositionLocked(obj)) continue;
 				MbePointInfo[] pinfoArray = obj.GetPosInfoArray();
 				int n = pinfoArray.Length;
 				for (int i = 0; i < n; i++) {
@@ -645,6 +667,7 @@ namespace mbe
             MbeRect rc = new MbeRect();
             bool first = true;
             foreach (MbeObj obj in tempList) {
+                if (IsPositionLocked(obj)) continue;
                 MbePointInfo[] pinfoArray = obj.GetPosInfoArray();
                 int n = pinfoArray.Length;
                 if (obj.Id() == MbeObjID.MbeComponent) {
@@ -937,10 +960,15 @@ namespace mbe
 
             Point ptCenter = TempFlipRotCenter();
 
+			bool rotated = false;
 			foreach (MbeObj obj in tempList) {
+				if (IsPositionLocked(obj)) continue;
 				obj.Rotate90(selectedOnly, ptCenter);
+				rotated = true;
 			}
-			tempModified = true;
+			if (rotated) {
+				tempModified = true;
+			}
 			return true;
 		}
 
@@ -958,11 +986,16 @@ namespace mbe
             Point ptCenter = TempFlipRotCenter();
             int hCenter = ptCenter.X;
 
+			bool flipped = false;
 			foreach (MbeObj obj in tempList) {
+				if (IsPositionLocked(obj)) continue;
 				obj.Flip(hCenter);
 				layers |= (ulong)obj.Layer;
+				flipped = true;
 			}
-			tempModified = true;
+			if (flipped) {
+				tempModified = true;
+			}
 			return true;
 		}
 
@@ -1024,6 +1057,9 @@ namespace mbe
 			if (tempList.Count == 0) return 0;
 
 			foreach (MbeObj obj in tempList) {
+				if (obj.Id() == MbeObjID.MbeComponent) {
+					((MbeObjComponent)obj).PositionLocked = false;
+				}
 				obj.SetAllSelectFlag();
 				obj.Move(false, offset, offset,false);
 				layers |= obj.ShouldBeVisibleLayer();

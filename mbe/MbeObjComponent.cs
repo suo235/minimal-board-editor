@@ -83,6 +83,17 @@ namespace mbe
 			set { positionLocked = value; }
 		}
 
+		/// <summary>
+		/// 選択されている部品本体が位置ロックされているかどうかを返す
+		/// </summary>
+		/// <remarks>
+		/// リファレンス文字列だけが選択されているときはfalseを返す。
+		/// </remarks>
+		public bool IsSelectedBodyLocked()
+		{
+			return (positionLocked && selectFlag[0]);
+		}
+
 
 		public bool DrawRefOnDoc
 		{
