@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -94,7 +94,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		public MbeObjComponent()
 		{
@@ -102,10 +102,10 @@ namespace mbe
 			posArray = new Point[posCount];
 			selectFlag = new bool[posCount];
 			selectFlag[0] = false;
-			layer = MbeLayer.LayerValue.NUL;	//–¢‰Šú‰»‚ğ•\‚·B
+			layer = MbeLayer.LayerValue.NUL;	//æœªåˆæœŸåŒ–ã‚’è¡¨ã™ã€‚
 
 			refNum = new MbeObjText();
-			refNum.Layer = MbeLayer.LayerValue.NUL;	//–¢‰Šú‰»‚ğ•\‚·B
+			refNum.Layer = MbeLayer.LayerValue.NUL;	//æœªåˆæœŸåŒ–ã‚’è¡¨ã™ã€‚
 			Point ptZero = new Point(10000, -10000);
 			refNum.SetPos(ptZero, 0);
 			contentsObj = null;
@@ -116,7 +116,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒRƒs[ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ”ãƒ¼ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		/// <param name="mbeObjPin"></param>
 		public MbeObjComponent(MbeObjComponent mbeObjComponent)
@@ -139,7 +139,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^BCMP‚É”z’u‚·‚é‚±‚Æ‚ğ‘O’ñ‚É‚µ‚ÄLinkedList‚©‚ç\’z
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã€‚CMPã«é…ç½®ã™ã‚‹ã“ã¨ã‚’å‰æã«ã—ã¦LinkedListã‹ã‚‰æ§‹ç¯‰
 		/// </summary>
 		/// <param name="ptOrigin"></param>
 		/// <param name="strReerence"></param>
@@ -171,7 +171,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// LinkedList‚ğg‚Á‚ÄcontentsObj‚ğİ’è‚·‚é
+		/// LinkedListã‚’ä½¿ã£ã¦contentsObjã‚’è¨­å®šã™ã‚‹
 		/// </summary>
 		/// <param name="objLList"></param>
 		protected void SetContentsWithLinkedList(LinkedList<MbeObj> objLList)
@@ -187,7 +187,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Ú‘±ƒ`ƒFƒbƒN‚ÌƒAƒNƒeƒBƒuó‘Ô‚ÌƒNƒŠƒA
+		/// æ¥ç¶šãƒã‚§ãƒƒã‚¯ã®ã‚¢ã‚¯ãƒ†ã‚£ãƒ–çŠ¶æ…‹ã®ã‚¯ãƒªã‚¢
 		/// </summary>
 		public override void ClearConnectCheck()
 		{
@@ -199,7 +199,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// }–ÊƒIƒuƒWƒFƒNƒg‚²‚Æ‚ÌID’l‚ğ•Ô‚·
+		/// å›³é¢ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã”ã¨ã®IDå€¤ã‚’è¿”ã™
 		/// </summary>
 		public override MbeObjID Id()
 		{
@@ -207,7 +207,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒŒƒCƒ„[’l‚Ìæ“¾‚Æİ’è
+		/// ãƒ¬ã‚¤ãƒ¤ãƒ¼å€¤ã®å–å¾—ã¨è¨­å®š
 		/// </summary>
 		public override MbeLayer.LayerValue Layer
 		{
@@ -257,7 +257,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ”z’uw’è‰Â”\‚ÈƒŒƒCƒ„[
+		/// é…ç½®æŒ‡å®šå¯èƒ½ãªãƒ¬ã‚¤ãƒ¤ãƒ¼
 		/// </summary>
 		/// <returns></returns>
 		public static ulong SelectableLayer()
@@ -363,15 +363,15 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ˆÚ“®
+		/// ç§»å‹•
 		/// </summary>
-		/// <param name="selectedOnly">‘I‘ğƒtƒ‰ƒO‚ª—§‚Á‚Ä‚¢‚é‚à‚Ì‚¾‚¯ˆÚ“®‚·‚éê‡‚Ítrue</param>
-		/// <param name="offset">ˆÚ“®—Ê</param>
+		/// <param name="selectedOnly">é¸æŠãƒ•ãƒ©ã‚°ãŒç«‹ã£ã¦ã„ã‚‹ã‚‚ã®ã ã‘ç§»å‹•ã™ã‚‹å ´åˆã¯true</param>
+		/// <param name="offset">ç§»å‹•é‡</param>
 		public override void Move(bool selectedOnly, Point offset, Point ptAbs, bool moveSingle)
 		{
 			if (selectedOnly) {
 				if (selectFlag[0] == false){
-					if (refNum.GetSelectFlag(0) == true) {//ƒŠƒtƒ@ƒŒƒ“ƒX•¶š—ñ‚¾‚¯‚ÌˆÚ“®
+					if (refNum.GetSelectFlag(0) == true) {//ãƒªãƒ•ã‚¡ãƒ¬ãƒ³ã‚¹æ–‡å­—åˆ—ã ã‘ã®ç§»å‹•
 						refNum.Move(false, offset,ptAbs,false);
 					}
 					return;
@@ -387,7 +387,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‰ñ“]
+		/// å›è»¢
 		/// </summary>
 		/// <param name="selectedOnly"></param>
 		/// <param name="ptCenter"></param>
@@ -395,7 +395,7 @@ namespace mbe
 		{
 			if (selectedOnly) {
 				if (selectFlag[0] == false) {
-					if (refNum.GetSelectFlag(0) == true) {//ƒŠƒtƒ@ƒŒƒ“ƒX•¶š—ñ‚¾‚¯‚Ì‰ñ“]
+					if (refNum.GetSelectFlag(0) == true) {//ãƒªãƒ•ã‚¡ãƒ¬ãƒ³ã‚¹æ–‡å­—åˆ—ã ã‘ã®å›è»¢
 						refNum.Rotate90(false, ptCenter);
 					}
 					return;
@@ -435,7 +435,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‘S‚Ä‚Ì‘I‘ğƒtƒ‰ƒO‚ÌƒZƒbƒg
+		/// å…¨ã¦ã®é¸æŠãƒ•ãƒ©ã‚°ã®ã‚»ãƒƒãƒˆ
 		/// </summary>
 		public override void SetAllSelectFlag()
 		{
@@ -449,7 +449,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‘S‚Ä‚Ì‘I‘ğƒtƒ‰ƒO‚ÌƒNƒŠƒA
+		/// å…¨ã¦ã®é¸æŠãƒ•ãƒ©ã‚°ã®ã‚¯ãƒªã‚¢
 		/// </summary>
 		public override void ClearAllSelectFlag()
 		{
@@ -463,9 +463,9 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‘I‘ğ‚³‚ê‚Ä‚¢‚é‚©‚Ç‚¤‚©‚Ì”»’è
+		/// é¸æŠã•ã‚Œã¦ã„ã‚‹ã‹ã©ã†ã‹ã®åˆ¤å®š
 		/// </summary>
-		/// <returns>‘I‘ğ‚³‚ê‚Ä‚¢‚é‚Æ‚«true‚ğ•Ô‚·</returns>
+		/// <returns>é¸æŠã•ã‚Œã¦ã„ã‚‹ã¨ãtrueã‚’è¿”ã™</returns>
 		public override bool IsSelected()
 		{
 			if (selectFlag[0]) return true;
@@ -474,7 +474,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// —LŒø‚©‚Ç‚¤‚©‚ğ•Ô‚·
+		/// æœ‰åŠ¹ã‹ã©ã†ã‹ã‚’è¿”ã™
 		/// </summary>
 		/// <returns></returns>
 		public override bool IsValid()
@@ -487,12 +487,12 @@ namespace mbe
 
 
 		/// <summary>
-		/// Mb3ƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ‚Ìƒƒ“ƒo[‚Ì‰ğß‚ğs‚¤
+		/// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿æ™‚ã®ãƒ¡ãƒ³ãƒãƒ¼ã®è§£é‡ˆã‚’è¡Œã†
 		/// </summary>
-		/// <param name="str1">•Ï”–¼‚Ü‚½‚Í"+"‚Ån‚Ü‚éƒuƒƒbƒNƒ^ƒO</param>
-		/// <param name="str2">•Ï”’l</param>
-		/// <param name="readCE3">ƒuƒƒbƒN“Ç‚İ‚İ‚Ég‚¤ReadCE3ƒNƒ‰ƒX</param>
-		/// <returns>³íI—¹‚ÉReadCE3.RdStatus.NoError‚ğ•Ô‚·</returns>
+		/// <param name="str1">å¤‰æ•°åã¾ãŸã¯"+"ã§å§‹ã¾ã‚‹ãƒ–ãƒ­ãƒƒã‚¯ã‚¿ã‚°</param>
+		/// <param name="str2">å¤‰æ•°å€¤</param>
+		/// <param name="readCE3">ãƒ–ãƒ­ãƒƒã‚¯èª­ã¿è¾¼ã¿æ™‚ã«ä½¿ã†ReadCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†æ™‚ã«ReadCE3.RdStatus.NoErrorã‚’è¿”ã™</returns>
 		public override ReadCE3.RdStatus RdMb3Member(string str1, string str2, ReadCE3 readCE3)
 		{
 			string _str1;
@@ -554,10 +554,10 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‚±‚ÌƒNƒ‰ƒX‚ÌMb3ƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ
+		/// ã“ã®ã‚¯ãƒ©ã‚¹ã®Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿
 		/// </summary>
-		/// <param name="readCE3">“Ç‚İ‚İ‘ÎÛ‚ÌReadCE3ƒNƒ‰ƒX</param>
-		/// <returns>³íI—¹‚ÉReadCE3.RdStatus.NoError ‚ğ•Ô‚·</returns>
+		/// <param name="readCE3">èª­ã¿è¾¼ã¿å¯¾è±¡ã®ReadCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†æ™‚ã«ReadCE3.RdStatus.NoError ã‚’è¿”ã™</returns>
 		public override ReadCE3.RdStatus RdMb3(ReadCE3 readCE3)
 		{
 			string str1;
@@ -612,11 +612,11 @@ namespace mbe
 
 
 		/// <summary>
-		/// WriteCE3ƒNƒ‰ƒX‚Öƒƒ“ƒo[‚Ì‘‚«‚İ
+		/// WriteCE3ã‚¯ãƒ©ã‚¹ã¸ãƒ¡ãƒ³ãƒãƒ¼ã®æ›¸ãè¾¼ã¿
 		/// </summary>
-		/// <param name="writeCE3">‘‚«‚İ‘ÎÛWriteCE3ƒNƒ‰ƒX</param>
-		/// <param name="origin">‘‚«‚İ‚ÌŒ´“_</param>
-		/// <returns>³íI—¹‚Åtrue</returns>
+		/// <param name="writeCE3">æ›¸ãè¾¼ã¿å¯¾è±¡WriteCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <param name="origin">æ›¸ãè¾¼ã¿æ™‚ã®åŸç‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†ã§true</returns>
 		public override bool WrMb3Member(WriteCE3 writeCE3, Point origin)
 		{
 			base.WrMb3Member(writeCE3, origin);
@@ -645,7 +645,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Mb3ƒtƒ@ƒCƒ‹‚Ö‚Ì‘‚«‚İ
+		/// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã¸ã®æ›¸ãè¾¼ã¿
 		/// </summary>
 		/// <param name="writeCE3"></param>
 		/// <returns></returns>
@@ -659,7 +659,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// •¡»‚ğs‚¤
+		/// è¤‡è£½ã‚’è¡Œã†
 		/// </summary>
 		/// <returns></returns>
 		public override MbeObj Duplicate()
@@ -669,14 +669,14 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‘I‘ğ‚ğs‚¤
+		/// é¸æŠã‚’è¡Œã†
 		/// </summary>
 		/// <param name="rc"></param>
 		/// <param name="layerMask"></param>
 		/// <param name="pointMode"></param>
-		/// <returns>‘I‘ğ‘ÎÛ‚¾‚Á‚½‚Æ‚«‚Étrue‚ğ•Ô‚·</returns>
+		/// <returns>é¸æŠå¯¾è±¡ã ã£ãŸã¨ãã«trueã‚’è¿”ã™</returns>
 		/// <remarks>
-		/// ‘I‘ğ‘ÎÛ‚¾‚Á‚½ê‡‚É‚Í‘I‘ğƒtƒ‰ƒO‚ªƒZƒbƒg‚³‚ê‚éB
+		/// é¸æŠå¯¾è±¡ã ã£ãŸå ´åˆã«ã¯é¸æŠãƒ•ãƒ©ã‚°ãŒã‚»ãƒƒãƒˆã•ã‚Œã‚‹ã€‚
 		/// </remarks>
 		public override bool SelectIt(MbeRect rc, ulong layerMask, bool pointMode)
 		{
@@ -716,7 +716,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ConChk‚Ì‚½‚ß‚Ìí‚Ìæ“¾
+		/// ConChkã®ãŸã‚ã®ç¨®ã®å–å¾—
 		/// </summary>
 		/// <param name="rc"></param>
 		/// <param name="layerMask"></param>
@@ -744,7 +744,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// •`‰æ(abstract ƒƒ\ƒbƒh)
+		/// æç”»(abstract ãƒ¡ã‚½ãƒƒãƒ‰)
 		/// </summary>
 		/// <param name="dp"></param>
 		public override void Draw(DrawParam dp)
@@ -774,7 +774,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// CAMƒf[ƒ^‚Ì¶¬ 
+		/// CAMãƒ‡ãƒ¼ã‚¿ã®ç”Ÿæˆ 
 		/// </summary>
 		/// <param name="camOut"></param>
 		public override void GenerateCamData(CamOut camOut)
@@ -788,10 +788,10 @@ namespace mbe
 		}
 
         /// <summary>
-        /// •`‰æ”ÍˆÍ‚ğ“¾‚é
+        /// æç”»ç¯„å›²ã‚’å¾—ã‚‹
         /// </summary>
         /// <returns></returns>
-        /// <remarks>•sŠ®‘S”Å 2008/08/15</remarks>
+        /// <remarks>ä¸å®Œå…¨ç‰ˆ 2008/08/15</remarks>
         public override MbeRect OccupationRect()
         {
             MbeRect rc = new MbeRect();

@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -58,13 +58,13 @@ namespace mbe
 			labelWidthRange.Text = String.Format("({0:##0.0###} - {1:##0.0###}mm)", min, max);
             SetValueToCtrl();
 
-            //Bending‚Ìƒ^ƒCƒv‚Ìƒ{ƒ^ƒ“ƒCƒ[ƒW‚Ì‘I‘ğ
+            //Bendingã®ã‚¿ã‚¤ãƒ—ã®ãƒœã‚¿ãƒ³ã‚¤ãƒ¡ãƒ¼ã‚¸ã®é¸æŠ
             int imageIndex = 0;
-            //‰Eã‚ª‚è?
+            //å³ä¸ŠãŒã‚Š?
             imageIndex |= ((p0.X < p1.X && p0.Y < p1.Y || p0.X > p1.X && p0.Y > p1.Y) ? 4 : 0);  
-            //c’·?
+            //ç¸¦é•·?
             imageIndex |= ((Math.Abs(p0.X - p1.X) < Math.Abs(p0.Y - p1.Y)) ? 2 : 0);
-            //‰ºn“_?
+            //ä¸‹å§‹ç‚¹?
             imageIndex |= ((p0.Y < p1.Y) ? 1 : 0);
 
             radioStyleBending1.ImageIndex = (imageIndex ^ 1) + 3;
@@ -170,7 +170,7 @@ namespace mbe
 
         private void LoadMyStandard()
         {
-            //MyStandard’l‚Ìƒ[ƒh
+            //MyStandardå€¤ã®ãƒ­ãƒ¼ãƒ‰
             string strMyStdInfo = Properties.Settings.Default.MyStandardLineString;
             MbeMyStd[] myStdInfoArray = MbeMyStd.LoadMyStdInfoArray(strMyStdInfo);
 

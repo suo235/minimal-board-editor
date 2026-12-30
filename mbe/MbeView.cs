@@ -1,4 +1,4 @@
-/****************************************************************************
+ï»¿/****************************************************************************
     Minimal Board Editor
     Copyright (C) 2007-2022 H.Okada Suigyodo
 *****************************************************************************/
@@ -20,121 +20,121 @@ namespace mbe
 {
 	partial class  MbeView : ScrollableControl
 	{
-		#region ’è”‚Ì’è‹`
+		#region å®šæ•°ã®å®šç¾©
 
 		/// <summary>
-		/// ƒrƒbƒgƒ}ƒbƒvƒ‚[ƒh‚Å‚ÌƒJƒ‰[ˆóü‚ÌÅ‘å‰ğ‘œ“x(dpi)
+		/// ãƒ“ãƒƒãƒˆãƒãƒƒãƒ—ãƒ¢ãƒ¼ãƒ‰ã§ã®ã‚«ãƒ©ãƒ¼å°åˆ·ã®æœ€å¤§è§£åƒåº¦(dpi)
 		/// </summary>
         public const int COLOR_PRINT_BMP_MAX_RESOLUTION = 600;
 
         ///// <summary>
-        ///// ƒ[ƒNƒGƒŠƒA‚Ìİ’è‰Â”\‚ÈÅ‘å•(0.0001mm’PˆÊ)
+        ///// ãƒ¯ãƒ¼ã‚¯ã‚¨ãƒªã‚¢ã®è¨­å®šå¯èƒ½ãªæœ€å¤§å¹…(0.0001mmå˜ä½)
         ///// </summary>
         //public const int WORK_AREA_MAX_WIDTH = 8000000;
 
         ///// <summary>
-        ///// ƒ[ƒNƒGƒŠƒA‚ÌƒfƒtƒHƒ‹ƒg‚Ì•(0.0001mm’PˆÊ)
+        ///// ãƒ¯ãƒ¼ã‚¯ã‚¨ãƒªã‚¢ã®ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã®å¹…(0.0001mmå˜ä½)
         ///// </summary>
         //public const int WORK_AREA_DEFAULT_WIDTH = 3000000;
 
         ///// <summary>
-        ///// ƒ[ƒNƒGƒŠƒA‚Ìİ’è‰Â”\‚ÈÅ¬•(0.0001mm’PˆÊ)
+        ///// ãƒ¯ãƒ¼ã‚¯ã‚¨ãƒªã‚¢ã®è¨­å®šå¯èƒ½ãªæœ€å°å¹…(0.0001mmå˜ä½)
         ///// </summary>
         //public const int WORK_AREA_MIN_WIDTH = 500000;
 
         ///// <summary>
-        /////ƒ[ƒNƒGƒŠƒA‚Ìİ’è‰Â”\‚ÈÅ‘å‚(0.0001mm’PˆÊ) 
+        /////ãƒ¯ãƒ¼ã‚¯ã‚¨ãƒªã‚¢ã®è¨­å®šå¯èƒ½ãªæœ€å¤§é«˜(0.0001mmå˜ä½) 
         ///// </summary>
         //public const int WORK_AREA_MAX_HEIGHT = 8000000;
 
         ///// <summary>
-        ///// ƒ[ƒNƒGƒŠƒA‚ÌƒfƒtƒHƒ‹ƒg‚Ì‚‚³(0.0001mm’PˆÊ)
+        ///// ãƒ¯ãƒ¼ã‚¯ã‚¨ãƒªã‚¢ã®ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã®é«˜ã•(0.0001mmå˜ä½)
         ///// </summary>
         //public const int WORK_AREA_DEFAULT_HEIGHT = 3000000;
 
         ///// <summary>
-        /////ƒ[ƒNƒGƒŠƒA‚Ìİ’è‰Â”\‚ÈÅ¬‚(0.0001mm’PˆÊ) 
+        /////ãƒ¯ãƒ¼ã‚¯ã‚¨ãƒªã‚¢ã®è¨­å®šå¯èƒ½ãªæœ€å°é«˜(0.0001mmå˜ä½) 
         ///// </summary>
         //public const int WORK_AREA_MIN_HEIGHT = 500000;
 
 		/// <summary>
-		///ƒ[ƒNƒGƒŠƒA‚ÌüˆÍ‚Ì‰Šúƒ}[ƒWƒ“ 
+		///ãƒ¯ãƒ¼ã‚¯ã‚¨ãƒªã‚¢ã®å‘¨å›²ã®åˆæœŸãƒãƒ¼ã‚¸ãƒ³ 
 		/// </summary>
 		private const int WORK_AREA_MARGIN_BASE = 500000;
 
 		/// <summary>
-		/// •\¦‚É‚¨‚¯‚éÅ‘åk¬—¦B1ƒsƒNƒZƒ‹‚ ‚½‚è‚ÌÀ¡–@B(0.0001mm’PˆÊ)
+		/// è¡¨ç¤ºã«ãŠã‘ã‚‹æœ€å¤§ç¸®å°ç‡ã€‚1ãƒ”ã‚¯ã‚»ãƒ«ã‚ãŸã‚Šã®å®Ÿå¯¸æ³•ã€‚(0.0001mmå˜ä½)
 		/// </summary>
 		public const double MAX_DISPLAY_SCALE = 10000;
 
 		/// <summary>
-		/// •\¦‚É‚¨‚¯‚éÅ¬k¬—¦B1ƒsƒNƒZƒ‹‚ ‚½‚è‚ÌÀ¡–@B(0.0001mm’PˆÊ)
+		/// è¡¨ç¤ºã«ãŠã‘ã‚‹æœ€å°ç¸®å°ç‡ã€‚1ãƒ”ã‚¯ã‚»ãƒ«ã‚ãŸã‚Šã®å®Ÿå¯¸æ³•ã€‚(0.0001mmå˜ä½)
 		/// </summary>
 		public const double MIN_DISPLAY_SCALE = 1;
 
 		/// <summary>
-		/// •\¦‚É‚¨‚¯‚é‰Šúk¬—¦B1ƒsƒNƒZƒ‹‚ ‚½‚è‚ÌÀ¡–@B(0.0001mm’PˆÊ)
+		/// è¡¨ç¤ºã«ãŠã‘ã‚‹åˆæœŸç¸®å°ç‡ã€‚1ãƒ”ã‚¯ã‚»ãƒ«ã‚ãŸã‚Šã®å®Ÿå¯¸æ³•ã€‚(0.0001mmå˜ä½)
 		/// </summary>
 		public const double INITIAL_DISPLAY_SCALE = 1270.0F;
 
 		/// <summary>
-		///‰ŠúƒXƒNƒ[ƒ‹ˆÊ’u 
+		///åˆæœŸã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ä½ç½® 
 		/// </summary>
 		public const double INITIAL_SCROLL_POS = 0.2F;
 
         ///// <summary>
-        ///// ‰ŠúƒOƒŠƒbƒhŠÔŠu(0.0001mm’PˆÊ)
+        ///// åˆæœŸã‚°ãƒªãƒƒãƒ‰é–“éš”(0.0001mmå˜ä½)
         ///// </summary>
         //public const int INITIAL_GRID_VALUE = 12700;
 
         ///// <summary>
-        ///// Å‘åƒOƒŠƒbƒhŠÔŠu(0.0001mm’PˆÊ)
+        ///// æœ€å¤§ã‚°ãƒªãƒƒãƒ‰é–“éš”(0.0001mmå˜ä½)
         ///// </summary>
         //public const int MAX_GRID_VALUE = 100000;
 
         ///// <summary>
-        ///// Å¬ƒOƒŠƒbƒhŠÔŠu(0.0001mm’PˆÊ)
+        ///// æœ€å°ã‚°ãƒªãƒƒãƒ‰é–“éš”(0.0001mmå˜ä½)
         ///// </summary>
         //public const int MIN_GRID_VALUE = 10;
 
         ///// <summary>
-        ///// ‰ŠúƒOƒŠƒbƒh•\¦ŠÔŠu(ƒOƒŠƒbƒh‚Ì–{”)
+        ///// åˆæœŸã‚°ãƒªãƒƒãƒ‰è¡¨ç¤ºé–“éš”(ã‚°ãƒªãƒƒãƒ‰ã®æœ¬æ•°)
         ///// </summary>
         //public const int INITIAL_GRID_DISPLAY_EVERY = 10;
 
         ///// <summary>
-        ///// Å‘åƒOƒŠƒbƒh•\¦ŠÔŠu(ƒOƒŠƒbƒh‚Ì–{”)
+        ///// æœ€å¤§ã‚°ãƒªãƒƒãƒ‰è¡¨ç¤ºé–“éš”(ã‚°ãƒªãƒƒãƒ‰ã®æœ¬æ•°)
         ///// </summary>
         //public const int MAX_GRID_DISPLAY_EVERY = 1000;
 		
         ///// <summary>
-        ///// Å¬ƒOƒŠƒbƒh•\¦ŠÔŠu(ƒOƒŠƒbƒh‚Ì–{”)
+        ///// æœ€å°ã‚°ãƒªãƒƒãƒ‰è¡¨ç¤ºé–“éš”(ã‚°ãƒªãƒƒãƒ‰ã®æœ¬æ•°)
         ///// </summary>
         //public const int MIN_GRID_DISPLAY_EVERY = 1;
 
 
 		/// <summary>
-		/// Zoom In/Out‚µ‚½‚Æ‚«‚ÌA•\¦‚É‚¨‚¯‚ék¬—¦‚Ì•Ï‰»—¦‚ÌƒfƒtƒHƒ‹ƒg’l
+		/// Zoom In/Outã—ãŸã¨ãã®ã€è¡¨ç¤ºã«ãŠã‘ã‚‹ç¸®å°ç‡ã®å¤‰åŒ–ç‡ã®ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆå€¤
 		/// </summary>
 		public const double DEFAULT_ZOOM_STEP = 1.5F;
 
 		/// <summary>
-		/// ƒ}ƒEƒX‚ÌƒzƒC[ƒ‹‚ÌƒXƒeƒbƒv 
+		/// ãƒã‚¦ã‚¹ã®ãƒ›ã‚¤ãƒ¼ãƒ«ã®ã‚¹ãƒ†ãƒƒãƒ— 
 		/// </summary>
 		/// <remarks>
-		/// ƒzƒC[ƒ‹‚Ì•Ï‰»—Ê‚ª‚±‚ê‚ğ‰z‚¦‚é‚½‚Ñ‚ÉZoomIn/Out‚ğs‚¤
+		/// ãƒ›ã‚¤ãƒ¼ãƒ«ã®å¤‰åŒ–é‡ãŒã“ã‚Œã‚’è¶Šãˆã‚‹ãŸã³ã«ZoomIn/Outã‚’è¡Œã†
 		/// </remarks>
 		public const int MOUSE_WHEEL_STEP = 120;
 
 		
 		/// <summary>
-		/// ˆóüƒ}[ƒWƒ“‚ÌÅ‘å’l
+		/// å°åˆ·ãƒãƒ¼ã‚¸ãƒ³ã®æœ€å¤§å€¤
 		/// </summary>
 		public const int PRINT_MARGIN_MAX = 300000;
 
 
 		/// <summary>
-		/// ˆóüƒ}[ƒWƒ“‚ÌƒfƒtƒHƒ‹ƒg
+		/// å°åˆ·ãƒãƒ¼ã‚¸ãƒ³ã®ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆ
 		/// </summary>
 		public const int PRINT_MARGIN_DEFAULT = 254000;
 
@@ -150,52 +150,52 @@ namespace mbe
         public static MbeLib toolMarkLib = null;
 
 		/// <summary>
-		/// View‚Ìƒ‚[ƒh
+		/// Viewã®ãƒ¢ãƒ¼ãƒ‰
 		/// </summary>
 		public enum ModeMajor
 		{
 			/// <summary>
-			/// ƒZƒŒƒNƒ^ƒc[ƒ‹ƒ‚[ƒh
+			/// ã‚»ãƒ¬ã‚¯ã‚¿ãƒ„ãƒ¼ãƒ«ãƒ¢ãƒ¼ãƒ‰
 			/// </summary>
 			SelectorMode = 1,
 			/// <summary>
-			/// ƒOƒŠƒbƒhŒ´“_‚Ìİ’èƒ‚[ƒh
+			/// ã‚°ãƒªãƒƒãƒ‰åŸç‚¹ã®è¨­å®šãƒ¢ãƒ¼ãƒ‰
 			/// </summary>
 			SetGridOriginMode,
 			/// <summary>
-			/// Ú‘±ƒ`ƒFƒbƒNƒ‚[ƒh
+			/// æ¥ç¶šãƒã‚§ãƒƒã‚¯ãƒ¢ãƒ¼ãƒ‰
 			/// </summary>
 			ConChkMode,
 			/// <summary>
-			/// ƒz[ƒ‹”z’u
+			/// ãƒ›ãƒ¼ãƒ«é…ç½®
 			/// </summary>
 			PlaceHole,
 			/// <summary>
-			/// ƒXƒ‹[ƒz[ƒ‹ƒsƒ“”z’u
+			/// ã‚¹ãƒ«ãƒ¼ãƒ›ãƒ¼ãƒ«ãƒ”ãƒ³é…ç½®
 			/// </summary>
 			PlacePTH,
 			/// <summary>
-			/// ƒ‰ƒCƒ“”z’u
+			/// ãƒ©ã‚¤ãƒ³é…ç½®
 			/// </summary>
 			PlaceLine,
 			/// <summary>
-			/// ‰~ŒÊ”z’u
+			/// å††å¼§é…ç½®
 			/// </summary>
 			PlaceArc,
 			/// <summary>
-			/// •¶š—ñ”z’u
+			/// æ–‡å­—åˆ—é…ç½®
 			/// </summary>
 			PlaceText,
 			/// <summary>
-			/// ƒpƒbƒh”z’u
+			/// ãƒ‘ãƒƒãƒ‰é…ç½®
 			/// </summary>
 			PlacePad,
 			/// <summary>
-			/// ƒ|ƒŠƒSƒ“”z’u
+			/// ãƒãƒªã‚´ãƒ³é…ç½®
 			/// </summary>
 			PlacePolygon,
 			/// <summary>
-			/// ƒRƒ“ƒ|[ƒlƒ“ƒg”z’u
+			/// ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆé…ç½®
 			/// </summary>
 			PlaceComponent,
             /// <summary>
@@ -208,19 +208,19 @@ namespace mbe
 		#endregion
 
 		/// <summary>
-		/// ƒŒƒCƒ„[î•ñ‚ª•Ï‚í‚Á‚½‚Æ‚«‚Ì’Ê’mƒfƒŠƒQ[ƒg
+		/// ãƒ¬ã‚¤ãƒ¤ãƒ¼æƒ…å ±ãŒå¤‰ã‚ã£ãŸã¨ãã®é€šçŸ¥ãƒ‡ãƒªã‚²ãƒ¼ãƒˆ
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
 		public delegate void LayerSelectChangeEventHandler(object sender, LayerInfoEventArgs e);
 
 		/// <summary>
-		/// ƒŒƒCƒ„[î•ñ‚ª•Ï‚í‚Á‚½‚Æ‚«‚Ì’Ê’mƒnƒ“ƒhƒ‰
+		/// ãƒ¬ã‚¤ãƒ¤ãƒ¼æƒ…å ±ãŒå¤‰ã‚ã£ãŸã¨ãã®é€šçŸ¥ãƒãƒ³ãƒ‰ãƒ©
 		/// </summary>
 		public event LayerSelectChangeEventHandler LayerSelectChange;
 
 		/// <summary>
-		/// ƒrƒ…[©g‚ªƒ‚[ƒh‚ğ•ÏX‚µ‚½‚Æ‚«‚Ì’Ê’mƒfƒŠƒQ[ƒg
+		/// ãƒ“ãƒ¥ãƒ¼è‡ªèº«ãŒãƒ¢ãƒ¼ãƒ‰ã‚’å¤‰æ›´ã—ãŸã¨ãã®é€šçŸ¥ãƒ‡ãƒªã‚²ãƒ¼ãƒˆ
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
@@ -230,10 +230,10 @@ namespace mbe
 
 
 
-		#region private, protected ƒtƒB[ƒ‹ƒh
+		#region private, protected ãƒ•ã‚£ãƒ¼ãƒ«ãƒ‰
 
 		/// <summary>
-		/// ƒhƒLƒ…ƒƒ“ƒgƒNƒ‰ƒX‚ÌƒCƒ“ƒXƒ^ƒ“ƒX
+		/// ãƒ‰ã‚­ãƒ¥ãƒ¡ãƒ³ãƒˆã‚¯ãƒ©ã‚¹ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
 		/// </summary>
 		protected MbeDoc document;
 
@@ -248,30 +248,30 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// •`‰æ—pƒoƒbƒtƒ@
+		/// æç”»ç”¨ãƒãƒƒãƒ•ã‚¡
 		/// </summary>
 		private BufferedGraphicsContext bgContext;
 		private BufferedGraphics bgraphics;
-		#region		ƒJ[ƒ\ƒ‹
+		#region		ã‚«ãƒ¼ã‚½ãƒ«
 
 		/// <summary>
-		/// Œ´“_‚ğ(0,0)‚Æ‚µ‚½}–ÊÀ•W
+		/// åŸç‚¹ã‚’(0,0)ã¨ã—ãŸå›³é¢åº§æ¨™
 		/// </summary>
         protected Point cursorPos;
 		
 		/// <summary>
-		/// ‰¼‘zƒEƒBƒ“ƒhƒEÀ•W 
+		/// ä»®æƒ³ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦åº§æ¨™ 
 		/// </summary>
 		//protected Point cursorPosVW;
 
 
 		/// <summary>
-		/// ƒOƒŠƒbƒhŒ´“_À•Wİ’èƒ‚[ƒh‚ÌƒJ[ƒ\ƒ‹‚Æ‚µ‚Äg‚¤ICON
+		/// ã‚°ãƒªãƒƒãƒ‰åŸç‚¹åº§æ¨™è¨­å®šãƒ¢ãƒ¼ãƒ‰ã®ã‚«ãƒ¼ã‚½ãƒ«ã¨ã—ã¦ä½¿ã†ICON
 		/// </summary>
 		protected Icon gridOriginCursorIcon;
 
 		/// <summary>
-		/// ü•ª•ªŠ„ƒ}[ƒN‚Ég‚¤ICON
+		/// ç·šåˆ†åˆ†å‰²ãƒãƒ¼ã‚¯ã«ä½¿ã†ICON
 		/// </summary>
 		protected Icon dividableMarkIcon;
 
@@ -282,7 +282,7 @@ namespace mbe
 		#endregion
 
 		/// <summary>
-		/// ‘€ìƒ‚[ƒh
+		/// æ“ä½œãƒ¢ãƒ¼ãƒ‰
 		/// </summary>
 		protected ModeMajor modeMajor;
 		protected int modeMinor;
@@ -300,65 +300,65 @@ namespace mbe
         public MbeLibs mbeLibs;
 
 		/// <summary>
-		/// OnPaint‚É‚¨‚¢‚Ä•`‰æƒoƒbƒtƒ@XV‚ğ‹­§
+		/// OnPaintã«ãŠã„ã¦æç”»ãƒãƒƒãƒ•ã‚¡æ›´æ–°ã‚’å¼·åˆ¶
 		/// </summary>
 		/// <remarks>
-		/// ƒXƒNƒ[ƒ‹‚µ‚½‚Æ‚«‚Í•`‰æƒoƒbƒtƒ@‚Í©“®“I‚ÉXV‚³‚ê‚é‚ª
-		/// ‚»‚êˆÈŠO‚ÅA•`‰æƒoƒbƒtƒ@‚ğXV‚·‚é•K—v‚ª‚ ‚éê‡‚ÍA
-		/// Invalidate()‚âRefresh()‚ğÀs‚·‚é‘O‚ÉAupdateBuffForce‚ğfalse‚É‚µ‚Ä‚¨‚­B
+		/// ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ã—ãŸã¨ãã¯æç”»ãƒãƒƒãƒ•ã‚¡ã¯è‡ªå‹•çš„ã«æ›´æ–°ã•ã‚Œã‚‹ãŒ
+		/// ãã‚Œä»¥å¤–ã§ã€æç”»ãƒãƒƒãƒ•ã‚¡ã‚’æ›´æ–°ã™ã‚‹å¿…è¦ãŒã‚ã‚‹å ´åˆã¯ã€
+		/// Invalidate()ã‚„Refresh()ã‚’å®Ÿè¡Œã™ã‚‹å‰ã«ã€updateBuffForceã‚’falseã«ã—ã¦ãŠãã€‚
 		/// </remarks>
 		protected bool updateBuffForce;
 
 		/// <summary>
-		/// ÅŒã‚É•`‰æƒoƒbƒtƒ@‚ğXV‚µ‚½‚Æ‚«‚ÌƒXƒNƒ[ƒ‹ƒ|ƒWƒVƒ‡ƒ“
+		/// æœ€å¾Œã«æç”»ãƒãƒƒãƒ•ã‚¡ã‚’æ›´æ–°ã—ãŸã¨ãã®ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒã‚¸ã‚·ãƒ§ãƒ³
 		/// </summary>
 		/// <remarks>
-		/// Œ»İ‚ÌƒXƒNƒ[ƒ‹ƒ|ƒWƒVƒ‡ƒ“‚ª‚±‚Ì’l‚ÆˆÙ‚È‚é‚Æ‚«AupdateBuffForce‚Ì’l‚É
-		/// ŠÖŒW‚È‚­A•`‰æƒoƒbƒtƒ@‚ğXV‚·‚éB
+		/// ç¾åœ¨ã®ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒã‚¸ã‚·ãƒ§ãƒ³ãŒã“ã®å€¤ã¨ç•°ãªã‚‹ã¨ãã€updateBuffForceã®å€¤ã«
+		/// é–¢ä¿‚ãªãã€æç”»ãƒãƒƒãƒ•ã‚¡ã‚’æ›´æ–°ã™ã‚‹ã€‚
 		/// </remarks>
 		protected Point lastDrawBuffScrollPos;
 
 		/// <summary>
-		/// OnPaint()‚Å‚Ì•`‰æ‹–‰Âƒtƒ‰ƒO
+		/// OnPaint()ã§ã®æç”»è¨±å¯ãƒ•ãƒ©ã‚°
 		/// </summary>
 		protected bool enablePaint;
 
 		/// <summary>
-		/// DRCƒ}[ƒN‚ğ•\¦‚·‚é‚©‚Ç‚¤‚©
+		/// DRCãƒãƒ¼ã‚¯ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã©ã†ã‹
 		/// </summary>
 		protected bool displayDrcMark;
 
 
 		/// <summary>
-		/// •\¦ã‚Ìƒ[ƒNƒGƒŠƒA‚ÌƒTƒCƒY
+		/// è¡¨ç¤ºä¸Šã®ãƒ¯ãƒ¼ã‚¯ã‚¨ãƒªã‚¢ã®ã‚µã‚¤ã‚º
 		/// </summary>
 		/// <remarks>
-		/// SetVirtualWindowSize()‚Åİ’è‚³‚ê‚éB
+		/// SetVirtualWindowSize()ã§è¨­å®šã•ã‚Œã‚‹ã€‚
 		/// </remarks>
 		protected Size sizeViewableWorkArea;
 
 		/// <summary>
-		/// ƒ[ƒNƒGƒŠƒA‚Ì¶ƒ}[ƒWƒ“
+		/// ãƒ¯ãƒ¼ã‚¯ã‚¨ãƒªã‚¢ã®å·¦ãƒãƒ¼ã‚¸ãƒ³
 		/// </summary>
 		protected int leftMargin;
 
 
 		/// <summary>
-		/// ƒNƒ‰ƒCƒAƒ“ƒgƒGƒŠƒA‚ÌƒTƒCƒY
+		/// ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã‚¨ãƒªã‚¢ã®ã‚µã‚¤ã‚º
 		/// </summary>
 		protected Size sizeClient;
 		
 		/// <summary>
-		/// •`‰æk¬—¦
+		/// æç”»ç¸®å°ç‡
 		/// </summary>
 		/// <remarks>
-		/// 1ƒsƒNƒZƒ‹‚ ‚½‚è‚ÌÀƒTƒCƒY‚ğƒÊm’PˆÊ‚Å•\Œ»‚µ‚½‚à‚ÌB
-		/// k¬—¦100.0F‚ÍA0.1mm‚ğ1ƒsƒNƒZƒ‹‚Åˆµ‚¤‚±‚Æ‚É‚È‚éB
+		/// 1ãƒ”ã‚¯ã‚»ãƒ«ã‚ãŸã‚Šã®å®Ÿã‚µã‚¤ã‚ºã‚’Î¼må˜ä½ã§è¡¨ç¾ã—ãŸã‚‚ã®ã€‚
+		/// ç¸®å°ç‡100.0Fã¯ã€0.1mmã‚’1ãƒ”ã‚¯ã‚»ãƒ«ã§æ‰±ã†ã“ã¨ã«ãªã‚‹ã€‚
 		/// </remarks>
 		protected double displayScale;
 
 		/// <summary>
-		/// o—Í—pƒXƒgƒ[ƒNƒtƒHƒ“ƒg‚ğŠÇ—‚·‚é
+		/// å‡ºåŠ›ç”¨ã‚¹ãƒˆãƒ­ãƒ¼ã‚¯ãƒ•ã‚©ãƒ³ãƒˆã‚’ç®¡ç†ã™ã‚‹
 		/// </summary>
 		public static MbeBoardFont boardFont;
 
@@ -373,7 +373,7 @@ namespace mbe
 		protected MbeObjArc placeObjArc;
 		protected MbeObjLine placeObjLine;
 		protected MbeObjPolygon placeObjPolygon;
-		protected MbeObjPolygon propertyObjPolygon;//”z’u‘O‚ÉƒvƒƒpƒeƒB‚ğ•ÒW‚·‚é‚Ì‚Ég‚¤
+		protected MbeObjPolygon propertyObjPolygon;//é…ç½®å‰ã«ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ã‚’ç·¨é›†ã™ã‚‹ã®ã«ä½¿ã†
         protected MbeLayer.LayerValue polygonLayer;
 
 		protected MbeObjText placeObjText;
@@ -439,8 +439,8 @@ namespace mbe
         }
 
 
-        private int printPageCount;     //ˆóüƒy[ƒW”
-        private int currentPrintPage;   //Œ»İ‚Ìˆóüƒy[ƒW
+        private int printPageCount;     //å°åˆ·ãƒšãƒ¼ã‚¸æ•°
+        private int currentPrintPage;   //ç¾åœ¨ã®å°åˆ·ãƒšãƒ¼ã‚¸
         private ToolStripMenuItem MenuBulkPropHole;
         private ToolStripMenuItem MenuBulkPropPTH;
         private ToolStripMenuItem MenuBulkPropPad;
@@ -578,7 +578,7 @@ namespace mbe
 		static protected bool viewPolygonFrame; 
 
 		/// <summary>
-		/// ƒŒƒCƒ„[‘I‘ğî•ñ‚Ìİ’èBƒCƒxƒ“ƒg‚ğ”­s‚·‚éB
+		/// ãƒ¬ã‚¤ãƒ¤ãƒ¼é¸æŠæƒ…å ±ã®è¨­å®šã€‚ã‚¤ãƒ™ãƒ³ãƒˆã‚’ç™ºè¡Œã™ã‚‹ã€‚
 		/// </summary>
 		/// <param name="select"></param>
 		/// <param name="selectable"></param>
@@ -601,7 +601,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒrƒ…[©g‚ªƒ‚[ƒh‚ğ•ÏX‚·‚éÛ‚É‚±‚ê‚ğŒÄ‚Ô
+		/// ãƒ“ãƒ¥ãƒ¼è‡ªèº«ãŒãƒ¢ãƒ¼ãƒ‰ã‚’å¤‰æ›´ã™ã‚‹éš›ã«ã“ã‚Œã‚’å‘¼ã¶
 		/// </summary>
 		/// <param name="major"></param>
 		//protected void ViewChangeMode(ModeMajor major)
@@ -614,53 +614,53 @@ namespace mbe
 
 
 		/// <summary>
-		/// Zoom In/Out‚µ‚½‚Æ‚«‚ÌA•\¦‚É‚¨‚¯‚ék¬—¦‚Ì•Ï‰»—¦
+		/// Zoom In/Outã—ãŸã¨ãã®ã€è¡¨ç¤ºã«ãŠã‘ã‚‹ç¸®å°ç‡ã®å¤‰åŒ–ç‡
 		/// </summary>
 		private double zoomStep;
 
 		/// <summary>
-		/// Cursor.Hide()/Show()‚Ì‰ñ”‚ğŠÇ—‚·‚é
+		/// Cursor.Hide()/Show()ã®å›æ•°ã‚’ç®¡ç†ã™ã‚‹
 		/// </summary>
 		//private int cursorHideCount;
 
-		// ƒ}ƒEƒXƒ{ƒ^ƒ“‘€ì‚ÌÀÀ•W
+		// ãƒã‚¦ã‚¹ãƒœã‚¿ãƒ³æ“ä½œæ™‚ã®å®Ÿåº§æ¨™
 		//protected PointLog leftButtonEventPoints; 
 
 		protected int mouseWheelValue;
 
 		//
-		//ƒ}ƒEƒX‚Ìƒhƒ‰ƒbƒO‘€ì‚ÉŠÖ‚í‚é•Ï”
+		//ãƒã‚¦ã‚¹ã®ãƒ‰ãƒ©ãƒƒã‚°æ“ä½œã«é–¢ã‚ã‚‹å¤‰æ•°
 		//
 
 		/// <summary>
-		/// ¶ƒ{ƒ^ƒ“‰Ÿ‰ºƒhƒ‰ƒbƒO‘€ìî•ñ
+		/// å·¦ãƒœã‚¿ãƒ³æŠ¼ä¸‹ãƒ‰ãƒ©ãƒƒã‚°æ“ä½œæƒ…å ±
 		/// </summary>
 		protected DragInfo lbDragInfo;
 
 		/// <summary>
-		/// ‰Eƒ{ƒ^ƒ“‰Ÿ‰ºƒhƒ‰ƒbƒO‘€ìî•ñ
+		/// å³ãƒœã‚¿ãƒ³æŠ¼ä¸‹ãƒ‰ãƒ©ãƒƒã‚°æ“ä½œæƒ…å ±
 		/// </summary>
 		protected DragInfo rbDragInfo;
 
        
 
 		/// <summary>
-		/// ƒAƒNƒeƒBƒuƒ|ƒCƒ“ƒg‚ÉÚ‹ß‚µ‚Ä‚¢‚é‚©‚Ç‚¤‚©
+		/// ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãƒã‚¤ãƒ³ãƒˆã«æ¥è¿‘ã—ã¦ã„ã‚‹ã‹ã©ã†ã‹
 		/// </summary>
 		protected bool closeToActivePoint;
 
 		/// <summary>
-		/// ƒAƒNƒeƒBƒuƒ|ƒCƒ“ƒg
+		/// ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãƒã‚¤ãƒ³ãƒˆ
 		/// </summary>
 		protected Point currentActivePoint;
 
 		/// <summary>
-		/// •ªŠ„‰Â”\‚È“_‚ª—LŒø
+		/// åˆ†å‰²å¯èƒ½ãªç‚¹ãŒæœ‰åŠ¹
 		/// </summary>
 		protected bool divideablePointValid;
 
 		/// <summary>
-		/// •ªŠ„‰Â”\‚È“_
+		/// åˆ†å‰²å¯èƒ½ãªç‚¹
 		/// </summary>
 		protected Point divideablePoint;
 
@@ -670,12 +670,12 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒAƒNƒeƒBƒuƒ|ƒCƒ“ƒg‚Æƒ}ƒEƒXƒ|ƒCƒ“ƒ^‚ÌÀ•W‚ÌƒIƒtƒZƒbƒg
+		/// ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãƒã‚¤ãƒ³ãƒˆã¨ãƒã‚¦ã‚¹ãƒã‚¤ãƒ³ã‚¿ã®åº§æ¨™ã®ã‚ªãƒ•ã‚»ãƒƒãƒˆ
 		/// </summary>
 		protected Size activePointOffset;
 
 		/// <summary>
-		/// ˆêƒf[ƒ^‚ÌˆÚ“®’†‚Étrue
+		/// ä¸€æ™‚ãƒ‡ãƒ¼ã‚¿ã®ç§»å‹•ä¸­ã«true
 		/// </summary>
 		protected bool movingTempData;
         protected bool movedTempData;
@@ -687,7 +687,7 @@ namespace mbe
 
 
         /// <summary>
-        /// Measure ‚ÌŒ´“_
+        /// Measure ã®åŸç‚¹
         /// </summary>
         //protected Point ptMeasureOrigin;
         protected Size sizeMeasure;
@@ -696,11 +696,11 @@ namespace mbe
 
 
 
-		// ƒOƒŠƒbƒhŠÖŒW•Ï”
-		// gridOrigin‚Í}–ÊÀÀ•W‚Å•\‚·ƒOƒŠƒbƒhŒ´“_
+		// ã‚°ãƒªãƒƒãƒ‰é–¢ä¿‚å¤‰æ•°
+		// gridOriginã¯å›³é¢å®Ÿåº§æ¨™ã§è¡¨ã™ã‚°ãƒªãƒƒãƒ‰åŸç‚¹
 //		protected int gridValue;
 		protected Point gridOrigin;
-//		protected int gridDisplayEvery;				//ƒOƒŠƒbƒh‚Ì•\¦ŠÔŠu
+//		protected int gridDisplayEvery;				//ã‚°ãƒªãƒƒãƒ‰ã®è¡¨ç¤ºé–“éš”
         
 //        protected List<GridInfo> myStandardGrid;
         protected GridInfo currentGridInfo;
@@ -724,7 +724,7 @@ namespace mbe
 
 
         /// <summary>
-        /// ƒvƒƒpƒeƒB‚Ì•ÒW‚ª‚Å‚«‚é‚©‚Ç‚¤‚©‚ğ•Ô‚·
+        /// ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ã®ç·¨é›†ãŒã§ãã‚‹ã‹ã©ã†ã‹ã‚’è¿”ã™
         /// </summary>
         /// <returns></returns>
         public bool CanEditProperty()
@@ -754,12 +754,12 @@ namespace mbe
 
 
 		/// <summary>
-		/// View‘€ìƒ‚[ƒh‚Ìİ’è
+		/// Viewæ“ä½œãƒ¢ãƒ¼ãƒ‰ã®è¨­å®š
 		/// </summary>
 		/// <param name="major"></param>
 		/// <remarks>
-		/// ƒtƒŒ[ƒ€ƒEƒBƒ“ƒhƒE‚©‚ç•ÏX‚·‚éê‡‚Í‚±‚ê‚ğŒÄ‚ÔB
-		/// View“à•”‚©‚çƒ‚[ƒh‚ğ•ÏX‚·‚éê‡‚ÍAViewChangeMode()‚ğŒÄ‚Ô‚±‚ÆB
+		/// ãƒ•ãƒ¬ãƒ¼ãƒ ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‹ã‚‰å¤‰æ›´ã™ã‚‹å ´åˆã¯ã“ã‚Œã‚’å‘¼ã¶ã€‚
+		/// Viewå†…éƒ¨ã‹ã‚‰ãƒ¢ãƒ¼ãƒ‰ã‚’å¤‰æ›´ã™ã‚‹å ´åˆã¯ã€ViewChangeMode()ã‚’å‘¼ã¶ã“ã¨ã€‚
 		/// </remarks>
 		public void SetMode(ModeMajor major)//,MbeLayer.LayerValue candidateLayer)
 		{
@@ -885,7 +885,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒJ[ƒ\ƒ‹ˆÊ’u‚Ì}–ÊÀ•W‚Ìæ“¾
+		/// ã‚«ãƒ¼ã‚½ãƒ«ä½ç½®ã®å›³é¢åº§æ¨™ã®å–å¾—
 		/// </summary>
 		public Point CursorPos
 		{
@@ -893,7 +893,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒJ[ƒ\ƒ‹ˆÊ’u‚ÌƒOƒŠƒbƒhŒ´“_À•W‚Ìæ“¾
+		/// ã‚«ãƒ¼ã‚½ãƒ«ä½ç½®ã®ã‚°ãƒªãƒƒãƒ‰åŸç‚¹åº§æ¨™ã®å–å¾—
 		/// </summary>
 		public Point CursorGridCoodPos
 		{
@@ -902,7 +902,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		public MbeView()
         {
@@ -922,7 +922,7 @@ namespace mbe
 
             document = new MbeDoc();
             enablePaint = false;
-            sizeClient = new Size(100, 100);	//“K“–‚È‰Šú’l
+            sizeClient = new Size(100, 100);	//é©å½“ãªåˆæœŸå€¤
 
             MbeMyStd[] giArray = MbeMyStd.LoadMyStdInfoArray(Properties.Settings.Default.DefaultGridInfoString);
             if (giArray.Length == 0) {
@@ -941,7 +941,7 @@ namespace mbe
             //}
 
 
-            gridOrigin = new Point(0, 0);	//‰ŠúƒOƒŠƒbƒhŒ´“_‚ÍA}–ÊŒ´“_‚Æˆê’v
+            gridOrigin = new Point(0, 0);	//åˆæœŸã‚°ãƒªãƒƒãƒ‰åŸç‚¹ã¯ã€å›³é¢åŸç‚¹ã¨ä¸€è‡´
 
             //int margin;
             //margin = Properties.Settings.Default.PrintLeftMargin;
@@ -985,12 +985,12 @@ namespace mbe
             bgraphics = bgContext.Allocate(this.CreateGraphics(),
                  new Rectangle(0, 0, this.Width + 1, this.Height + 1));
 
-            //ƒ_ƒuƒ‹ƒoƒbƒtƒ@ƒŠƒ“ƒOİ’è
+            //ãƒ€ãƒ–ãƒ«ãƒãƒƒãƒ•ã‚¡ãƒªãƒ³ã‚°è¨­å®š
             this.SetStyle(ControlStyles.DoubleBuffer, true);
             this.SetStyle(ControlStyles.AllPaintingInWmPaint, true);
             this.SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
 
-            //ƒ_ƒuƒ‹ƒNƒŠƒbƒN‹–‰Â
+            //ãƒ€ãƒ–ãƒ«ã‚¯ãƒªãƒƒã‚¯è¨±å¯
             //this.SetStyle(ControlStyles.StandardDoubleClick, true);
             this.SetStyle(ControlStyles.StandardClick, true);
 
@@ -1061,7 +1061,7 @@ namespace mbe
         }
 
 		/// <summary>
-		/// DRCƒ}[ƒN‚ğ•\¦‚·‚é‚©‚Ç‚¤‚©
+		/// DRCãƒãƒ¼ã‚¯ã‚’è¡¨ç¤ºã™ã‚‹ã‹ã©ã†ã‹
 		/// </summary>
 		public bool DisplayDrcMark
 		{
@@ -1075,7 +1075,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// •`‰æk¬—¦‚Ìæ“¾ƒvƒƒpƒeƒB
+		/// æç”»ç¸®å°ç‡ã®å–å¾—ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£
 		/// </summary>
 		public double DisplayScale
 		{
@@ -1086,7 +1086,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// •`‰æƒŒƒCƒ„[‚Ìİ’è‚Ææ“¾
+		/// æç”»ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		//public ulong DrawLayerMask
 		//{
@@ -1133,7 +1133,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒY[ƒ€‚É‚¨‚¯‚é•`‰æk¬—¦‚Ì•Ï‰»—¦‚Ìİ’è‚Ææ“¾ƒvƒƒpƒeƒB
+		/// ã‚ºãƒ¼ãƒ ã«ãŠã‘ã‚‹æç”»ç¸®å°ç‡ã®å¤‰åŒ–ç‡ã®è¨­å®šã¨å–å¾—ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£
 		/// </summary>
 		public double ZoomStep
 		{
@@ -1149,9 +1149,9 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒY[ƒ€ƒCƒ“AƒAƒEƒg‚ğs‚¤
+		/// ã‚ºãƒ¼ãƒ ã‚¤ãƒ³ã€ã‚¢ã‚¦ãƒˆã‚’è¡Œã†
 		/// </summary>
-		/// <param name="zoomIn">true‚Ì‚Æ‚«ƒY[ƒ€ƒCƒ“(Šg‘å•\¦)</param>
+		/// <param name="zoomIn">trueã®ã¨ãã‚ºãƒ¼ãƒ ã‚¤ãƒ³(æ‹¡å¤§è¡¨ç¤º)</param>
 		public void ZoomInOut(bool zoomIn)
 		{
 			if (zoomIn) {
@@ -1162,11 +1162,11 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// •`‰æk¬—¦‚Ìİ’è
+		/// æç”»ç¸®å°ç‡ã®è¨­å®š
 		/// </summary>
-		/// <param name="value">k¬—¦</param>
-		/// <param name="ptR">Šg‘åk¬‚Ì’†S‚Æ‚È‚éÀÀ•W</param>
-		/// <param name="ptC">Šg‘åk¬‚Ì’†S‚Æ‚È‚éƒNƒ‰ƒCƒAƒ“ƒgÀ•W</param>
+		/// <param name="value">ç¸®å°ç‡</param>
+		/// <param name="ptR">æ‹¡å¤§ç¸®å°ã®ä¸­å¿ƒã¨ãªã‚‹å®Ÿåº§æ¨™</param>
+		/// <param name="ptC">æ‹¡å¤§ç¸®å°ã®ä¸­å¿ƒã¨ãªã‚‹ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆåº§æ¨™</param>
 		public void SetDisplayScale(double value,Point ptR,Point ptC)
 		{
 			if (displayScale == value) return;
@@ -1176,7 +1176,7 @@ namespace mbe
 			}else if(displayScale > MAX_DISPLAY_SCALE) {
 				displayScale = MAX_DISPLAY_SCALE;
 			}
-            ////ƒOƒŠƒbƒh’l‚Ì1/10‚Æ‹ß‚¢‚Æ‚«‚É‚Í‚»‚ê‚É‡‚í‚¹‚é Version 0.29p‚Åxy•ÊX‚Ì’l‚ğİ’è‚Å‚«‚é‚æ‚¤‚É‚È‚Á‚½‚Ì‚ÅƒRƒƒ“ƒgƒAƒEƒg
+            ////ã‚°ãƒªãƒƒãƒ‰å€¤ã®1/10ã¨è¿‘ã„ã¨ãã«ã¯ãã‚Œã«åˆã‚ã›ã‚‹ Version 0.29pã§xyåˆ¥ã€…ã®å€¤ã‚’è¨­å®šã§ãã‚‹ã‚ˆã†ã«ãªã£ãŸã®ã§ã‚³ãƒ¡ãƒ³ãƒˆã‚¢ã‚¦ãƒˆ
             //double dispalyScale10 = dispalyScale * 10;
             //if ((gridValue * 0.9F) < dispalyScale10 && (gridValue * 1.1F) > dispalyScale10) {
             //    dispalyScale = gridValue / 10.0F;
@@ -1186,11 +1186,11 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// •`‰æk¬—¦‚Ìİ’è
+		/// æç”»ç¸®å°ç‡ã®è¨­å®š
 		/// </summary>
-		/// <param name="value">k¬—¦</param>
+		/// <param name="value">ç¸®å°ç‡</param>
 		/// <remarks>
-		/// V‚µ‚¢”{—¦‚ğİ’è‚µ‚Äƒ}ƒEƒXƒJ[ƒ\ƒ‹‚ÌˆÊ’u‚Ü‚½‚ÍƒEƒBƒ“ƒhƒE‚Ì’†S‚ÅŠg‘åk¬
+		/// æ–°ã—ã„å€ç‡ã‚’è¨­å®šã—ã¦ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ã®ä½ç½®ã¾ãŸã¯ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ä¸­å¿ƒã§æ‹¡å¤§ç¸®å°
 		/// </remarks>
 		public void SetDisplayScale(double value)
 		{
@@ -1220,7 +1220,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒyƒCƒ“ƒg‚Ì‹–‰Â
+		/// ãƒšã‚¤ãƒ³ãƒˆã®è¨±å¯
 		/// </summary>
 		public bool EnablePaint
 		{
@@ -1236,7 +1236,7 @@ namespace mbe
 		}
 
 		///// <summary>
-		///// }–ÊŒ´“_‚Ì‰¼‘zƒEƒBƒ“ƒhƒEÀ•W‚ğ•Ô‚·
+		///// å›³é¢åŸç‚¹ã®ä»®æƒ³ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦åº§æ¨™ã‚’è¿”ã™
 		///// </summary>
 		///// <returns></returns>
 		//public Point GetOriginPointVW()
@@ -1246,12 +1246,12 @@ namespace mbe
 		//    return new Point(x, y);
 		//}
 
-		#region À•W•ÏŠ·
+		#region åº§æ¨™å¤‰æ›
 		/// <summary>
-		/// ‰¼‘zƒEƒBƒ“ƒhƒEÀ•W‚ğÀÀ•W‚É•ÏŠ·‚·‚é
+		/// ä»®æƒ³ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦åº§æ¨™ã‚’å®Ÿåº§æ¨™ã«å¤‰æ›ã™ã‚‹
 		/// </summary>
-		/// <param name="point">•ÏŠ·‚·‚éÀ•W‚ÌQÆ</param>
-		/// <param name="scale">k¬—¦</param>
+		/// <param name="point">å¤‰æ›ã™ã‚‹åº§æ¨™ã®å‚ç…§</param>
+		/// <param name="scale">ç¸®å°ç‡</param>
 		protected Point VwToReal(Point point,double scale)
 		{
 			return new Point(	(int)(point.X * scale) - leftMargin,
@@ -1259,10 +1259,10 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ÀÀ•W‚ğ‰¼‘zƒEƒBƒ“ƒhƒEÀ•W‚É•ÏŠ·‚·‚é
+		/// å®Ÿåº§æ¨™ã‚’ä»®æƒ³ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦åº§æ¨™ã«å¤‰æ›ã™ã‚‹
 		/// </summary>
-		/// <param name="point">•ÏŠ·‚·‚éÀ•W‚ÌQÆ</param>
-		/// <param name="scale">k¬—¦</param>
+		/// <param name="point">å¤‰æ›ã™ã‚‹åº§æ¨™ã®å‚ç…§</param>
+		/// <param name="scale">ç¸®å°ç‡</param>
 		protected Point RealToVw(Point point, double scale)
 		{
 			return new Point(	(int)((point.X + leftMargin) / scale),
@@ -1270,10 +1270,10 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ÀÀ•W‚ğ•`‰æÀ•W‚É•ÏŠ·‚·‚é
+		/// å®Ÿåº§æ¨™ã‚’æç”»åº§æ¨™ã«å¤‰æ›ã™ã‚‹
 		/// </summary>
-		/// <param name="point">•ÏŠ·‚·‚éÀ•W‚ÌQÆ</param>
-		/// <param name="scale">k¬—¦</param>
+		/// <param name="point">å¤‰æ›ã™ã‚‹åº§æ¨™ã®å‚ç…§</param>
+		/// <param name="scale">ç¸®å°ç‡</param>
 		protected Point RealToDraw(Point point, double scale)
 		{
             return new Point((int)Math.Round(point.X / scale), (int)Math.Round(-point.Y / scale));
@@ -1284,9 +1284,9 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒNƒ‰ƒCƒAƒ“ƒgÀ•W‚ğ‰¼‘zƒEƒBƒ“ƒhƒEÀ•W‚É•ÏŠ·‚·‚é
+		/// ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆåº§æ¨™ã‚’ä»®æƒ³ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦åº§æ¨™ã«å¤‰æ›ã™ã‚‹
 		/// </summary>
-		/// <param name="point">•ÏŠ·‚·‚éÀ•W‚ÌQÆ</param>
+		/// <param name="point">å¤‰æ›ã™ã‚‹åº§æ¨™ã®å‚ç…§</param>
 		protected Point ClientToVw(Point point)
 		{
 			return new Point(	(point.X - this.AutoScrollPosition.X),
@@ -1295,7 +1295,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒNƒ‰ƒCƒAƒ“ƒgÀ•W‚ğ•`‰æÀ•W‚É•ÏŠ·‚·‚é
+		/// ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆåº§æ¨™ã‚’æç”»åº§æ¨™ã«å¤‰æ›ã™ã‚‹
 		/// </summary>
 		/// <param name="point"></param>
 		/// <param name="scale"></param>
@@ -1311,7 +1311,7 @@ namespace mbe
 
 		#endregion
 
-		#region ƒOƒŠƒbƒhŠÖŒW
+		#region ã‚°ãƒªãƒƒãƒ‰é–¢ä¿‚
 
  
         //public List<GridInfo> MyStandardGrid
@@ -1325,7 +1325,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒOƒŠƒbƒhŠÔŠu‚Ìæ“¾
+		/// ã‚°ãƒªãƒƒãƒ‰é–“éš”ã®å–å¾—
 		/// </summary>
         public GridInfo CurrentGridInfo
         {
@@ -1333,9 +1333,9 @@ namespace mbe
         }
         
         /// <summary>
-		/// ƒOƒŠƒbƒhŠÔŠu‚Ìİ’è
+		/// ã‚°ãƒªãƒƒãƒ‰é–“éš”ã®è¨­å®š
 		/// </summary>
-		/// <param name="value">ƒOƒŠƒbƒhŠÔŠu‚ğ0.001mm’PˆÊ‚Ì®”‚Åw’è</param>
+		/// <param name="value">ã‚°ãƒªãƒƒãƒ‰é–“éš”ã‚’0.001mmå˜ä½ã®æ•´æ•°ã§æŒ‡å®š</param>
         public void SetCurrentGridInfo(GridInfo gridInfo)
         {
             currentGridInfo.Horizontal = gridInfo.Horizontal;
@@ -1355,7 +1355,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒOƒŠƒbƒhŒ´“_‚Ìæ“¾
+		/// ã‚°ãƒªãƒƒãƒ‰åŸç‚¹ã®å–å¾—
 		/// </summary>
 		public Point GridOrigin
 		{
@@ -1366,9 +1366,9 @@ namespace mbe
 		}
 		
 		/// <summary>
-		/// ƒOƒŠƒbƒhŒ´“_‚Ìİ’è
+		/// ã‚°ãƒªãƒƒãƒ‰åŸç‚¹ã®è¨­å®š
 		/// </summary>
-		/// <param name="pt">ƒOƒŠƒbƒhŒ´“_‚Æ‚È‚é}–ÊÀ•W</param>
+		/// <param name="pt">ã‚°ãƒªãƒƒãƒ‰åŸç‚¹ã¨ãªã‚‹å›³é¢åº§æ¨™</param>
 		public void SetGridOrigin(Point pt)
 		{
 			gridOrigin = pt;
@@ -1381,10 +1381,10 @@ namespace mbe
 		#endregion
 
 		/// <summary>
-		/// ƒJ[ƒ\ƒ‹ˆÊ’u‚ÌƒXƒiƒbƒv
+		/// ã‚«ãƒ¼ã‚½ãƒ«ä½ç½®ã®ã‚¹ãƒŠãƒƒãƒ—
 		/// </summary>
-		/// <param name="ptR">ƒXƒiƒbƒv‚µ‚½‚¢ƒJ[ƒ\ƒ‹ˆÊ’u‚ğ}–ÊÀ•W‚Åw’è</param>
-		/// <returns>ƒXƒiƒbƒvˆ—Œã‚ÌÀ•W</returns>
+		/// <param name="ptR">ã‚¹ãƒŠãƒƒãƒ—ã—ãŸã„ã‚«ãƒ¼ã‚½ãƒ«ä½ç½®ã‚’å›³é¢åº§æ¨™ã§æŒ‡å®š</param>
+		/// <returns>ã‚¹ãƒŠãƒƒãƒ—å‡¦ç†å¾Œã®åº§æ¨™</returns>
 		protected Point snapCursorPos(Point ptR)
 		{
 			//if (modeMajor == ModeMajor.SelectorMode) return ptR;
@@ -1413,10 +1413,10 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒOƒŠƒbƒh‚Ö‚ÌƒXƒiƒbƒv
+		/// ã‚°ãƒªãƒƒãƒ‰ã¸ã®ã‚¹ãƒŠãƒƒãƒ—
 		/// </summary>
-		/// <param name="ptR">ƒXƒiƒbƒv‚µ‚½‚¢ƒJ[ƒ\ƒ‹ˆÊ’u‚ğ}–ÊÀ•W‚Åw’è</param>
-		/// <returns>ƒXƒiƒbƒvˆ—Œã‚ÌÀ•W</returns>
+		/// <param name="ptR">ã‚¹ãƒŠãƒƒãƒ—ã—ãŸã„ã‚«ãƒ¼ã‚½ãƒ«ä½ç½®ã‚’å›³é¢åº§æ¨™ã§æŒ‡å®š</param>
+		/// <returns>ã‚¹ãƒŠãƒƒãƒ—å‡¦ç†å¾Œã®åº§æ¨™</returns>
 		protected Point snapToGrid(Point ptR)
 		{
             int gridValueX = currentGridInfo.Horizontal;
@@ -1476,7 +1476,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒ[ƒNƒGƒŠƒA‚ÌƒTƒCƒY‚ğ•Ô‚·
+		/// ãƒ¯ãƒ¼ã‚¯ã‚¨ãƒªã‚¢ã®ã‚µã‚¤ã‚ºã‚’è¿”ã™
 		/// </summary>
 		/// <returns></returns>
 		public Size SizeWorkArea
@@ -1489,12 +1489,12 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒ[ƒNƒGƒŠƒA‚ÌƒTƒCƒY‚Ìİ’è
+		/// ãƒ¯ãƒ¼ã‚¯ã‚¨ãƒªã‚¢ã®ã‚µã‚¤ã‚ºã®è¨­å®š
 		/// </summary>
-		/// <param name="width">•(0.001mm’PˆÊ)</param>
-		/// <param name="height">‚‚³(0.001mm’PˆÊ)</param>
+		/// <param name="width">å¹…(0.001mmå˜ä½)</param>
+		/// <param name="height">é«˜ã•(0.001mmå˜ä½)</param>
 		/// <remarks>
-		/// ‰¼‘zƒEƒBƒ“ƒhƒE‚Íã‰º¶‰E‚Éƒ}[ƒWƒ“‚ğ‚Â
+		/// ä»®æƒ³ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã¯ä¸Šä¸‹å·¦å³ã«ãƒãƒ¼ã‚¸ãƒ³ã‚’æŒã¤
 		/// </remarks>
 		public void SetWorkAreaSize(int width, int height)
 		{
@@ -1518,11 +1518,11 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒ[ƒNƒGƒŠƒA‚ÌƒTƒCƒY‚ğ‚à‚Æ‚É‰¼‘zƒEƒBƒ“ƒhƒE‚ÌƒTƒCƒY‚ğİ’è‚·‚é
+		/// ãƒ¯ãƒ¼ã‚¯ã‚¨ãƒªã‚¢ã®ã‚µã‚¤ã‚ºã‚’ã‚‚ã¨ã«ä»®æƒ³ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ã‚µã‚¤ã‚ºã‚’è¨­å®šã™ã‚‹
 		/// </summary>
 		protected void SetVirtualWindowSize()
 		{
-			//ƒNƒ‰ƒCƒAƒ“ƒgƒGƒŠƒA‚ÌÀÀ•W‚Å‚ÌƒTƒCƒY‚ğ‹‚ß‚é
+			//ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã‚¨ãƒªã‚¢ã®å®Ÿåº§æ¨™ã§ã®ã‚µã‚¤ã‚ºã‚’æ±‚ã‚ã‚‹
 			int width = (int)(sizeClient.Width * displayScale);
 			int height = (int)(sizeClient.Height * displayScale);
 
@@ -1555,17 +1555,17 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// w’èˆÊ’u‚Ö‚ÌƒXƒNƒ[ƒ‹
+		/// æŒ‡å®šä½ç½®ã¸ã®ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«
 		/// </summary>
-		/// <param name="pt">ÀÀ•W</param>
-		/// <param name="ptC">ƒNƒ‰ƒCƒAƒ“ƒgÀ•W</param>
-		/// <param name="scale">k¬—¦</param>
+		/// <param name="pt">å®Ÿåº§æ¨™</param>
+		/// <param name="ptC">ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆåº§æ¨™</param>
+		/// <param name="scale">ç¸®å°ç‡</param>
 		/// <remarks>
-		/// ÀÀ•W pt ‚ªAƒNƒ‰ƒCƒAƒ“ƒgÀ•W ptC ‚ÌˆÊ’u‚É—ˆ‚é‚æ‚¤‚ÉƒXƒNƒ[ƒ‹‚·‚é
+		/// å®Ÿåº§æ¨™ pt ãŒã€ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆåº§æ¨™ ptC ã®ä½ç½®ã«æ¥ã‚‹ã‚ˆã†ã«ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ã™ã‚‹
 		/// </remarks>
 		protected void ScrollTo(Point point, Point ptC, double scale)
 		{
-			Point pt = RealToVw(point, scale);	//ÀÀ•W‚ğ‰¼‘zƒEƒBƒ“ƒhƒEÀ•W‚É•ÏŠ·
+			Point pt = RealToVw(point, scale);	//å®Ÿåº§æ¨™ã‚’ä»®æƒ³ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦åº§æ¨™ã«å¤‰æ›
 			AutoScrollPosition = pt - (Size)ptC;
 		}
 
@@ -1589,9 +1589,9 @@ namespace mbe
 
 
 		/// <summary>
-		/// ‰ŠúˆÊ’u‚Ö‚ÌƒXƒNƒ[ƒ‹
+		/// åˆæœŸä½ç½®ã¸ã®ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«
 		/// </summary>
-		/// <param name="scale">k¬—¦</param>
+		/// <param name="scale">ç¸®å°ç‡</param>
 		protected void ScrollToInitPos(double scale)
 		{
 			int scrollInitX = (int)(sizeClient.Width * INITIAL_SCROLL_POS);
@@ -1605,7 +1605,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒNƒ‰ƒCƒAƒ“ƒgƒGƒŠƒAƒTƒCƒY•ÏX‚Ìƒnƒ“ƒhƒ‰
+		/// ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã‚¨ãƒªã‚¢ã‚µã‚¤ã‚ºå¤‰æ›´æ™‚ã®ãƒãƒ³ãƒ‰ãƒ©
 		/// </summary>
 		/// <param name="e"></param>
 		protected override void OnClientSizeChanged(EventArgs e)
@@ -1634,7 +1634,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Ä•`‰æ‚Ì‹­§
+		/// å†æç”»ã®å¼·åˆ¶
 		/// </summary>
 		public void RedrawAll()
 		{
@@ -1647,11 +1647,11 @@ namespace mbe
 			
 
 		/// <summary>
-		/// ƒoƒbƒtƒ@‚Ö‚Ì•`‰æ
+		/// ãƒãƒƒãƒ•ã‚¡ã¸ã®æç”»
 		/// </summary>
 		/// <param name="g"></param>
 		/// <remarks>
-		/// ˆêƒIƒuƒWƒFƒNƒgˆÈŠO‚Ì•`‰æ‚Í‚±‚±‚Éƒoƒbƒtƒ@‚É‘Î‚µ‚Äs‚¤
+		/// ä¸€æ™‚ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆä»¥å¤–ã®æç”»ã¯ã“ã“ã«ãƒãƒƒãƒ•ã‚¡ã«å¯¾ã—ã¦è¡Œã†
 		/// </remarks>
 		private void DrawToBuffer(Graphics g)
 		{
@@ -1663,13 +1663,13 @@ namespace mbe
 			GraphicsState gState = g.Save();
 
 			Point pt;
-			//}–ÊŒ´“_(’Êí‚ÍŠî”Â‚Ì¶‰º)‚ğ•`‰æÀ•W‚ÌŒ´“_‚Æ‚·‚é
+			//å›³é¢åŸç‚¹(é€šå¸¸ã¯åŸºæ¿ã®å·¦ä¸‹)ã‚’æç”»åº§æ¨™ã®åŸç‚¹ã¨ã™ã‚‹
 			pt = new Point(0, 0);
 			pt = RealToVw(pt, displayScale);
 			pt.Offset(lastDrawBuffScrollPos);
 			g.TranslateTransform(pt.X, pt.Y);
 
-			////”wŒiF‚ÅƒNƒŠƒA
+			////èƒŒæ™¯è‰²ã§ã‚¯ãƒªã‚¢
 			//g.Clear(MbeColors.ColorBackground);
 
 			g.Clear(MbeColors.ColorBgNotWorkArea);
@@ -1724,7 +1724,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒL[‰Ÿ‰ºƒnƒ“ƒhƒ‰
+		/// ã‚­ãƒ¼æŠ¼ä¸‹ãƒãƒ³ãƒ‰ãƒ©
 		/// </summary>
 		/// <param name="e"></param>
 		protected override void OnKeyDown(KeyEventArgs e)
@@ -1857,7 +1857,7 @@ namespace mbe
         }
 
         /// <summary>
-        /// modeMinor ‚ª1ˆÈã‚Ì‚Æ‚«‚É”z’u’†‚Ìì‹Æ‚ğESCAPEƒL[‚Å–ß‚é
+        /// modeMinor ãŒ1ä»¥ä¸Šã®ã¨ãã«é…ç½®ä¸­ã®ä½œæ¥­ã‚’ESCAPEã‚­ãƒ¼ã§æˆ»ã‚‹
         /// </summary>
         private bool CancelCurrentPlacementOnEscape(bool shift)
         {
@@ -1874,7 +1874,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// PlaceLine ƒ‚[ƒh‚É‚¨‚¢‚Ä modeMinor‚ª1ˆÈã‚Ì‚Æ‚«‚ÉŒÄ‚Î‚ê‚é
+		/// PlaceLine ãƒ¢ãƒ¼ãƒ‰ã«ãŠã„ã¦ modeMinorãŒ1ä»¥ä¸Šã®ã¨ãã«å‘¼ã°ã‚Œã‚‹
 		/// </summary>
 		protected void OnKeyEscapePlaceLine()
 		{
@@ -1884,7 +1884,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// PlacePolygon ƒ‚[ƒh‚É‚¨‚¢‚Ä modeMinor‚ª1ˆÈã‚Ì‚Æ‚«‚ÉŒÄ‚Î‚ê‚é
+		/// PlacePolygon ãƒ¢ãƒ¼ãƒ‰ã«ãŠã„ã¦ modeMinorãŒ1ä»¥ä¸Šã®ã¨ãã«å‘¼ã°ã‚Œã‚‹
 		/// </summary>
 		protected void OnKeyEscapePlacePolygon(bool shift)
 		{
@@ -1901,7 +1901,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒ}ƒEƒXƒ{ƒ^ƒ“‚ª—£‚³‚ê‚½‚Æ‚«‚Ì‰“š
+		/// ãƒã‚¦ã‚¹ãƒœã‚¿ãƒ³ãŒé›¢ã•ã‚ŒãŸã¨ãã®å¿œç­”
 		/// </summary>
 		/// <param name="e"></param>
 		protected override void OnMouseUp(MouseEventArgs e)
@@ -1912,14 +1912,14 @@ namespace mbe
             movedTempData = false;
 
 			
-			//   ¶ƒ{ƒ^ƒ“
+			//   å·¦ãƒœã‚¿ãƒ³
 			if (e.Button == MouseButtons.Left) {
 				bool lbDragEnd = lbDragInfo.MouseUp(cursorPos, e.Location);
 				if (modeMajor == ModeMajor.SelectorMode) {
 					if (lbDragEnd) {
 						bool appendMode = ((int)(Control.ModifierKeys & Keys.Control) !=0);
 						//bool appendMode = ((Control.ModifierKeys && Keys.Control) !=0);
-						bool clicked = lbDragInfo.IsClicked();	//ƒNƒŠƒbƒN”»’è‚Ìƒ}ƒEƒXˆÚ“®—Ê
+						bool clicked = lbDragInfo.IsClicked();	//ã‚¯ãƒªãƒƒã‚¯åˆ¤å®šã®ãƒã‚¦ã‚¹ç§»å‹•é‡
 						if (!movingTempData) {
 							if(clicked){
 								document.SelectByPoint(cursorPos, (int)(5 * displayScale), visibleLayer, appendMode);
@@ -2113,7 +2113,7 @@ namespace mbe
                     //}
                 }
 
-			} else if (e.Button == MouseButtons.Right) {	//‰Eƒ{ƒ^ƒ“
+			} else if (e.Button == MouseButtons.Right) {	//å³ãƒœã‚¿ãƒ³
 				bool rbDragEnd = rbDragInfo.MouseUp(cursorPos, e.Location);
                 if (rbDragInfo.IsMoved) {
 
@@ -2222,7 +2222,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒ}ƒEƒXƒ{ƒ^ƒ“‰Ÿ‰ºƒnƒ“ƒhƒ‰
+		/// ãƒã‚¦ã‚¹ãƒœã‚¿ãƒ³æŠ¼ä¸‹ãƒãƒ³ãƒ‰ãƒ©
 		/// </summary>
 		/// <param name="e"></param>
 		protected override void OnMouseDown(MouseEventArgs e)
@@ -2245,20 +2245,20 @@ namespace mbe
 				rbDragInfo.MouseDown(cursorPos, e.Location);
 			}
 
-			//ƒ‚[ƒh‹¤’Ê‚Ìˆ—			
+			//ãƒ¢ãƒ¼ãƒ‰å…±é€šã®å‡¦ç†			
 			if (e.Button == MouseButtons.Left) {
 				lbDragInfo.MouseDown(cursorPos, e.Location);
-				//ˆêƒf[ƒ^‚ª‘¶İ‚µ‚½‚ç
+				//ä¸€æ™‚ãƒ‡ãƒ¼ã‚¿ãŒå­˜åœ¨ã—ãŸã‚‰
 				if (document.TempList.Count > 0) {
 					if (closeToActivePoint) {
-						//ˆÚ“®‚Ì‚½‚ß‚ÌğŒİ’è‚ğs‚¤
+						//ç§»å‹•ã®ãŸã‚ã®æ¡ä»¶è¨­å®šã‚’è¡Œã†
 						movingTempData = true;
 						activePointOffset = new Size(currentActivePoint.X - cursorPos.X,
 							currentActivePoint.Y - cursorPos.Y);
 						//System.Diagnostics.Debug.WriteLine("activePointOffset" + activePointOffset.Width + "," + activePointOffset.Height);
 					} else {
 						if ((int)(Control.ModifierKeys & Keys.Control) == 0) {
-							//ˆêƒf[ƒ^‚Ì‰ğ•ú
+							//ä¸€æ™‚ãƒ‡ãƒ¼ã‚¿ã®è§£æ”¾
 							document.ReleaseTemp();
 							releaseTempOnMouseDown = true;
 							RedrawAll();
@@ -2274,9 +2274,9 @@ namespace mbe
 
 
 		/// <summary>
-        /// cursorPos‚ğİ’è‚·‚éB(cursorPosVW‚Íg‚í‚È‚­‚È‚Á‚½)
+        /// cursorPosã‚’è¨­å®šã™ã‚‹ã€‚(cursorPosVWã¯ä½¿ã‚ãªããªã£ãŸ)
 		/// </summary>
-		/// <param name="ptClient">ƒNƒ‰ƒCƒAƒ“ƒgÀ•W</param>
+		/// <param name="ptClient">ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆåº§æ¨™</param>
 		protected void SetCursorPosition(Point ptClient)
 		{
 			//Point pt = e.Location;	// new Point(e.X, e.Y);
@@ -2290,7 +2290,7 @@ namespace mbe
 
             //Point ptSnap = snapCursorPos(pt);
             Point ptDummy;
-            //ƒXƒiƒbƒv‚ÆƒJ[ƒ\ƒ‹ˆÊ’u‚ÌŠm’è
+            //ã‚¹ãƒŠãƒƒãƒ—ã¨ã‚«ãƒ¼ã‚½ãƒ«ä½ç½®ã®ç¢ºå®š
             if (movingTempData) {
                 cursorPos = snapCursorPos(pt);
             } else if (modeMajor == ModeMajor.Measure) {
@@ -2311,11 +2311,11 @@ namespace mbe
             }
 
       
-            ////ƒXƒiƒbƒv‚ÆƒJ[ƒ\ƒ‹ˆÊ’u‚ÌŠm’è
+            ////ã‚¹ãƒŠãƒƒãƒ—ã¨ã‚«ãƒ¼ã‚½ãƒ«ä½ç½®ã®ç¢ºå®š
             //if (movingTempData){
             //    pt = snapCursorPos(pt);
             //} else if (modeMajor == ModeMajor.ConChkMode) {
-            //    //ƒXƒiƒbƒv‚µ‚È‚¢
+            //    //ã‚¹ãƒŠãƒƒãƒ—ã—ãªã„
             //} else if (modeMajor != ModeMajor.SelectorMode && !document.CanCopy()) {
             //    pt = snapCursorPos(pt);
             //}
@@ -2324,11 +2324,11 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒJ[ƒ\ƒ‹ˆÊ’u‚Ìƒ|ƒCƒ“ƒg‚Ìî•ñ‚ğİ’è‚·‚éB
+		/// ã‚«ãƒ¼ã‚½ãƒ«ä½ç½®ã®ãƒã‚¤ãƒ³ãƒˆã®æƒ…å ±ã‚’è¨­å®šã™ã‚‹ã€‚
 		/// </summary>
 		/// <remarks>
-		/// ‘I‘ğƒIƒuƒWƒFƒNƒg‚Ì‹ß‚­‚©
-		/// •ªŠ„‰Â”\‚Èü‚Ì‹ß‚­‚©
+		/// é¸æŠã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®è¿‘ãã‹
+		/// åˆ†å‰²å¯èƒ½ãªç·šã®è¿‘ãã‹
 		/// </remarks>
 		protected void SetCursorPointInfo()
 		{
@@ -2336,9 +2336,9 @@ namespace mbe
 			divideablePointValid = false;
             string pinProperty;
 			if (modeMajor != ModeMajor.SelectorMode && !document.CanCopy()) return;
-			//ƒJ[ƒ\ƒ‹‚ªƒAƒNƒeƒBƒuƒ|ƒCƒ“ƒg‚Ì‹ß‚­‚©‚Ç‚¤‚©‚Ì”»’è
+			//ã‚«ãƒ¼ã‚½ãƒ«ãŒã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãƒã‚¤ãƒ³ãƒˆã®è¿‘ãã‹ã©ã†ã‹ã®åˆ¤å®š
 			if (movingTempData) {
-				closeToActivePoint = true;	//ˆÚ“®’†‚Í‹ß‚­‚É‚ ‚é‚ÆŒ©˜ô‚·
+				closeToActivePoint = true;	//ç§»å‹•ä¸­ã¯è¿‘ãã«ã‚ã‚‹ã¨è¦‹åšã™
 			} else if (document.TempList.Count > 0) {
 				closeToActivePoint = document.GetNearbyActivePoint(cursorPos, visibleLayer,
                     (int)(5 * displayScale), out currentActivePoint, out pinProperty);
@@ -2355,7 +2355,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ü•ªƒIƒuƒWƒFƒNƒg‚Ö‚Ìƒm[ƒh‚Ì’Ç‰Á
+		/// ç·šåˆ†ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¸ã®ãƒãƒ¼ãƒ‰ã®è¿½åŠ 
 		/// </summary>
 		public void AddNode()
 		{
@@ -2366,7 +2366,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒ}ƒEƒXˆÚ“®ƒnƒ“ƒhƒ‰
+		/// ãƒã‚¦ã‚¹ç§»å‹•ãƒãƒ³ãƒ‰ãƒ©
 		/// </summary>
 		/// <param name="e"></param>
 		protected override void OnMouseMove(MouseEventArgs e)
@@ -2443,16 +2443,16 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒ}ƒEƒX‚ÌƒzƒC[ƒ‹‚Ìˆ—
+		/// ãƒã‚¦ã‚¹ã®ãƒ›ã‚¤ãƒ¼ãƒ«ã®å‡¦ç†
 		/// </summary>
 		/// <param name="e"></param>
 		/// <remarks>
-		/// Zoom IN/OUT‚ğs‚¤B
-		/// ƒfƒtƒHƒ‹ƒg‚ÌƒXƒNƒ[ƒ‹“®ì‚ğ‹Ö~‚·‚é‚½‚ß‚ÉAbaseƒNƒ‰ƒX‚Ì“¯ƒƒ\ƒbƒh‚ğŒÄ‚ñ‚Å‚¢‚È‚¢B
+		/// Zoom IN/OUTã‚’è¡Œã†ã€‚
+		/// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã®ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«å‹•ä½œã‚’ç¦æ­¢ã™ã‚‹ãŸã‚ã«ã€baseã‚¯ãƒ©ã‚¹ã®åŒãƒ¡ã‚½ãƒƒãƒ‰ã‚’å‘¼ã‚“ã§ã„ãªã„ã€‚
 		/// </remarks>
 		protected override void OnMouseWheel(MouseEventArgs e)
 		{
-            //0.48.04‚Åƒ}ƒEƒXƒJ[ƒ\ƒ‹‚ªƒrƒ…[‚ÌƒNƒ‰ƒCƒAƒ“ƒgƒGƒŠƒAŠO‚É‚ ‚é‚Æ‚«‚ÍƒXƒNƒ[ƒ‹‚ğó‚¯•t‚¯‚È‚¢‚æ‚¤‚É•ÏX
+            //0.48.04ã§ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ãŒãƒ“ãƒ¥ãƒ¼ã®ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã‚¨ãƒªã‚¢å¤–ã«ã‚ã‚‹ã¨ãã¯ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ã‚’å—ã‘ä»˜ã‘ãªã„ã‚ˆã†ã«å¤‰æ›´
    			Point ptMouse = MousePosition;
 			Point ptMouseC = PointToClient(ptMouse);
             if (ptMouseC.X > 0 && ptMouseC.X < sizeClient.Width &&
@@ -2471,23 +2471,23 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒXƒNƒ[ƒ‹ƒnƒ“ƒhƒ‰
+		/// ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ³ãƒ‰ãƒ©
 		/// </summary>
 		/// <param name="se"></param>
 		protected override void OnScroll(ScrollEventArgs se)
 		{
 
             //2008/12/20 Version 0.45.03
-            //uƒhƒ‰ƒbƒO’†‚ÉƒEƒBƒ“ƒhƒE‚Ì“à—e‚ğ•\¦‚·‚év‚ªOFF‚É‚È‚Á‚Ä‚¢‚é‚Æ‚«‚ÉA
-            //ThumbTrack‚ÅAutoScrollPosition‚ªXV‚³‚ê‚È‚¢‚±‚Æ‚Ì‘Îô
+            //ã€Œãƒ‰ãƒ©ãƒƒã‚°ä¸­ã«ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®å†…å®¹ã‚’è¡¨ç¤ºã™ã‚‹ã€ãŒOFFã«ãªã£ã¦ã„ã‚‹ã¨ãã«ã€
+            //ThumbTrackã§AutoScrollPositionãŒæ›´æ–°ã•ã‚Œãªã„ã“ã¨ã®å¯¾ç­–
             //System.Diagnostics.Debug.WriteLine("OnScroll():" + se.Type + "," + se.NewValue);
             //System.Diagnostics.Debug.WriteLine("OnPaint():" + AutoScrollPosition);
 
-//#if !MONO   //MONO 2.2‚Å‚±‚Ìˆ—‚ğ‚·‚é‚Æ–Ê”’‚¢“®ì‚ğ‚µ‚½B
+//#if !MONO   //MONO 2.2ã§ã“ã®å‡¦ç†ã‚’ã™ã‚‹ã¨é¢ç™½ã„å‹•ä½œã‚’ã—ãŸã€‚
 
-            //Windows‚ÌŒø‰Ê‚É‚¨‚¢‚ÄAƒTƒ€‚Ìƒhƒ‰ƒbƒO’†‚ÉƒEƒBƒ“ƒhƒE‚ğƒXƒNƒ[ƒ‹‚µ‚È‚¢İ’è‚É‚È‚Á‚Ä‚¢‚éê‡‚Å‚à
-            //ƒrƒ…[‚ğƒXƒNƒ[ƒ‹‚·‚é‚½‚ß‚Ì¬×H
-            //MonoŠÂ‹«‚Å‚ÍAse.ScrollOrientation ‚ªí‚É ScrollOrientation.HorizontalScroll ‚É‚È‚é‚Ì‚ÅNG‚¾‚Á‚½
+            //Windowsã®åŠ¹æœã«ãŠã„ã¦ã€ã‚µãƒ ã®ãƒ‰ãƒ©ãƒƒã‚°ä¸­ã«ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ã—ãªã„è¨­å®šã«ãªã£ã¦ã„ã‚‹å ´åˆã§ã‚‚
+            //ãƒ“ãƒ¥ãƒ¼ã‚’ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ã™ã‚‹ãŸã‚ã®å°ç´°å·¥
+            //Monoç’°å¢ƒã§ã¯ã€se.ScrollOrientation ãŒå¸¸ã« ScrollOrientation.HorizontalScroll ã«ãªã‚‹ã®ã§NGã ã£ãŸ
             if (!Program.monoRuntime) {
                 if (se.Type == ScrollEventType.ThumbTrack) {
                     Point ptScrlPos = AutoScrollPosition;
@@ -2515,11 +2515,11 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒyƒCƒ“ƒgƒnƒ“ƒhƒ‰
+		/// ãƒšã‚¤ãƒ³ãƒˆãƒãƒ³ãƒ‰ãƒ©
 		/// </summary>
 		/// <param name="e"></param>
 		/// <remarks>
-		/// •`‰æƒoƒbƒtƒ@‚ÌƒŒƒ“ƒ_[‚Ì‚ ‚Æ‚ÅAˆêƒIƒuƒWƒFƒNƒg‚ğ•`‰æ‚·‚éB
+		/// æç”»ãƒãƒƒãƒ•ã‚¡ã®ãƒ¬ãƒ³ãƒ€ãƒ¼ã®ã‚ã¨ã§ã€ä¸€æ™‚ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’æç”»ã™ã‚‹ã€‚
 		/// </remarks>
 		protected override void OnPaint(PaintEventArgs e)
 		{
@@ -2542,7 +2542,7 @@ namespace mbe
 			bgraphics.Render(g);
 
 			Point pt;
-			//}–ÊŒ´“_(’Êí‚ÍŠî”Â‚Ì¶‰º)‚ğ•`‰æÀ•W‚ÌŒ´“_‚Æ‚·‚é
+			//å›³é¢åŸç‚¹(é€šå¸¸ã¯åŸºæ¿ã®å·¦ä¸‹)ã‚’æç”»åº§æ¨™ã®åŸç‚¹ã¨ã™ã‚‹
 			pt = new Point(0, 0);
 			pt = RealToVw(pt, displayScale);
 			pt.Offset(lastDrawBuffScrollPos);
@@ -2573,11 +2573,11 @@ namespace mbe
 
 
 			//boardFont.DrawString(g, 100, 50, false, "ABCD EFGHIJKopqrstu{}%$", 40, 5, Color.White);
-			//GraphicsState gState = g.Save();	//À•WŒn•Û‘¶
+			//GraphicsState gState = g.Save();	//åº§æ¨™ç³»ä¿å­˜
 			//g.TranslateTransform(100, 50);
 			//g.RotateTransform(-90F);
 			//boardFont.DrawString(g, 0, 0, true, "ABCDEFGHIJKopqrstu{}%$", 40, 5, Color.White);
-			//g.Restore(gState);					//À•WŒn•œ‹A
+			//g.Restore(gState);					//åº§æ¨™ç³»å¾©å¸°
 
 
 
@@ -2638,7 +2638,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// View‚Ì3DƒGƒbƒW‚ğÀŒ»‚·‚é‚½‚ß‚ÌƒEƒBƒ“ƒhƒEƒXƒ^ƒCƒ‹‚Ìİ’è‚ğs‚¤
+		/// Viewã®3Dã‚¨ãƒƒã‚¸ã‚’å®Ÿç¾ã™ã‚‹ãŸã‚ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚¹ã‚¿ã‚¤ãƒ«ã®è¨­å®šã‚’è¡Œã†
 		/// </summary>
 //		protected override CreateParams CreateParams
 //		{
@@ -2654,9 +2654,9 @@ namespace mbe
 //		}
 
 		/// <summary>
-		/// ƒtƒH[ƒ€‚ÌPropertyƒRƒ}ƒ“ƒh‚ÌÀs
+		/// ãƒ•ã‚©ãƒ¼ãƒ ã®Propertyã‚³ãƒãƒ³ãƒ‰ã®å®Ÿè¡Œ
 		/// </summary>
-		/// <remarks>‘I‘ğ‚³‚ê‚Ä‚¢‚éƒIƒuƒWƒFƒNƒg‚É‘Î‰‚µ‚½ƒ_ƒCƒAƒƒO‚ğ‹N“®‚·‚é</remarks>
+		/// <remarks>é¸æŠã•ã‚Œã¦ã„ã‚‹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«å¯¾å¿œã—ãŸãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’èµ·å‹•ã™ã‚‹</remarks>
 		public void EditProperty()
 		{
 			if (document.CanEditProperty()) {
@@ -2725,7 +2725,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒy[ƒXƒgBƒƒCƒ“ƒtƒH[ƒ€‚©‚çŒÄ‚Î‚ê‚éB
+		/// ãƒšãƒ¼ã‚¹ãƒˆã€‚ãƒ¡ã‚¤ãƒ³ãƒ•ã‚©ãƒ¼ãƒ ã‹ã‚‰å‘¼ã°ã‚Œã‚‹ã€‚
 		/// </summary>
 		public void Paste()
 		{
@@ -2801,7 +2801,7 @@ namespace mbe
         }
 
         /// <summary>
-        /// Flip ƒŒƒCƒ„[–Ê‚Ì”½“]
+        /// Flip ãƒ¬ã‚¤ãƒ¤ãƒ¼é¢ã®åè»¢
         /// </summary>
 		public void Flip()
 		{
@@ -2863,7 +2863,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒoƒ‹ƒNƒvƒƒpƒeƒB Hole 
+		/// ãƒãƒ«ã‚¯ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ Hole 
 		/// </summary>
 		public void BulkPropHole()
 		{
@@ -2876,7 +2876,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒoƒ‹ƒNƒvƒƒpƒeƒB PTH 
+		/// ãƒãƒ«ã‚¯ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ PTH 
 		/// </summary>
 		public void BulkPropPTH()
 		{
@@ -2889,7 +2889,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒoƒ‹ƒNƒvƒƒpƒeƒB Pad 
+		/// ãƒãƒ«ã‚¯ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ Pad 
 		/// </summary>
 		public void BulkPropPad()
 		{
@@ -2902,7 +2902,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒoƒ‹ƒNƒvƒƒpƒeƒB Line
+		/// ãƒãƒ«ã‚¯ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ Line
 		/// </summary>
 		public void BulkPropLine()
 		{
@@ -2915,7 +2915,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒoƒ‹ƒNƒvƒƒpƒeƒB Text
+		/// ãƒãƒ«ã‚¯ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ Text
 		/// </summary>
 		public void BulkPropText()
 		{
@@ -2928,7 +2928,7 @@ namespace mbe
 		}
 
         /// <summary>
-        /// ƒoƒ‹ƒNƒvƒƒpƒeƒB Polygon 
+        /// ãƒãƒ«ã‚¯ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ Polygon 
         /// </summary>
         public void BulkPropPolygon()
         {
@@ -3510,10 +3510,10 @@ namespace mbe
 		}
 
         /// <summary>
-        /// ƒwƒbƒ_[‚Ì•Ï”•¶š—ñ‚©‚ç’l‚Ö‚Ì•ÔŠÒ
+        /// ãƒ˜ãƒƒãƒ€ãƒ¼ã®å¤‰æ•°æ–‡å­—åˆ—ã‹ã‚‰å€¤ã¸ã®è¿”é‚„
         /// </summary>
-        /// <param name="var">•Ï”•¶š—ñ</param>
-        /// <param name="printLayer">ˆóüƒŒƒCƒ„[‚ÌƒrƒbƒgOR</param>
+        /// <param name="var">å¤‰æ•°æ–‡å­—åˆ—</param>
+        /// <param name="printLayer">å°åˆ·ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ãƒ“ãƒƒãƒˆOR</param>
         /// <returns></returns>
         private string printHeaderVarValue(string var, ulong printLayer)
         {
@@ -3563,7 +3563,7 @@ namespace mbe
         }
 
         /// <summary>
-        /// ƒ_ƒCƒAƒƒOƒ{ƒbƒNƒX‚Åw’è‚µ‚½ƒwƒbƒ_[•¶š—ñ‚ğÀÛ‚Éˆóü‚·‚éƒwƒbƒ_[•¶š—ñ‚É“WŠJ‚·‚éB
+        /// ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ãƒœãƒƒã‚¯ã‚¹ã§æŒ‡å®šã—ãŸãƒ˜ãƒƒãƒ€ãƒ¼æ–‡å­—åˆ—ã‚’å®Ÿéš›ã«å°åˆ·ã™ã‚‹ãƒ˜ãƒƒãƒ€ãƒ¼æ–‡å­—åˆ—ã«å±•é–‹ã™ã‚‹ã€‚
         /// </summary>
         /// <param name="printLayer"></param>
         /// <returns></returns>
@@ -3579,13 +3579,13 @@ namespace mbe
             while(index<length){
                 char c = formatText[index];
                 index++;
-                if(parseVarState==0){           //parseVarState==0 ‚Í•Ï”“Ç‚İo‚µ–¢ŠJn
+                if(parseVarState==0){           //parseVarState==0 ã¯å¤‰æ•°èª­ã¿å‡ºã—æœªé–‹å§‹
                     if(c == '$'){
                         parseVarState = 1;
                         continue;
                     }
-                }else if(parseVarState==1){     //parseVarState==1 ‚Í•Ï”“Ç‚İo‚µ‚Ìæ“ª‚Ì$“Ç‚İæ‚èŒã
-                    if(c != '$'){               //$‚ª˜A‘±‚µ‚È‚©‚Á‚½‚ç•Ï”‚Ìæ“ª
+                }else if(parseVarState==1){     //parseVarState==1 ã¯å¤‰æ•°èª­ã¿å‡ºã—ã®å…ˆé ­ã®$èª­ã¿å–ã‚Šå¾Œ
+                    if(c != '$'){               //$ãŒé€£ç¶šã—ãªã‹ã£ãŸã‚‰å¤‰æ•°ã®å…ˆé ­
                         parseVarState = 2;
                         sbVar.Length = 0;
                         sbVar.Append(Char.ToUpper(c));
@@ -3594,7 +3594,7 @@ namespace mbe
                         parseVarState = 0;
                     }
                 }else{  //if(parseVarState==2){
-                    if(c == '$'){               //•Ï”I’[‚Ì$‚ÌŒŸo
+                    if(c == '$'){               //å¤‰æ•°çµ‚ç«¯ã®$ã®æ¤œå‡º
                         sbActualHeaderText.Append(printHeaderVarValue(sbVar.ToString(),printLayer));
                         parseVarState = 0;
                     }else{
@@ -3608,7 +3608,7 @@ namespace mbe
         }
 
         /// <summary>
-        /// ƒwƒbƒ_[‚Ìˆóü
+        /// ãƒ˜ãƒƒãƒ€ãƒ¼ã®å°åˆ·
         /// </summary>
         /// <param name="g"></param>
         /// <param name="x"></param>
@@ -3655,15 +3655,15 @@ namespace mbe
                 printAreaWidth = (int)printPagesettings.PrintableArea.Height;
             }
 
-            int leftMargin = PrintLeftMargin / 2540;        //İ’è’l‚Ì1/10000mm’PˆÊ‚ğ 1/100ƒCƒ“ƒ`’PˆÊ‚É•ÏŠ·
-            int bottomMargin = PrintBottomMargin / 2540;    //İ’è’l‚Ì1/10000mm’PˆÊ‚ğ 1/100ƒCƒ“ƒ`’PˆÊ‚É•ÏŠ·
+            int leftMargin = PrintLeftMargin / 2540;        //è¨­å®šå€¤ã®1/10000mmå˜ä½ã‚’ 1/100ã‚¤ãƒ³ãƒå˜ä½ã«å¤‰æ›
+            int bottomMargin = PrintBottomMargin / 2540;    //è¨­å®šå€¤ã®1/10000mmå˜ä½ã‚’ 1/100ã‚¤ãƒ³ãƒå˜ä½ã«å¤‰æ›
 
             int printDpi;
             int bmpWidth =0;
             int bmpHeight =0;
             Bitmap bmp = new Bitmap(1,1);
-            //ƒrƒbƒgƒ}ƒbƒvƒJƒ‰[ˆóü‚Ì‚Æ‚«‚ÍAˆóü‰ğ‘œ“x‚ÆˆóüƒGƒŠƒA‚ğŒˆ‚ß‚Ä‚©‚çƒrƒbƒgƒ}ƒbƒv‚ğì¬‚·‚éB
-            //ƒrƒbƒgƒ}ƒbƒv‚Ìì¬‚É¸”s‚µ‚½‚ç”’•ƒ‚[ƒh‚É‚·‚éB
+            //ãƒ“ãƒƒãƒˆãƒãƒƒãƒ—ã‚«ãƒ©ãƒ¼å°åˆ·ã®ã¨ãã¯ã€å°åˆ·è§£åƒåº¦ã¨å°åˆ·ã‚¨ãƒªã‚¢ã‚’æ±ºã‚ã¦ã‹ã‚‰ãƒ“ãƒƒãƒˆãƒãƒƒãƒ—ã‚’ä½œæˆã™ã‚‹ã€‚
+            //ãƒ“ãƒƒãƒˆãƒãƒƒãƒ—ã®ä½œæˆã«å¤±æ•—ã—ãŸã‚‰ç™½é»’ãƒ¢ãƒ¼ãƒ‰ã«ã™ã‚‹ã€‚
             if (PrintColorMode == PrintColorModeValue.ColorBitmap) {
                 printDpi = (COLOR_PRINT_BMP_MAX_RESOLUTION < dpi ? COLOR_PRINT_BMP_MAX_RESOLUTION : dpi);
                 bmpWidth = printAreaWidth * printDpi / 100;
@@ -3681,8 +3681,8 @@ namespace mbe
             
             double printScale = 254000.0 / printDpi;
 
-            //double drawOriginX = (rc.Left + leftMargin) / 100.0 * dpi;      // 1/100ƒCƒ“ƒ`’PˆÊ‚ğƒsƒNƒZƒ‹’PˆÊ‚É•ÏŠ·
-            //double drawOriginY = (rc.Bottom - bottomMargin) / 100.0 * dpi;  // 1/100ƒCƒ“ƒ`’PˆÊ‚ğƒsƒNƒZƒ‹’PˆÊ‚É•ÏŠ·
+            //double drawOriginX = (rc.Left + leftMargin) / 100.0 * dpi;      // 1/100ã‚¤ãƒ³ãƒå˜ä½ã‚’ãƒ”ã‚¯ã‚»ãƒ«å˜ä½ã«å¤‰æ›
+            //double drawOriginY = (rc.Bottom - bottomMargin) / 100.0 * dpi;  // 1/100ã‚¤ãƒ³ãƒå˜ä½ã‚’ãƒ”ã‚¯ã‚»ãƒ«å˜ä½ã«å¤‰æ›
 
             bool _printMirror;
             if(printPageLayerList == null){
@@ -3699,8 +3699,8 @@ namespace mbe
                 drawOriginX = rc.Right - (leftMargin - hardMarginLeft);
             }
 
-            drawOriginX = drawOriginX / 100.0 * printDpi;   // 1/100ƒCƒ“ƒ`’PˆÊ‚ğƒsƒNƒZƒ‹’PˆÊ‚É•ÏŠ·
-            double drawOriginY = (printAreaHeight - (bottomMargin - (rc.Bottom - printAreaHeight - hardMarginTop))) / 100.0 * printDpi;  // 1/100ƒCƒ“ƒ`’PˆÊ‚ğƒsƒNƒZƒ‹’PˆÊ‚É•ÏŠ·
+            drawOriginX = drawOriginX / 100.0 * printDpi;   // 1/100ã‚¤ãƒ³ãƒå˜ä½ã‚’ãƒ”ã‚¯ã‚»ãƒ«å˜ä½ã«å¤‰æ›
+            double drawOriginY = (printAreaHeight - (bottomMargin - (rc.Bottom - printAreaHeight - hardMarginTop))) / 100.0 * printDpi;  // 1/100ã‚¤ãƒ³ãƒå˜ä½ã‚’ãƒ”ã‚¯ã‚»ãƒ«å˜ä½ã«å¤‰æ›
 
 			System.Diagnostics.Debug.WriteLine("drawOriginX = "+ drawOriginX);
 			System.Diagnostics.Debug.WriteLine("drawOriginY = "+ drawOriginY);
@@ -3722,7 +3722,7 @@ namespace mbe
                 printLayer = printPageLayerList[currentPrintPage].checkvalue;
             }
 
-            //ƒwƒbƒ_[‚Ìˆóü
+            //ãƒ˜ãƒƒãƒ€ãƒ¼ã®å°åˆ·
             if (printHeader) {
                 string header = makePrintHeaderText(printLayer);
                 System.Diagnostics.Debug.WriteLine(header);
@@ -3818,7 +3818,7 @@ namespace mbe
 
 
         /// <summary>
-        /// ƒRƒ“ƒeƒLƒXƒgƒƒjƒ…[‚ÌƒIƒvƒVƒ‡ƒ“€–Ú‚Ìİ’è
+        /// ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆãƒ¡ãƒ‹ãƒ¥ãƒ¼ã®ã‚ªãƒ—ã‚·ãƒ§ãƒ³é …ç›®ã®è¨­å®š
         /// </summary>
         private void setContextMenuOption()
         {
@@ -3833,13 +3833,13 @@ namespace mbe
                     Point p0 = objLine.GetPos(0);
                     Point p1 = objLine.GetPos(1);
 
-                    //Bending‚Ìƒ^ƒCƒv‚Ìƒ{ƒ^ƒ“ƒCƒ[ƒW‚Ì‘I‘ğ  SetLinePropForm‚©‚çƒRƒsƒy 2010/01/16
+                    //Bendingã®ã‚¿ã‚¤ãƒ—ã®ãƒœã‚¿ãƒ³ã‚¤ãƒ¡ãƒ¼ã‚¸ã®é¸æŠ  SetLinePropFormã‹ã‚‰ã‚³ãƒ”ãƒš 2010/01/16
                     int imageIndex = 0;
-                    //‰Eã‚ª‚è?
+                    //å³ä¸ŠãŒã‚Š?
                     imageIndex |= ((p0.X < p1.X && p0.Y < p1.Y || p0.X > p1.X && p0.Y > p1.Y) ? 4 : 0);
-                    //c’·?
+                    //ç¸¦é•·?
                     imageIndex |= ((Math.Abs(p0.X - p1.X) < Math.Abs(p0.Y - p1.Y)) ? 2 : 0);
-                    //‰ºn“_?
+                    //ä¸‹å§‹ç‚¹?
                     imageIndex |= ((p0.Y < p1.Y) ? 1 : 0);
 
                     contextMenuOption0.Image = this.imageListLineBending.Images[8];
@@ -3862,7 +3862,7 @@ namespace mbe
 
 
         /// <summary>
-        /// ƒRƒ“ƒeƒLƒXƒgƒƒjƒ…[‚ªŠJ‚¢‚½‚Æ‚«‚Ìˆ—
+        /// ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆãƒ¡ãƒ‹ãƒ¥ãƒ¼ãŒé–‹ã„ãŸã¨ãã®å‡¦ç†
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
@@ -3959,7 +3959,7 @@ namespace mbe
 
 
        /// <summary>
-       /// ƒhƒŠƒ‹ƒ}[ƒN‚Ì•`‰æ
+       /// ãƒ‰ãƒªãƒ«ãƒãƒ¼ã‚¯ã®æç”»
        /// </summary>
        /// <param name="_pt"></param>
        /// <param name="dia"></param>

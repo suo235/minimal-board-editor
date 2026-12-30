@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Drawing;
@@ -93,7 +93,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒNƒ‰ƒCƒAƒ“ƒgÀ•W‚Å‚ÌXYˆÚ“®—Ê‚ªthresholdˆÈ‰º‚©‚Ç‚¤‚©‚ğ•Ô‚·
+		/// ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆåº§æ¨™ã§ã®XYç§»å‹•é‡ãŒthresholdä»¥ä¸‹ã‹ã©ã†ã‹ã‚’è¿”ã™
 		/// </summary>
 		/// <returns></returns>
 		public bool IsClicked()

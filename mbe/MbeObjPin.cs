@@ -1,4 +1,4 @@
-/****************************************************************************
+ï»¿/****************************************************************************
     Minimal Board Editor
     Copyright (C) 2007-2022 H.Okada Suigyodo
 *****************************************************************************/
@@ -18,34 +18,34 @@ namespace mbe
 	{
 		protected static readonly string[] padShapeName = {
 			"RECT",
-			"OBROUND"	//’Ç‰Á‚·‚éê‡‚Å‚àOBROUND‚ªí‚ÉÅŒã‚É‚È‚é‚æ‚¤‚É‚·‚éB
+			"OBROUND"	//è¿½åŠ ã™ã‚‹å ´åˆã§ã‚‚OBROUNDãŒå¸¸ã«æœ€å¾Œã«ãªã‚‹ã‚ˆã†ã«ã™ã‚‹ã€‚
 		};
 
 		public enum PadShape
 		{
 			ERR = -1,
 			Rect,
-			Obround	//’Ç‰Á‚·‚éê‡‚Å‚àObround‚ªí‚ÉÅŒã‚É‚È‚é‚æ‚¤‚É‚·‚éB
+			Obround	//è¿½åŠ ã™ã‚‹å ´åˆã§ã‚‚ObroundãŒå¸¸ã«æœ€å¾Œã«ãªã‚‹ã‚ˆã†ã«ã™ã‚‹ã€‚
 		}
 
         /// <summary>
-        /// ƒT[ƒ}ƒ‹ƒŠƒŠ[ƒt‚Ìí—Ş
+        /// ã‚µãƒ¼ãƒãƒ«ãƒªãƒªãƒ¼ãƒ•ã®ç¨®é¡
         /// </summary>
         protected static readonly string[] thermalReliefTypeName = {
-           "THMLRLFINCOMP",//•”•i‰»‚µ‚½‚Æ‚«ƒT[ƒ}ƒ‹ƒŠƒŠ[ƒt‚Æ‚·‚é
-           "SOLID"         //í‚Éƒ\ƒŠƒbƒhÚ‘±
+           "THMLRLFINCOMP",//éƒ¨å“åŒ–ã—ãŸã¨ãã‚µãƒ¼ãƒãƒ«ãƒªãƒªãƒ¼ãƒ•ã¨ã™ã‚‹
+           "SOLID"         //å¸¸ã«ã‚½ãƒªãƒƒãƒ‰æ¥ç¶š
         };
 
 
 
         /// <summary>
-        /// ƒT[ƒ}ƒ‹ƒŠƒŠ[ƒt‚Ìí—Ş
+        /// ã‚µãƒ¼ãƒãƒ«ãƒªãƒªãƒ¼ãƒ•ã®ç¨®é¡
         /// </summary>
         public enum PadThermalRelief
         {
             ERR = -1,
-            ThmlRlfInComp,       //•”•i‰»‚µ‚½‚Æ‚«ƒT[ƒ}ƒ‹ƒŠƒŠ[ƒt‚Æ‚·‚é
-            Solid                //í‚Éƒ\ƒŠƒbƒhÚ‘±
+            ThmlRlfInComp,       //éƒ¨å“åŒ–ã—ãŸã¨ãã‚µãƒ¼ãƒãƒ«ãƒªãƒªãƒ¼ãƒ•ã¨ã™ã‚‹
+            Solid                //å¸¸ã«ã‚½ãƒªãƒƒãƒ‰æ¥ç¶š
         }
 
 		public const int MIN_PAD_SIZE =   2000; //0.2mm
@@ -60,24 +60,24 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒ\ƒ‹ƒ_ƒŒƒWƒXƒg‚Ìƒ}[ƒWƒ“‰Šú’l
+		/// ã‚½ãƒ«ãƒ€ãƒ¬ã‚¸ã‚¹ãƒˆã®ãƒãƒ¼ã‚¸ãƒ³åˆæœŸå€¤
 		/// </summary>
 		protected const int DEFAULT_SRMARGIN = 1000; //0.1mm
 
 		/// <summary>
-		/// ƒ\ƒ‹ƒ_ƒŒƒWƒXƒg‚Ìƒ}[ƒWƒ“Å‘å’l
+		/// ã‚½ãƒ«ãƒ€ãƒ¬ã‚¸ã‚¹ãƒˆã®ãƒãƒ¼ã‚¸ãƒ³æœ€å¤§å€¤
 		/// </summary>
 		protected const int MAX_SRMARGIN = 10000; //1.0mm
 
 		/// <summary>
-		/// ƒ\ƒ‹ƒ_ƒŒƒWƒXƒg‚Ìƒ}[ƒWƒ“Å¬’l
+		/// ã‚½ãƒ«ãƒ€ãƒ¬ã‚¸ã‚¹ãƒˆã®ãƒãƒ¼ã‚¸ãƒ³æœ€å°å€¤
 		/// </summary>
 		protected const int MIX_SRMARGIN = -1000; //-0.1mm
 
         public const int DEFAULT_WIDTH = 16000;
         public const int DEFAULT_HEIGHT = 16000;
 
-        protected bool no_ResistMask;    //ƒŒƒWƒXƒg‚ğŠJ‚¯‚È‚¢
+        protected bool no_ResistMask;    //ãƒ¬ã‚¸ã‚¹ãƒˆã‚’é–‹ã‘ãªã„
 
         public bool No_ResistMask
         {
@@ -87,7 +87,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// PadShape’l‚É‘Î‰‚·‚éƒpƒbƒhŒ`ó–¼‚ğ“¾‚é
+		/// PadShapeå€¤ã«å¯¾å¿œã™ã‚‹ãƒ‘ãƒƒãƒ‰å½¢çŠ¶åã‚’å¾—ã‚‹
 		/// </summary>
 		/// <param name="layer"></param>
 		/// <returns></returns>
@@ -100,7 +100,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// name ‚É‘Î‰‚·‚é PadShape‚ğ•Ô‚·B
+		/// name ã«å¯¾å¿œã™ã‚‹ PadShapeã‚’è¿”ã™ã€‚
 		/// </summary>
 		/// <param name="name"></param>
 		/// <returns></returns>
@@ -116,7 +116,7 @@ namespace mbe
 		}
 
         /// <summary>
-        /// thmlrlf ’l‚É‘Î‰‚·‚éƒT[ƒ}ƒ‹ƒŠƒŠ[ƒtƒ^ƒCƒv•¶š—ñ‚ğ•Ô‚·
+        /// thmlrlf å€¤ã«å¯¾å¿œã™ã‚‹ã‚µãƒ¼ãƒãƒ«ãƒªãƒªãƒ¼ãƒ•ã‚¿ã‚¤ãƒ—æ–‡å­—åˆ—ã‚’è¿”ã™
         /// </summary>
         /// <param name="thmlrlf"></param>
         /// <returns></returns>
@@ -129,7 +129,7 @@ namespace mbe
 		}
 
         /// <summary>
-        /// ƒT[ƒ}ƒ‹ƒŠƒŠ[ƒt•¶š—ñ‚É‘Î‰‚·‚é’l‚ğ•Ô‚·
+        /// ã‚µãƒ¼ãƒãƒ«ãƒªãƒªãƒ¼ãƒ•æ–‡å­—åˆ—ã«å¯¾å¿œã™ã‚‹å€¤ã‚’è¿”ã™
         /// </summary>
         /// <param name="name"></param>
         /// <returns></returns>
@@ -159,7 +159,7 @@ namespace mbe
 				
 
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		protected MbeObjPin()
 		{
@@ -177,7 +177,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒRƒs[ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ”ãƒ¼ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		/// <param name="mbeObjPin"></param>
 		protected MbeObjPin(MbeObjPin mbeObjPin)
@@ -193,7 +193,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ‰ñ“]
+		/// å›è»¢
 		/// </summary>
 		/// <param name="selectedOnly"></param>
 		/// <param name="ptCenter"></param>
@@ -207,7 +207,7 @@ namespace mbe
 		
 
 		/// <summary>
-		/// ƒpƒbƒhƒTƒCƒY‚Ìæ“¾‚Æİ’è
+		/// ãƒ‘ãƒƒãƒ‰ã‚µã‚¤ã‚ºã®å–å¾—ã¨è¨­å®š
 		/// </summary>
 		public Size PadSize
 		{
@@ -222,7 +222,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒpƒbƒh‚Ì•‚Ìæ“¾‚Æİ’è
+		/// ãƒ‘ãƒƒãƒ‰ã®å¹…ã®å–å¾—ã¨è¨­å®š
 		/// </summary>
 		public int Width
 		{
@@ -238,7 +238,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒpƒbƒh‚Ì‚‚³‚Ìæ“¾‚Æİ’è
+		/// ãƒ‘ãƒƒãƒ‰ã®é«˜ã•ã®å–å¾—ã¨è¨­å®š
 		/// </summary>
 		public int Height
 		{
@@ -254,7 +254,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		///  ƒpƒbƒhŒ`ó‚Ìæ“¾‚Æİ’è
+		///  ãƒ‘ãƒƒãƒ‰å½¢çŠ¶ã®å–å¾—ã¨è¨­å®š
 		/// </summary>
 		public PadShape Shape
 		{
@@ -272,7 +272,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒsƒ“”Ô†‚Ìæ“¾‚Æİ’è
+		/// ãƒ”ãƒ³ç•ªå·ã®å–å¾—ã¨è¨­å®š
 		/// </summary>
 		public string PinNum
 		{
@@ -287,7 +287,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒ\ƒ‹ƒ_ƒŒƒWƒXƒgƒ}[ƒWƒ“‚Ìİ’è
+		/// ã‚½ãƒ«ãƒ€ãƒ¬ã‚¸ã‚¹ãƒˆãƒãƒ¼ã‚¸ãƒ³ã®è¨­å®š
 		/// </summary>
 		public int SrMargin
 		{
@@ -302,14 +302,14 @@ namespace mbe
 
 
 		/// <summary>
-		/// ‘I‘ğ‚ğs‚¤
+		/// é¸æŠã‚’è¡Œã†
 		/// </summary>
 		/// <param name="rc"></param>
 		/// <param name="layerMask"></param>
 		/// <param name="pointMode"></param>
-		/// <returns>‘I‘ğ‘ÎÛ‚¾‚Á‚½‚Æ‚«‚Étrue‚ğ•Ô‚·</returns>
+		/// <returns>é¸æŠå¯¾è±¡ã ã£ãŸã¨ãã«trueã‚’è¿”ã™</returns>
 		/// <remarks>
-		/// ‘I‘ğ‘ÎÛ‚¾‚Á‚½ê‡‚É‚Í‘I‘ğƒtƒ‰ƒO‚ªƒZƒbƒg‚³‚ê‚éB
+		/// é¸æŠå¯¾è±¡ã ã£ãŸå ´åˆã«ã¯é¸æŠãƒ•ãƒ©ã‚°ãŒã‚»ãƒƒãƒˆã•ã‚Œã‚‹ã€‚
 		/// </remarks>
 		public override bool SelectIt(MbeRect rc, ulong layerMask, bool pointMode)
 		{
@@ -324,8 +324,8 @@ namespace mbe
 			int areaHeight = 0;
 			Point ptC = rc.Center();
 
-			//‚Ü‚¸Aƒpƒbƒh‚Ì‹éŒ`”ÍˆÍ“à‚É“ü‚Á‚Ä‚¢‚é‚©‚Ç‚¤‚©‚Ìƒ`ƒFƒbƒN
-			//’·‰~ƒpƒbƒh‚Å‚ÍA—¼’[‚Ì”¼‰~‚ğœ‚­ƒGƒŠƒA‚ğƒ`ƒFƒbƒN‚·‚é
+			//ã¾ãšã€ãƒ‘ãƒƒãƒ‰ã®çŸ©å½¢ç¯„å›²å†…ã«å…¥ã£ã¦ã„ã‚‹ã‹ã©ã†ã‹ã®ãƒã‚§ãƒƒã‚¯
+			//é•·å††ãƒ‘ãƒƒãƒ‰ã§ã¯ã€ä¸¡ç«¯ã®åŠå††ã‚’é™¤ãã‚¨ãƒªã‚¢ã‚’ãƒã‚§ãƒƒã‚¯ã™ã‚‹
 			if (Shape == PadShape.Obround) {
 				if (Height < Width) {
 					areaHeight = Height;
@@ -334,8 +334,8 @@ namespace mbe
 					areaHeight = Height - Width;
 					areaWidth = Width;
 				} else {
-					//•‚Æ‚‚³‚ª“¯‚¶ê‡‚ÍA‹éŒ`ƒGƒŠƒA‚ª‘¶İ‚µ‚È‚¢B
-					//’†S“_‚©‚çŒŸ¸“_‚Ü‚Å‚Ì‹——£‚ª”¼Œa“à‚Éû‚Ü‚Á‚Ä‚¢‚é‚©‚Ç‚¤‚©‚Ìƒ`ƒFƒbƒN‚¾‚¯
+					//å¹…ã¨é«˜ã•ãŒåŒã˜å ´åˆã¯ã€çŸ©å½¢ã‚¨ãƒªã‚¢ãŒå­˜åœ¨ã—ãªã„ã€‚
+					//ä¸­å¿ƒç‚¹ã‹ã‚‰æ¤œæŸ»ç‚¹ã¾ã§ã®è·é›¢ãŒåŠå¾„å†…ã«åã¾ã£ã¦ã„ã‚‹ã‹ã©ã†ã‹ã®ãƒã‚§ãƒƒã‚¯ã ã‘
 					if(Util.DistancePointPoint(ptC,GetPos(0))<=Width/2){
 						selectFlag[0] = true;
 						return true;
@@ -343,7 +343,7 @@ namespace mbe
 						return false;
 					}
 				}
-			} else {	//‹éŒ`ƒpƒbƒh‚È‚ç‹éŒ`ƒpƒbƒh‘S‘Ì‚Å‚¢‚¢
+			} else {	//çŸ©å½¢ãƒ‘ãƒƒãƒ‰ãªã‚‰çŸ©å½¢ãƒ‘ãƒƒãƒ‰å…¨ä½“ã§ã„ã„
 				areaHeight = Height;
 				areaWidth = Width;
 			}
@@ -356,19 +356,19 @@ namespace mbe
 			int b = y - areaHeight / 2;
 
 
-			//‹éŒ`ƒGƒŠƒA“àƒ`ƒFƒbƒN
+			//çŸ©å½¢ã‚¨ãƒªã‚¢å†…ãƒã‚§ãƒƒã‚¯
 			if (l <= ptC.X && ptC.X <= r && b <= ptC.Y && ptC.Y < t) {
 				selectFlag[0] = true;
 				return true;
 			}
 
-			//’·‰~‚Ìê‡‚ÍA—¼’[”¼‰~“àƒ`ƒFƒbƒN‚ğs‚¤B
+			//é•·å††ã®å ´åˆã¯ã€ä¸¡ç«¯åŠå††å†…ãƒã‚§ãƒƒã‚¯ã‚’è¡Œã†ã€‚
 			if (Shape == PadShape.Obround) {
 				int x0 = 0;
 				int y0 = 0;
 				int x1 = 0;
 				int y1 = 0;
-				int rad = 0;	//”¼Œa
+				int rad = 0;	//åŠå¾„
 				if (Height < Width) {
 					rad = Height /2;
 					x0 = l;
@@ -391,11 +391,11 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒ|ƒŠƒSƒ“‚Ì‚½‚ß‚Ì—ÖŠsƒf[ƒ^‚ğ¶¬‚·‚éB
+		/// ãƒãƒªã‚´ãƒ³ã®ãŸã‚ã®è¼ªéƒ­ãƒ‡ãƒ¼ã‚¿ã‚’ç”Ÿæˆã™ã‚‹ã€‚
 		/// </summary>
 		/// <param name="outlineList"></param>
 		/// <param name="param"></param>
-		/// <remarks>‚±‚±‚Å¶¬‚·‚é—ÖŠsƒf[ƒ^‚Í“à‘¤‚Éd‚È‚Á‚Ä‚¢‚Ä‚à—Ç‚¢‚à‚Ì‚Æ‚·‚é</remarks>
+		/// <remarks>ã“ã“ã§ç”Ÿæˆã™ã‚‹è¼ªéƒ­ãƒ‡ãƒ¼ã‚¿ã¯å†…å´ã«é‡ãªã£ã¦ã„ã¦ã‚‚è‰¯ã„ã‚‚ã®ã¨ã™ã‚‹</remarks>
 		public override void GenerateOutlineData(LinkedList<MbeGapChkObjLine> outlineList, GenOutlineParam param)
 		{
 			//if (param.layer != Layer) return;
@@ -468,7 +468,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ConChk‚Ì‚½‚ß‚Ìí‚Ìæ“¾
+		/// ConChkã®ãŸã‚ã®ç¨®ã®å–å¾—
 		/// </summary>
 		/// <param name="rc"></param>
 		/// <param name="layerMask"></param>
@@ -483,12 +483,12 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Mb3ƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ‚Ìƒƒ“ƒo[‚Ì‰ğß‚ğs‚¤
+		/// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿æ™‚ã®ãƒ¡ãƒ³ãƒãƒ¼ã®è§£é‡ˆã‚’è¡Œã†
 		/// </summary>
-		/// <param name="str1">•Ï”–¼‚Ü‚½‚Í"+"‚Ån‚Ü‚éƒuƒƒbƒNƒ^ƒO</param>
-		/// <param name="str2">•Ï”’l</param>
-		/// <param name="readCE3">ƒuƒƒbƒN“Ç‚İ‚İ‚Ég‚¤ReadCE3ƒNƒ‰ƒX</param>
-		/// <returns>³íI—¹‚ÉReadCE3.RdStatus.NoError‚ğ•Ô‚·</returns>
+		/// <param name="str1">å¤‰æ•°åã¾ãŸã¯"+"ã§å§‹ã¾ã‚‹ãƒ–ãƒ­ãƒƒã‚¯ã‚¿ã‚°</param>
+		/// <param name="str2">å¤‰æ•°å€¤</param>
+		/// <param name="readCE3">ãƒ–ãƒ­ãƒƒã‚¯èª­ã¿è¾¼ã¿æ™‚ã«ä½¿ã†ReadCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†æ™‚ã«ReadCE3.RdStatus.NoErrorã‚’è¿”ã™</returns>
 		public override ReadCE3.RdStatus RdMb3Member(string str1, string str2, ReadCE3 readCE3)
 		{
 			switch(str1){
@@ -534,11 +534,11 @@ namespace mbe
 
 		
 		/// <summary>
-		/// WriteCE3ƒNƒ‰ƒX‚Öƒƒ“ƒo[‚Ì‘‚«‚İ
+		/// WriteCE3ã‚¯ãƒ©ã‚¹ã¸ãƒ¡ãƒ³ãƒãƒ¼ã®æ›¸ãè¾¼ã¿
 		/// </summary>
-		/// <param name="writeCE3">‘‚«‚İ‘ÎÛWriteCE3ƒNƒ‰ƒX</param>
-		/// <param name="origin">‘‚«‚İ‚ÌŒ´“_</param>
-		/// <returns>³íI—¹‚Åtrue</returns>
+		/// <param name="writeCE3">æ›¸ãè¾¼ã¿å¯¾è±¡WriteCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <param name="origin">æ›¸ãè¾¼ã¿æ™‚ã®åŸç‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†ã§true</returns>
 		public override bool WrMb3Member(WriteCE3 writeCE3, Point origin)
 		{
 			base.WrMb3Member(writeCE3, origin);
@@ -557,13 +557,13 @@ namespace mbe
 		
 
 		/// <summary>
-		/// ƒsƒ“”Ô†‚Ì•`‰æ
+		/// ãƒ”ãƒ³ç•ªå·ã®æç”»
 		/// </summary>
-		/// <param name="g">•`‰æ‘ÎÛ</param>
-		/// <param name="str">•¶š—ñ</param>
-		/// <param name="pt">ˆÊ’u(‚±‚±‚ÉƒZƒ“ƒ^ƒŠƒ“ƒO‚³‚ê‚é)</param>
-		/// <param name="fontSize">ƒtƒHƒ“ƒg‚ÌƒsƒNƒZƒ‹ƒTƒCƒY</param>
-		/// <param name="vertical">‚’¼‚É•`‰æ‚·‚é‚Æ‚«true</param>
+		/// <param name="g">æç”»å¯¾è±¡</param>
+		/// <param name="str">æ–‡å­—åˆ—</param>
+		/// <param name="pt">ä½ç½®(ã“ã“ã«ã‚»ãƒ³ã‚¿ãƒªãƒ³ã‚°ã•ã‚Œã‚‹)</param>
+		/// <param name="fontSize">ãƒ•ã‚©ãƒ³ãƒˆã®ãƒ”ã‚¯ã‚»ãƒ«ã‚µã‚¤ã‚º</param>
+		/// <param name="vertical">å‚ç›´ã«æç”»ã™ã‚‹ã¨ãtrue</param>
 		protected virtual void DrawPinNum(Graphics g, string str, Point pt, int fontSize, bool vertical)
 		{
 			if (fontSize < 10 || str.Length == 0) return;
@@ -573,14 +573,14 @@ namespace mbe
 			format.Alignment = StringAlignment.Center;
 			format.LineAlignment = StringAlignment.Center;
 
-			//•¶š—ñ‚ÍÀ•WŒn‚ğ•½sˆÚ“®‚µ‚Ä‚©‚ç•`‰æ‚·‚é
-			GraphicsState gState = g.Save();	//À•WŒn•Û‘¶
+			//æ–‡å­—åˆ—ã¯åº§æ¨™ç³»ã‚’å¹³è¡Œç§»å‹•ã—ã¦ã‹ã‚‰æç”»ã™ã‚‹
+			GraphicsState gState = g.Save();	//åº§æ¨™ç³»ä¿å­˜
 			g.TranslateTransform(pt.X, pt.Y);
-			if (vertical) {						//‰ñ“]
+			if (vertical) {						//å›è»¢
 				g.RotateTransform(-90F);
 			}
 			g.DrawString(str, font, brush, new PointF(0, 0),format);
-			g.Restore(gState);					//À•WŒn•œ‹A
+			g.Restore(gState);					//åº§æ¨™ç³»å¾©å¸°
 
 			format.Dispose();
 			brush.Dispose();
@@ -588,7 +588,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Ú‘±ƒ`ƒFƒbƒN‚ÌƒAƒNƒeƒBƒuó‘Ô‚Ìİ’è
+		/// æ¥ç¶šãƒã‚§ãƒƒã‚¯ã®ã‚¢ã‚¯ãƒ†ã‚£ãƒ–çŠ¶æ…‹ã®è¨­å®š
 		/// </summary>
 		public override void SetConnectCheck()
 		{
@@ -596,7 +596,7 @@ namespace mbe
 		}
 
         /// <summary>
-        /// •`‰æ”ÍˆÍ‚ğ“¾‚é
+        /// æç”»ç¯„å›²ã‚’å¾—ã‚‹
         /// </summary>
         /// <returns></returns>
         public override MbeRect OccupationRect()

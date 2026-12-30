@@ -1,4 +1,4 @@
-/****************************************************************************
+ï»¿/****************************************************************************
     Minimal Board Editor
     Copyright (C) 2007-2022 H.Okada Suigyodo
 *****************************************************************************/
@@ -106,9 +106,9 @@ namespace mbe
 		
 
 		/// <summary>
-		/// Line‚ÌƒvƒƒpƒeƒB•ÒWƒ_ƒCƒAƒƒO‚Ì‹N“®
+		/// Lineã®ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ç·¨é›†ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®èµ·å‹•
 		/// </summary>
-		/// <param name="obj">•ÒW‘ÎÛMbeObjLine</param>
+		/// <param name="obj">ç·¨é›†å¯¾è±¡MbeObjLine</param>
 		/// <returns></returns>
 		private bool EditPropertyLine(MbeObjLine obj)
 		{
@@ -123,9 +123,9 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Line‚ÌƒvƒƒpƒeƒB•ÒWƒ_ƒCƒAƒƒO‚Ì‹N“®
+		/// Lineã®ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ç·¨é›†ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®èµ·å‹•
 		/// </summary>
-		/// <param name="obj">•ÒW‘ÎÛMbeObjLine</param>
+		/// <param name="obj">ç·¨é›†å¯¾è±¡MbeObjLine</param>
 		/// <returns></returns>
 		private bool EditPropertyLineStyle(MbeObjLine obj)
 		{
@@ -146,7 +146,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒ|ƒŠƒSƒ“‚ÌƒvƒƒpƒeƒB•ÒWƒ_ƒCƒAƒƒO‚Ì‹N“®
+		/// ãƒãƒªã‚´ãƒ³ã®ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ç·¨é›†ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®èµ·å‹•
 		/// </summary>
 		/// <param name="obj"></param>
 		/// <returns></returns>
@@ -177,7 +177,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// Hole‚ÌƒvƒƒpƒeƒB•ÒWƒ_ƒCƒAƒƒO‚Ì‹N“®
+		/// Holeã®ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ç·¨é›†ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®èµ·å‹•
 		/// </summary>
 		/// <param name="obj"></param>
 		/// <returns></returns>
@@ -194,7 +194,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// SMD Pad‚ÌƒvƒƒpƒeƒB•ÒWƒ_ƒCƒAƒƒO‚Ì‹N“®
+		/// SMD Padã®ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ç·¨é›†ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®èµ·å‹•
 		/// </summary>
 		/// <param name="obj"></param>
 		/// <param name="editPinNumberMode"></param>
@@ -234,10 +234,10 @@ namespace mbe
 
 
 		/// <summary>
-		/// PinTH‚ÌƒvƒƒpƒeƒB•ÒWƒ_ƒCƒAƒƒO‚Ì‹N“®
+		/// PinTHã®ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ç·¨é›†ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã®èµ·å‹•
 		/// </summary>
-		/// <param name="obj">•ÒW‘ÎÛPinTHƒIƒuƒWƒFƒNƒg</param>
-		/// <param name="editPinNumberMode">ƒsƒ“”Ô†•¶š—ñ‚à•ÒW‚·‚é‚Æ‚«true</param>
+		/// <param name="obj">ç·¨é›†å¯¾è±¡PinTHã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ</param>
+		/// <param name="editPinNumberMode">ãƒ”ãƒ³ç•ªå·æ–‡å­—åˆ—ã‚‚ç·¨é›†ã™ã‚‹ã¨ãtrue</param>
 		/// <returns></returns>
 		private bool EditPropertyPTH(MbeObjPTH obj, bool editPinNumberMode)
 		{

@@ -1,4 +1,4 @@
-/****************************************************************************
+ï»¿/****************************************************************************
     Minimal Board Editor
     Copyright (C) 2007-2022 H.Okada Suigyodo
 *****************************************************************************/
@@ -18,18 +18,18 @@ namespace mbe
 	{
 
 		public const int DEFAULT_RADIUS = 20000; //2mm
-		public const int DEFAULT_START_ANGLE = 0; 	//0‹
-		public const int DEFAULT_END_ANGLE = 2700; 	//270‹
+		public const int DEFAULT_START_ANGLE = 0; 	//0Â°
+		public const int DEFAULT_END_ANGLE = 2700; 	//270Â°
 
         public const int CAMOUT_MAXLINELENGTH = 10000;
-        public const int CAMOUT_DIVISION = 36;	//CAMo—Í‚ÌÅ¬•ªŠ„
+        public const int CAMOUT_DIVISION = 36;	//CAMå‡ºåŠ›æ™‚ã®æœ€å°åˆ†å‰²
 
 		public const int OUTLINE_DIVISION =36;
 		//public const int OUTLINE_DIVISION = 16;
 		public const int OUTLINE_MAX_VERTEX = 72;
 
 		/// <summary>
-		/// ƒ‰ƒCƒ“•‚Ìİ’è‚Ææ“¾ 
+		/// ãƒ©ã‚¤ãƒ³å¹…ã®è¨­å®šã¨å–å¾— 
 		/// </summary>
 		public int LineWidth
 		{
@@ -69,7 +69,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ”¼ŒaAŠp“xî•ñ‚©‚çPosition‚ğİ’è‚·‚é
+		/// åŠå¾„ã€è§’åº¦æƒ…å ±ã‹ã‚‰Positionã‚’è¨­å®šã™ã‚‹
 		/// </summary>
 		public void SetupPosition()
 		{
@@ -89,11 +89,11 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		public MbeObjArc()
 		{
-			posCount = 3;//’†SAn“_AI“_
+			posCount = 3;//ä¸­å¿ƒã€å§‹ç‚¹ã€çµ‚ç‚¹
 			posArray = new Point[posCount];
 			selectFlag = new bool[posCount];
 			for(int i=0;i<posCount;i++){
@@ -109,7 +109,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒRƒs[ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ”ãƒ¼ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		/// <param name="mbeObjPin"></param>
 		public MbeObjArc(MbeObjArc mbeObjArc)
@@ -123,7 +123,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// —LŒø‚©‚Ç‚¤‚©‚ğ•Ô‚·
+		/// æœ‰åŠ¹ã‹ã©ã†ã‹ã‚’è¿”ã™
 		/// </summary>
 		/// <returns></returns>
 		public override bool IsValid()
@@ -135,7 +135,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// }–ÊƒIƒuƒWƒFƒNƒg‚²‚Æ‚ÌID’l‚ğ•Ô‚·
+		/// å›³é¢ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã”ã¨ã®IDå€¤ã‚’è¿”ã™
 		/// </summary>
 		public override MbeObjID Id()
 		{
@@ -144,7 +144,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒŒƒCƒ„[’l‚Ìæ“¾‚Æİ’è
+		/// ãƒ¬ã‚¤ãƒ¤ãƒ¼å€¤ã®å–å¾—ã¨è¨­å®š
 		/// </summary>
 		public override MbeLayer.LayerValue Layer
 		{
@@ -165,7 +165,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ”z’uw’è‰Â”\‚ÈƒŒƒCƒ„[
+		/// é…ç½®æŒ‡å®šå¯èƒ½ãªãƒ¬ã‚¤ãƒ¤ãƒ¼
 		/// </summary>
 		/// <returns></returns>
 		public static ulong SelectableLayer()
@@ -196,7 +196,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// w’è‚µ‚½ƒCƒ“ƒfƒbƒNƒX‚ÌˆÊ’u‚Ìİ’è
+		/// æŒ‡å®šã—ãŸã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®ä½ç½®ã®è¨­å®š
 		/// </summary>
 		/// <param name="pos"></param>
 		/// <param name="index"></param>
@@ -223,13 +223,13 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ˆÚ“®
+		/// ç§»å‹•
 		/// </summary>
-		/// <param name="selectedOnly">‘I‘ğƒtƒ‰ƒO‚ª—§‚Á‚Ä‚¢‚é‚à‚Ì‚¾‚¯ˆÚ“®‚·‚éê‡‚Ítrue</param>
-		/// <param name="offset">ˆÚ“®—Ê</param>
+		/// <param name="selectedOnly">é¸æŠãƒ•ãƒ©ã‚°ãŒç«‹ã£ã¦ã„ã‚‹ã‚‚ã®ã ã‘ç§»å‹•ã™ã‚‹å ´åˆã¯true</param>
+		/// <param name="offset">ç§»å‹•é‡</param>
 		public override void Move(bool selectedOnly, Point offset, Point ptAbs, bool moveSingle)
 		{
-            //’†SÀ•W‚ª‘I‘ğ‚³‚ê‚Ä‚¢‚é‚Æ‚«A—¼’[“_‚ª‘I‘ğ‚³‚ê‚Ä‚¢‚é‚Æ‚«‚Í‘S‘Ì‚ª‘I‘ğ‚³‚ê‚Ä‚¢‚é‚Æ‚İ‚È‚·
+            //ä¸­å¿ƒåº§æ¨™ãŒé¸æŠã•ã‚Œã¦ã„ã‚‹ã¨ãã€ä¸¡ç«¯ç‚¹ãŒé¸æŠã•ã‚Œã¦ã„ã‚‹ã¨ãã¯å…¨ä½“ãŒé¸æŠã•ã‚Œã¦ã„ã‚‹ã¨ã¿ãªã™
 			if (!selectedOnly || selectFlag[0] || (selectFlag[1] && selectFlag[2])) {	
                 Point newPos = posArray[0];
 				newPos.Offset(offset);
@@ -256,7 +256,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‰ñ“]
+		/// å›è»¢
 		/// </summary>
 		/// <param name="selectedOnly"></param>
 		/// <param name="ptCenter"></param>
@@ -291,12 +291,12 @@ namespace mbe
 
 
 		/// <summary>
-		/// Mb3ƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ‚Ìƒƒ“ƒo[‚Ì‰ğß‚ğs‚¤
+		/// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿æ™‚ã®ãƒ¡ãƒ³ãƒãƒ¼ã®è§£é‡ˆã‚’è¡Œã†
 		/// </summary>
-		/// <param name="str1">•Ï”–¼‚Ü‚½‚Í"+"‚Ån‚Ü‚éƒuƒƒbƒNƒ^ƒO</param>
-		/// <param name="str2">•Ï”’l</param>
-		/// <param name="readCE3">ƒuƒƒbƒN“Ç‚İ‚İ‚Ég‚¤ReadCE3ƒNƒ‰ƒX</param>
-		/// <returns>³íI—¹‚ÉReadCE3.RdStatus.NoError‚ğ•Ô‚·</returns>
+		/// <param name="str1">å¤‰æ•°åã¾ãŸã¯"+"ã§å§‹ã¾ã‚‹ãƒ–ãƒ­ãƒƒã‚¯ã‚¿ã‚°</param>
+		/// <param name="str2">å¤‰æ•°å€¤</param>
+		/// <param name="readCE3">ãƒ–ãƒ­ãƒƒã‚¯èª­ã¿è¾¼ã¿æ™‚ã«ä½¿ã†ReadCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†æ™‚ã«ReadCE3.RdStatus.NoErrorã‚’è¿”ã™</returns>
 		public override ReadCE3.RdStatus RdMb3Member(string str1, string str2, ReadCE3 readCE3)
 		{
 			switch (str1) {
@@ -322,10 +322,10 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‚±‚ÌƒNƒ‰ƒX‚ÌMb3ƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ
+		/// ã“ã®ã‚¯ãƒ©ã‚¹ã®Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿
 		/// </summary>
-		/// <param name="readCE3">“Ç‚İ‚İ‘ÎÛ‚ÌReadCE3ƒNƒ‰ƒX</param>
-		/// <returns>³íI—¹‚ÉReadCE3.RdStatus.NoError ‚ğ•Ô‚·</returns>
+		/// <param name="readCE3">èª­ã¿è¾¼ã¿å¯¾è±¡ã®ReadCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†æ™‚ã«ReadCE3.RdStatus.NoError ã‚’è¿”ã™</returns>
 		public override ReadCE3.RdStatus RdMb3(ReadCE3 readCE3)
 		{
 			string str1;
@@ -350,11 +350,11 @@ namespace mbe
 
 
 		/// <summary>
-		/// WriteCE3ƒNƒ‰ƒX‚Öƒƒ“ƒo[‚Ì‘‚«‚İ
+		/// WriteCE3ã‚¯ãƒ©ã‚¹ã¸ãƒ¡ãƒ³ãƒãƒ¼ã®æ›¸ãè¾¼ã¿
 		/// </summary>
-		/// <param name="writeCE3">‘‚«‚İ‘ÎÛWriteCE3ƒNƒ‰ƒX</param>
-		/// <param name="origin">‘‚«‚İ‚ÌŒ´“_</param>
-		/// <returns>³íI—¹‚Åtrue</returns>
+		/// <param name="writeCE3">æ›¸ãè¾¼ã¿å¯¾è±¡WriteCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <param name="origin">æ›¸ãè¾¼ã¿æ™‚ã®åŸç‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†ã§true</returns>
 		public override bool WrMb3Member(WriteCE3 writeCE3, Point origin)
 		{
 			posCount = 1;
@@ -368,7 +368,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Mb3ƒtƒ@ƒCƒ‹‚Ö‚Ì‘‚«‚İ
+		/// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã¸ã®æ›¸ãè¾¼ã¿
 		/// </summary>
 		/// <param name="writeCE3"></param>
 		/// <returns></returns>
@@ -382,7 +382,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// •¡»‚ğs‚¤
+		/// è¤‡è£½ã‚’è¡Œã†
 		/// </summary>
 		/// <returns></returns>
 		public override MbeObj Duplicate()
@@ -392,15 +392,15 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‘I‘ğ‚ğs‚¤
+		/// é¸æŠã‚’è¡Œã†
 		/// </summary>
 		/// <param name="rc"></param>
 		/// <param name="layerMask"></param>
 		/// <param name="pointMode"></param>
-		/// <returns>‘I‘ğ‘ÎÛ‚¾‚Á‚½‚Æ‚«‚Étrue‚ğ•Ô‚·</returns>
+		/// <returns>é¸æŠå¯¾è±¡ã ã£ãŸã¨ãã«trueã‚’è¿”ã™</returns>
 		/// <remarks>
-		/// ‘I‘ğ‘ÎÛ‚¾‚Á‚½ê‡‚É‚Í‘I‘ğƒtƒ‰ƒO‚ªƒZƒbƒg‚³‚ê‚éB
-		/// —¼’[“_‚ª‘I‚Î‚ê‚é‚Æ©“®“I‚É’†S‚à‘I‘ğ
+		/// é¸æŠå¯¾è±¡ã ã£ãŸå ´åˆã«ã¯é¸æŠãƒ•ãƒ©ã‚°ãŒã‚»ãƒƒãƒˆã•ã‚Œã‚‹ã€‚
+		/// ä¸¡ç«¯ç‚¹ãŒé¸ã°ã‚Œã‚‹ã¨è‡ªå‹•çš„ã«ä¸­å¿ƒã‚‚é¸æŠ
 		/// </remarks>
 		public override bool SelectIt(MbeRect rc, ulong layerMask, bool pointMode)
 		{
@@ -424,7 +424,7 @@ namespace mbe
 
 
         /// <summary>
-        /// ConChk‚Ì‚½‚ß‚Ìí‚Ìæ“¾
+        /// ConChkã®ãŸã‚ã®ç¨®ã®å–å¾—
         /// </summary>
         /// <param name="rc"></param>
         /// <param name="layerMask"></param>
@@ -432,7 +432,7 @@ namespace mbe
         public override MbeObj ConChkSeed(MbeRect rc, ulong layerMask)
         {
             if (SelectIt(rc, layerMask, true)) {
-                if (selectFlag[1] || selectFlag[2]) {   //‘I‘ğÀ•W‚ª’†S‚ğ¦‚·‚Æ‚«‚ÍÚ‘±‘ÎÛ‚ÆŒ©˜ô‚³‚È‚¢B
+                if (selectFlag[1] || selectFlag[2]) {   //é¸æŠåº§æ¨™ãŒä¸­å¿ƒã‚’ç¤ºã™ã¨ãã¯æ¥ç¶šå¯¾è±¡ã¨è¦‹åšã•ãªã„ã€‚
                     ClearAllSelectFlag();
                     return this;
                 }
@@ -443,7 +443,7 @@ namespace mbe
 
 
         /// <summary>
-        /// Ú‘±ƒ`ƒFƒbƒN‚ÌƒAƒNƒeƒBƒuó‘Ô‚Ìİ’è
+        /// æ¥ç¶šãƒã‚§ãƒƒã‚¯ã®ã‚¢ã‚¯ãƒ†ã‚£ãƒ–çŠ¶æ…‹ã®è¨­å®š
         /// </summary>
         public override void SetConnectCheck()
         {
@@ -461,7 +461,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// •`‰æ(abstract ƒƒ\ƒbƒh)
+		/// æç”»(abstract ãƒ¡ã‚½ãƒƒãƒ‰)
 		/// </summary>
 		/// <param name="dp"></param>
 		public override void Draw(DrawParam dp)
@@ -470,8 +470,8 @@ namespace mbe
 				return;
 			}
 
-            //0.46.04 •`‰æƒYƒŒ‚Ì’áŒ¸
-            //0.49.02 •`‰æƒYƒŒ‚Ì’áŒ¸
+            //0.46.04 æç”»ã‚ºãƒ¬ã®ä½æ¸›
+            //0.49.02 æç”»ã‚ºãƒ¬ã®ä½æ¸›
             Point lt = GetPos(0);
             Point rb = lt;
             lt.Offset(-Radius, Radius);
@@ -501,11 +501,11 @@ namespace mbe
 			Pen pen;
 
 
-			//•`‰æ•‚Ìİ’è
+			//æç”»å¹…ã®è¨­å®š
 			w = (int)(LineWidth / dp.scale) | 1;
 
 			if (dp.mode == MbeDrawMode.Print) {
-                if ((dp.option & (uint)MbeDrawOption.PrintColor) != 0) {    //ƒJƒ‰[ˆóü
+                if ((dp.option & (uint)MbeDrawOption.PrintColor) != 0) {    //ã‚«ãƒ©ãƒ¼å°åˆ·
                     uint nColor;
                     switch (dp.layer) {
                         case MbeLayer.LayerValue.PLC:
@@ -632,11 +632,11 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒ|ƒŠƒSƒ“‚Ì‚½‚ß‚Ì—ÖŠsƒf[ƒ^‚ğ¶¬‚·‚éB
+		/// ãƒãƒªã‚´ãƒ³ã®ãŸã‚ã®è¼ªéƒ­ãƒ‡ãƒ¼ã‚¿ã‚’ç”Ÿæˆã™ã‚‹ã€‚
 		/// </summary>
 		/// <param name="outlineList"></param>
 		/// <param name="param"></param>
-		/// <remarks>‚±‚±‚Å¶¬‚·‚é—ÖŠsƒf[ƒ^‚Í“à‘¤‚Éd‚È‚Á‚Ä‚¢‚Ä‚à—Ç‚¢‚à‚Ì‚Æ‚·‚é</remarks>
+		/// <remarks>ã“ã“ã§ç”Ÿæˆã™ã‚‹è¼ªéƒ­ãƒ‡ãƒ¼ã‚¿ã¯å†…å´ã«é‡ãªã£ã¦ã„ã¦ã‚‚è‰¯ã„ã‚‚ã®ã¨ã™ã‚‹</remarks>
 		public override void GenerateOutlineData(LinkedList<MbeGapChkObjLine> outlineList, GenOutlineParam param)
 		{
 			if (param.layer != Layer) {
@@ -756,7 +756,7 @@ namespace mbe
                 y = (int)Math.Round(outsideRadius * Math.Sin(angleRad)) + posArray[0].Y;
 				pt1 = new Point(x, y);
 
-				if (!pt0.Equals(pt1)) {//ƒ[ƒ’·ƒf[ƒ^‚Ííœ
+				if (!pt0.Equals(pt1)) {//ã‚¼ãƒ­é•·ãƒ‡ãƒ¼ã‚¿ã¯å‰Šé™¤
 					if (!Util.LineIsOutsideLTRB(pt0, pt1, param.rc)) {
 						MbeGapChkObjLine objLine = new MbeGapChkObjLine();
 						objLine.SetLineValue(pt0, pt1, param.traceWidth);
@@ -808,7 +808,7 @@ namespace mbe
                     y = (int)Math.Round(insideRadius * Math.Sin(angleRad)) + posArray[0].Y;
 					pt1 = new Point(x, y);
 
-					if (!pt0.Equals(pt1)) {//ƒ[ƒ’·ƒf[ƒ^‚Ííœ
+					if (!pt0.Equals(pt1)) {//ã‚¼ãƒ­é•·ãƒ‡ãƒ¼ã‚¿ã¯å‰Šé™¤
 						if (!Util.LineIsOutsideLTRB(pt0, pt1, param.rc)) {
 							MbeGapChkObjLine objLine = new MbeGapChkObjLine();
 							objLine.SetLineValue(pt0, pt1, param.traceWidth);
@@ -821,7 +821,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// CAMƒf[ƒ^‚Ì¶¬ 
+		/// CAMãƒ‡ãƒ¼ã‚¿ã®ç”Ÿæˆ 
 		/// </summary>
 		/// <param name="camOut"></param>
 		public override void GenerateCamData(CamOut camOut)
@@ -879,7 +879,7 @@ namespace mbe
                 y = (int)Math.Round(radius * Math.Sin(angleRad)) + posArray[0].Y;
 				pt1 = new Point(x, y);
 
-				if (!pt0.Equals(pt1)) {//ƒ[ƒ’·ƒf[ƒ^‚Ío—Í‚µ‚È‚¢
+				if (!pt0.Equals(pt1)) {//ã‚¼ãƒ­é•·ãƒ‡ãƒ¼ã‚¿ã¯å‡ºåŠ›ã—ãªã„
 					CamOutBaseData camd = new CamOutBaseData(layer,
 											  CamOutBaseData.CamType.VECTOR,
 											  CamOutBaseData.Shape.Obround,
@@ -956,7 +956,7 @@ namespace mbe
 		}
 
         /// <summary>
-        /// •`‰æ”ÍˆÍ‚ğ“¾‚é
+        /// æç”»ç¯„å›²ã‚’å¾—ã‚‹
         /// </summary>
         /// <returns></returns>
         public override MbeRect OccupationRect()

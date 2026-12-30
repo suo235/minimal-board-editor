@@ -1,11 +1,11 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace mbe
 {
 	/// <summary>
-	/// ƒŒƒCƒ„[î•ñ‚ğ“`‚¦‚éƒCƒxƒ“ƒgƒNƒ‰ƒX
+	/// ãƒ¬ã‚¤ãƒ¤ãƒ¼æƒ…å ±ã‚’ä¼ãˆã‚‹ã‚¤ãƒ™ãƒ³ãƒˆã‚¯ãƒ©ã‚¹
 	/// </summary>
 	public class LayerInfoEventArgs : EventArgs
 	{

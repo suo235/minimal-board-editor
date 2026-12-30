@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -9,7 +9,7 @@ using System.Windows.Forms;
 namespace mbe
 {	
 	/// <summary>
-	/// ƒOƒŠƒbƒh‚Ìİ’èƒtƒH[ƒ€
+	/// ã‚°ãƒªãƒƒãƒ‰ã®è¨­å®šãƒ•ã‚©ãƒ¼ãƒ 
 	/// </summary>
 	public partial class SetGridForm : Form
 	{
@@ -100,7 +100,7 @@ namespace mbe
             buttonDown.Enabled = false; //20111008
 
 
-            //MyStandard’l‚Ìƒ[ƒh
+            //MyStandardå€¤ã®ãƒ­ãƒ¼ãƒ‰
 #if !MONO
             Properties.Settings.Default.Reload();
 #endif

@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Drawing;
 using System.Collections.Generic;
 using System.Drawing.Drawing2D;
@@ -9,7 +9,7 @@ namespace mbe
 	public class CamOutBaseData
 	{
         /// <summary>
-        /// ‰ÁH•û–@‚ğ¦‚·BƒhƒŠƒ‹ŒŠA1“_ƒtƒ‰ƒbƒVƒ…AˆÚ“®‚ğ”º‚¤ƒxƒNƒgƒ‹ƒf[ƒ^
+        /// åŠ å·¥æ–¹æ³•ã‚’ç¤ºã™ã€‚ãƒ‰ãƒªãƒ«ç©´ã€1ç‚¹ãƒ•ãƒ©ãƒƒã‚·ãƒ¥ã€ç§»å‹•ã‚’ä¼´ã†ãƒ™ã‚¯ãƒˆãƒ«ãƒ‡ãƒ¼ã‚¿
         /// </summary>
 		public enum CamType
 		{
@@ -19,7 +19,7 @@ namespace mbe
 		}
 
         /// <summary>
-        /// Œ`ó‚ğ¦‚·BƒhƒŠƒ‹ŒŠAƒƒbƒL•tƒhƒŠƒ‹ŒŠAƒK[ƒo[‹éŒ`AƒK[ƒo[•UŒ^A‚Ç‚ê‚É‚à‘®‚³‚È‚¢Err
+        /// å½¢çŠ¶ã‚’ç¤ºã™ã€‚ãƒ‰ãƒªãƒ«ç©´ã€ãƒ¡ãƒƒã‚­ä»˜ãƒ‰ãƒªãƒ«ç©´ã€ã‚¬ãƒ¼ãƒãƒ¼çŸ©å½¢ã€ã‚¬ãƒ¼ãƒãƒ¼ä¿µå‹ã€ã©ã‚Œã«ã‚‚å±ã•ãªã„Err
         /// </summary>
 		public enum Shape
 		{
@@ -113,19 +113,19 @@ namespace mbe
 		public MbeLayer.LayerValue layer;
 		public string code;
         /// <summary>
-        /// ‰ÁH•û–@‚ğ¦‚·BƒhƒŠƒ‹ŒŠA1“_ƒtƒ‰ƒbƒVƒ…AˆÚ“®‚ğ”º‚¤ƒxƒNƒgƒ‹ƒf[ƒ^
+        /// åŠ å·¥æ–¹æ³•ã‚’ç¤ºã™ã€‚ãƒ‰ãƒªãƒ«ç©´ã€1ç‚¹ãƒ•ãƒ©ãƒƒã‚·ãƒ¥ã€ç§»å‹•ã‚’ä¼´ã†ãƒ™ã‚¯ãƒˆãƒ«ãƒ‡ãƒ¼ã‚¿
         /// </summary>
 		public CamType ctype;
         /// <summary>
-        /// Œ`ó‚ğ¦‚·BƒhƒŠƒ‹ŒŠAƒƒbƒL•tƒhƒŠƒ‹ŒŠAƒK[ƒo[‹éŒ`AƒK[ƒo[•UŒ^A‚Ç‚ê‚É‚à‘®‚³‚È‚¢Err
+        /// å½¢çŠ¶ã‚’ç¤ºã™ã€‚ãƒ‰ãƒªãƒ«ç©´ã€ãƒ¡ãƒƒã‚­ä»˜ãƒ‰ãƒªãƒ«ç©´ã€ã‚¬ãƒ¼ãƒãƒ¼çŸ©å½¢ã€ã‚¬ãƒ¼ãƒãƒ¼ä¿µå‹ã€ã©ã‚Œã«ã‚‚å±ã•ãªã„Err
         /// </summary>
 		public Shape shape;
         /// <summary>
-        /// ƒAƒp[ƒ`ƒƒ‚Ì•Bwidth‚ÍƒhƒŠƒ‹‚Ìê‡‚Í’¼Œa‚ğ•\‚·
+        /// ã‚¢ãƒ‘ãƒ¼ãƒãƒ£ã®å¹…ã€‚widthã¯ãƒ‰ãƒªãƒ«ã®å ´åˆã¯ç›´å¾„ã‚’è¡¨ã™
         /// </summary>
 		public int width;
         /// <summary>
-        /// ƒAƒp[ƒ`ƒƒ‚Ì‚‚³B
+        /// ã‚¢ãƒ‘ãƒ¼ãƒãƒ£ã®é«˜ã•ã€‚
         /// </summary>
 		public int height;
 		public Point pt0;

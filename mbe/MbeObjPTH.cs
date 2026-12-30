@@ -1,4 +1,4 @@
-/****************************************************************************
+ï»¿/****************************************************************************
     Minimal Board Editor
     Copyright (C) 2007-2022 H.Okada Suigyodo
 *****************************************************************************/
@@ -27,7 +27,7 @@ namespace mbe
 		public new const int MIN_PAD_SIZE = 3000; //0.3mm
 
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		public MbeObjPTH()
 		{
@@ -39,7 +39,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒRƒs[ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ”ãƒ¼ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		/// <param name="mbeObjPin"></param>
 		public MbeObjPTH(MbeObjPTH mbeObjPinTh)
@@ -49,7 +49,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒŒƒCƒ„[’l‚Ìæ“¾‚Æİ’è
+		/// ãƒ¬ã‚¤ãƒ¤ãƒ¼å€¤ã®å–å¾—ã¨è¨­å®š
 		/// </summary>
 		/// 
 		public override MbeLayer.LayerValue Layer
@@ -79,7 +79,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ”z’uw’è‰Â”\‚ÈƒŒƒCƒ„[
+		/// é…ç½®æŒ‡å®šå¯èƒ½ãªãƒ¬ã‚¤ãƒ¤ãƒ¼
 		/// </summary>
 		/// <returns></returns>
 		public static ulong SelectableLayer()
@@ -104,7 +104,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒhƒŠƒ‹Œa‚Ìæ“¾‚Æİ’è
+		/// ãƒ‰ãƒªãƒ«å¾„ã®å–å¾—ã¨è¨­å®š
 		/// </summary>
 		public int Diameter
 		{
@@ -123,7 +123,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// }–ÊƒIƒuƒWƒFƒNƒg‚²‚Æ‚ÌID’l‚ğ•Ô‚·
+		/// å›³é¢ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã”ã¨ã®IDå€¤ã‚’è¿”ã™
 		/// </summary>
 		public override MbeObjID Id()
 		{
@@ -134,12 +134,12 @@ namespace mbe
 
 
 		/// <summary>
-		/// Mb3ƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ‚Ìƒƒ“ƒo[‚Ì‰ğß‚ğs‚¤
+		/// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿æ™‚ã®ãƒ¡ãƒ³ãƒãƒ¼ã®è§£é‡ˆã‚’è¡Œã†
 		/// </summary>
-		/// <param name="str1">•Ï”–¼‚Ü‚½‚Í"+"‚Ån‚Ü‚éƒuƒƒbƒNƒ^ƒO</param>
-		/// <param name="str2">•Ï”’l</param>
-		/// <param name="readCE3">ƒuƒƒbƒN“Ç‚İ‚İ‚Ég‚¤ReadCE3ƒNƒ‰ƒX</param>
-		/// <returns>³íI—¹‚ÉReadCE3.RdStatus.NoError‚ğ•Ô‚·</returns>
+		/// <param name="str1">å¤‰æ•°åã¾ãŸã¯"+"ã§å§‹ã¾ã‚‹ãƒ–ãƒ­ãƒƒã‚¯ã‚¿ã‚°</param>
+		/// <param name="str2">å¤‰æ•°å€¤</param>
+		/// <param name="readCE3">ãƒ–ãƒ­ãƒƒã‚¯èª­ã¿è¾¼ã¿æ™‚ã«ä½¿ã†ReadCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†æ™‚ã«ReadCE3.RdStatus.NoErrorã‚’è¿”ã™</returns>
 		public override ReadCE3.RdStatus RdMb3Member(string str1, string str2, ReadCE3 readCE3)
 		{
 			switch(str1){
@@ -154,10 +154,10 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‚±‚ÌƒNƒ‰ƒX‚ÌMb3ƒtƒ@ƒCƒ‹‚Ì“Ç‚İ‚İ
+		/// ã“ã®ã‚¯ãƒ©ã‚¹ã®Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã®èª­ã¿è¾¼ã¿
 		/// </summary>
-		/// <param name="readCE3">“Ç‚İ‚İ‘ÎÛ‚ÌReadCE3ƒNƒ‰ƒX</param>
-		/// <returns>³íI—¹‚ÉReadCE3.RdStatus.NoError ‚ğ•Ô‚·</returns>
+		/// <param name="readCE3">èª­ã¿è¾¼ã¿å¯¾è±¡ã®ReadCE3ã‚¯ãƒ©ã‚¹</param>
+		/// <returns>æ­£å¸¸çµ‚äº†æ™‚ã«ReadCE3.RdStatus.NoError ã‚’è¿”ã™</returns>
 		public override ReadCE3.RdStatus RdMb3(ReadCE3 readCE3)
 		{
 			string str1;
@@ -180,7 +180,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Mb3ƒtƒ@ƒCƒ‹‚Öƒƒ“ƒo[‚Ì‘‚«‚İ
+		/// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã¸ãƒ¡ãƒ³ãƒãƒ¼ã®æ›¸ãè¾¼ã¿
 		/// </summary>
 		/// <param name="writeCE3"></param>
 		/// <returns></returns>
@@ -192,7 +192,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Mb3ƒtƒ@ƒCƒ‹‚Ö‚Ì‘‚«‚İ
+		/// Mb3ãƒ•ã‚¡ã‚¤ãƒ«ã¸ã®æ›¸ãè¾¼ã¿
 		/// </summary>
 		/// <param name="writeCE3"></param>
 		/// <returns></returns>
@@ -206,7 +206,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// •¡»‚ğs‚¤
+		/// è¤‡è£½ã‚’è¡Œã†
 		/// </summary>
 		/// <returns></returns>
 		public override MbeObj Duplicate()
@@ -216,7 +216,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// •`‰æ
+		/// æç”»
 		/// </summary>
 		/// <param name="dp"></param>
 		public override void Draw(DrawParam dp)
@@ -245,7 +245,7 @@ namespace mbe
 			Pen pen;
 
 
-			#region •`‰æƒTƒCƒY‚Ìİ’è
+			#region æç”»ã‚µã‚¤ã‚ºã®è¨­å®š
 
 			switch (dp.layer) {
 				case MbeLayer.LayerValue.PTH:
@@ -285,9 +285,9 @@ namespace mbe
 
 			#endregion
 
-			#region F‚Ìİ’è
+			#region è‰²ã®è¨­å®š
 			if (dp.mode == MbeDrawMode.Print) {
-                if ((dp.option & (uint)MbeDrawOption.PrintColor) != 0) {    //ƒJƒ‰[ˆóü
+                if ((dp.option & (uint)MbeDrawOption.PrintColor) != 0) {    //ã‚«ãƒ©ãƒ¼å°åˆ·
                     uint nColor;
                     switch (dp.layer) {
                         case MbeLayer.LayerValue.PTH:
@@ -337,7 +337,7 @@ namespace mbe
 			}
 			#endregion
 
-			#region ÀÛ‚Ì•`‰æ‚ÌÀs
+			#region å®Ÿéš›ã®æç”»ã®å®Ÿè¡Œ
 			switch (dp.layer) {
 				case MbeLayer.LayerValue.PTH:
 				case MbeLayer.LayerValue.STC:
@@ -385,8 +385,8 @@ namespace mbe
 								DrawSnapPointMark(dp.g, pt, marksize,selectFlag[0]);
 							}
 							if (DrawPinNumFlag) {
-								int fontsize = (w < h ? w : h) / 2;	//‚‚³‚Æ•‚Ì¬‚³‚¢•û
-								bool vertical = (w < h);			//•‚ª‘å‚«‚¯‚ê‚Îc‘‚«
+								int fontsize = (w < h ? w : h) / 2;	//é«˜ã•ã¨å¹…ã®å°ã•ã„æ–¹
+								bool vertical = (w < h);			//å¹…ãŒå¤§ãã‘ã‚Œã°ç¸¦æ›¸ã
 								DrawPinNum(dp.g, PinNum, pt, fontsize, vertical);
 							}
 						} else {
@@ -438,11 +438,11 @@ namespace mbe
   
 
         /// <summary>
-        /// ƒ|ƒŠƒSƒ“‚Ì‚½‚ß‚Ì—ÖŠsƒf[ƒ^‚ğ¶¬‚·‚éB
+        /// ãƒãƒªã‚´ãƒ³ã®ãŸã‚ã®è¼ªéƒ­ãƒ‡ãƒ¼ã‚¿ã‚’ç”Ÿæˆã™ã‚‹ã€‚
         /// </summary>
         /// <param name="outlineList"></param>
         /// <param name="param"></param>
-        /// <remarks>‚±‚±‚Å¶¬‚·‚é—ÖŠsƒf[ƒ^‚Í“à‘¤‚Éd‚È‚Á‚Ä‚¢‚Ä‚à—Ç‚¢‚à‚Ì‚Æ‚·‚é</remarks>
+        /// <remarks>ã“ã“ã§ç”Ÿæˆã™ã‚‹è¼ªéƒ­ãƒ‡ãƒ¼ã‚¿ã¯å†…å´ã«é‡ãªã£ã¦ã„ã¦ã‚‚è‰¯ã„ã‚‚ã®ã¨ã™ã‚‹</remarks>
         public override void GenerateOutlineData(LinkedList<MbeGapChkObjLine> outlineList, GenOutlineParam param)
         {
             //if (param.layer != Layer) return;
@@ -456,15 +456,15 @@ namespace mbe
 
             if (param.layer == MbeLayer.LayerValue.L2 || param.layer == MbeLayer.LayerValue.L3) {
 
-                //“à‘w‚Ìƒ‰ƒ“ƒhŒa‚É‚Â‚¢‚Ä 0.53.01 ‚Ü‚Å‚Í”ñÚ‘±‚Ì‚Æ‚«‚Íƒ‰ƒ“ƒh‚ğ’u‚©‚¸‚Éƒ|ƒŠƒSƒ“‚ğì¬‚µ
-                //Ú‘±‚Í•\‘w‚Æ“¯ƒTƒCƒY‚Ìƒ‰ƒ“ƒh‚ğ’u‚¢‚½B
-                //“à‘w‚ÅƒlƒXƒg‚µ‚½ƒ|ƒŠƒSƒ“‚ğ”z’u‚·‚é‚ÆAæ‚É¶¬‚µ‚½ƒ|ƒŠƒSƒ“‚É—×Ú‚µ‚½ƒXƒ‹[ƒz[ƒ‹‚Åƒgƒ‰ƒuƒ‹‚ª”­¶‚µ‚½B
-                //0.53.02‚Å•ÏXBInnerLandDia ‚Ì“®ì‚ğ•ÏXB
+                //å†…å±¤ã®ãƒ©ãƒ³ãƒ‰å¾„ã«ã¤ã„ã¦ 0.53.01 ã¾ã§ã¯éæ¥ç¶šã®ã¨ãã¯ãƒ©ãƒ³ãƒ‰ã‚’ç½®ã‹ãšã«ãƒãƒªã‚´ãƒ³ã‚’ä½œæˆã—
+                //æ¥ç¶šæ™‚ã¯è¡¨å±¤ã¨åŒã‚µã‚¤ã‚ºã®ãƒ©ãƒ³ãƒ‰ã‚’ç½®ã„ãŸã€‚
+                //å†…å±¤ã§ãƒã‚¹ãƒˆã—ãŸãƒãƒªã‚´ãƒ³ã‚’é…ç½®ã™ã‚‹ã¨ã€å…ˆã«ç”Ÿæˆã—ãŸãƒãƒªã‚´ãƒ³ã«éš£æ¥ã—ãŸã‚¹ãƒ«ãƒ¼ãƒ›ãƒ¼ãƒ«ã§ãƒˆãƒ©ãƒ–ãƒ«ãŒç™ºç”Ÿã—ãŸã€‚
+                //0.53.02ã§å¤‰æ›´ã€‚InnerLandDia ã®å‹•ä½œã‚’å¤‰æ›´ã€‚
 
                 int landDia = InnerLandDia();
 
-                //----------------ƒRƒƒ“ƒgƒAƒEƒg
-                ////“à‘w‚Ì‚Æ‚«‚Í”ñÚ‘±‚ÍƒhƒŠƒ‹Œa+0.4mmB(‚½‚¾‚µA•\‘wpadƒTƒCƒY‚ğ’´‚¦‚È‚¢jÚ‘±‚ÍpadSize‚ÌWidth‚©Height‚Ì¬‚³‚¢•û
+                //----------------ã‚³ãƒ¡ãƒ³ãƒˆã‚¢ã‚¦ãƒˆ
+                ////å†…å±¤ã®ã¨ãã¯éæ¥ç¶šæ™‚ã¯ãƒ‰ãƒªãƒ«å¾„+0.4mmã€‚(ãŸã ã—ã€è¡¨å±¤padã‚µã‚¤ã‚ºã‚’è¶…ãˆãªã„ï¼‰æ¥ç¶šæ™‚ã¯padSizeã®Widthã‹Heightã®å°ã•ã„æ–¹
                 //int landDia;
                 //if (((ulong)param.layer & innerLayerConnectionInfo) == 0) {
                 //    landDia = dia + 4000;
@@ -474,7 +474,7 @@ namespace mbe
                 //} else {
                 //    landDia = InnerLandDia;
                 //}
-                //----------------ƒRƒƒ“ƒgƒAƒEƒg
+                //----------------ã‚³ãƒ¡ãƒ³ãƒˆã‚¢ã‚¦ãƒˆ
 
 
                 Point pt0 = new Point(x, y);
@@ -556,11 +556,11 @@ namespace mbe
 
 
 		///// <summary>
-		///// ƒ|ƒŠƒSƒ“‚Ì‚½‚ß‚Ì—ÖŠsƒf[ƒ^‚ğ¶¬‚·‚éB
+		///// ãƒãƒªã‚´ãƒ³ã®ãŸã‚ã®è¼ªéƒ­ãƒ‡ãƒ¼ã‚¿ã‚’ç”Ÿæˆã™ã‚‹ã€‚
 		///// </summary>
 		///// <param name="outlineList"></param>
 		///// <param name="param"></param>
-		///// <remarks>‚±‚±‚Å¶¬‚·‚é—ÖŠsƒf[ƒ^‚Í“à‘¤‚Éd‚È‚Á‚Ä‚¢‚Ä‚à—Ç‚¢‚à‚Ì‚Æ‚·‚é</remarks>
+		///// <remarks>ã“ã“ã§ç”Ÿæˆã™ã‚‹è¼ªéƒ­ãƒ‡ãƒ¼ã‚¿ã¯å†…å´ã«é‡ãªã£ã¦ã„ã¦ã‚‚è‰¯ã„ã‚‚ã®ã¨ã™ã‚‹</remarks>
 		//public override void GenerateOutlineData(LinkedList<MbeGapChkObjLine> outlineList, GenOutlineParam param)
 		//{
 		//    //if (param.layer != Layer) return;
@@ -642,7 +642,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// CAMƒf[ƒ^‚Ì¶¬ 
+		/// CAMãƒ‡ãƒ¼ã‚¿ã®ç”Ÿæˆ 
 		/// </summary>
 		/// <param name="camOut"></param>
 		public override void GenerateCamData(CamOut camOut)
@@ -670,13 +670,13 @@ namespace mbe
 
             if ((innerLayerConnectionInfo & (ulong)MbeLayer.LayerValue.L2) != 0) {
                 //camd = new CamOutBaseData(MbeLayer.LayerValue.L2, CamOutBaseData.CamType.FLASH, _shape, innerLandDia, innerLandDia, pt0, pt1);
-                camd = new CamOutBaseData(MbeLayer.LayerValue.L2, CamOutBaseData.CamType.FLASH, CamOutBaseData.Shape.Obround, innerLandDia, innerLandDia, pt0, pt1);    //L2‚Í•\‘wƒ‰ƒ“ƒhŒ`ó‚ÉŠÖŒW‚È‚­Obround
+                camd = new CamOutBaseData(MbeLayer.LayerValue.L2, CamOutBaseData.CamType.FLASH, CamOutBaseData.Shape.Obround, innerLandDia, innerLandDia, pt0, pt1);    //L2ã¯è¡¨å±¤ãƒ©ãƒ³ãƒ‰å½¢çŠ¶ã«é–¢ä¿‚ãªãObround
                 camOut.Add(camd);
             }
 
             if ((innerLayerConnectionInfo & (ulong)MbeLayer.LayerValue.L3) != 0) {
                 //camd = new CamOutBaseData(MbeLayer.LayerValue.L3, CamOutBaseData.CamType.FLASH, _shape, innerLandDia, innerLandDia, pt0, pt1);
-                camd = new CamOutBaseData(MbeLayer.LayerValue.L3, CamOutBaseData.CamType.FLASH, CamOutBaseData.Shape.Obround, innerLandDia, innerLandDia, pt0, pt1);    //L3‚Í•\‘wƒ‰ƒ“ƒhŒ`ó‚ÉŠÖŒW‚È‚­Obround
+                camd = new CamOutBaseData(MbeLayer.LayerValue.L3, CamOutBaseData.CamType.FLASH, CamOutBaseData.Shape.Obround, innerLandDia, innerLandDia, pt0, pt1);    //L3ã¯è¡¨å±¤ãƒ©ãƒ³ãƒ‰å½¢çŠ¶ã«é–¢ä¿‚ãªãObround
                 camOut.Add(camd);
             }
 
@@ -712,17 +712,17 @@ namespace mbe
                 MbeLayer.LayerValue layerValue = gapChkLayerTable[i];
                 if (layerValue == MbeLayer.LayerValue.L2 || layerValue == MbeLayer.LayerValue.L3) {
 
-                    //“à‘w‚Ìƒ‰ƒ“ƒhŒa‚É‚Â‚¢‚Ä 0.53.01 ‚Ü‚Å‚Í”ñÚ‘±‚Ì‚Æ‚«‚Íƒ‰ƒ“ƒh‚ğ’u‚©‚¸‚Éƒ|ƒŠƒSƒ“‚ğì¬‚µ
-                    //Ú‘±‚Í•\‘w‚Æ“¯ƒTƒCƒY‚Ìƒ‰ƒ“ƒh‚ğ’u‚¢‚½B
-                    //“à‘w‚ÅƒlƒXƒg‚µ‚½ƒ|ƒŠƒSƒ“‚ğ”z’u‚·‚é‚ÆAæ‚É¶¬‚µ‚½ƒ|ƒŠƒSƒ“‚É—×Ú‚µ‚½ƒXƒ‹[ƒz[ƒ‹‚Åƒgƒ‰ƒuƒ‹‚ª”­¶‚µ‚½B
-                    //0.53.02‚Å•ÏXBInnerLandDia ‚Ì“®ì‚ğ•ÏXB
+                    //å†…å±¤ã®ãƒ©ãƒ³ãƒ‰å¾„ã«ã¤ã„ã¦ 0.53.01 ã¾ã§ã¯éæ¥ç¶šã®ã¨ãã¯ãƒ©ãƒ³ãƒ‰ã‚’ç½®ã‹ãšã«ãƒãƒªã‚´ãƒ³ã‚’ä½œæˆã—
+                    //æ¥ç¶šæ™‚ã¯è¡¨å±¤ã¨åŒã‚µã‚¤ã‚ºã®ãƒ©ãƒ³ãƒ‰ã‚’ç½®ã„ãŸã€‚
+                    //å†…å±¤ã§ãƒã‚¹ãƒˆã—ãŸãƒãƒªã‚´ãƒ³ã‚’é…ç½®ã™ã‚‹ã¨ã€å…ˆã«ç”Ÿæˆã—ãŸãƒãƒªã‚´ãƒ³ã«éš£æ¥ã—ãŸã‚¹ãƒ«ãƒ¼ãƒ›ãƒ¼ãƒ«ã§ãƒˆãƒ©ãƒ–ãƒ«ãŒç™ºç”Ÿã—ãŸã€‚
+                    //0.53.02ã§å¤‰æ›´ã€‚InnerLandDia ã®å‹•ä½œã‚’å¤‰æ›´ã€‚
 
                     int landDia = InnerLandDia();
 
 
 
-                    //----------------2018/10/27 ‚±‚±‚©‚çƒRƒƒ“ƒgƒAƒEƒg
-                    ////“à‘w‚Ì‚Æ‚«‚Í”ñÚ‘±‚ÍƒhƒŠƒ‹Œa+0.4mmB(‚½‚¾‚µA•\‘wpadƒTƒCƒY‚ğ’´‚¦‚È‚¢jÚ‘±‚ÍpadSize‚ÌWidth‚©Height‚Ì¬‚³‚¢•û
+                    //----------------2018/10/27 ã“ã“ã‹ã‚‰ã‚³ãƒ¡ãƒ³ãƒˆã‚¢ã‚¦ãƒˆ
+                    ////å†…å±¤ã®ã¨ãã¯éæ¥ç¶šæ™‚ã¯ãƒ‰ãƒªãƒ«å¾„+0.4mmã€‚(ãŸã ã—ã€è¡¨å±¤padã‚µã‚¤ã‚ºã‚’è¶…ãˆãªã„ï¼‰æ¥ç¶šæ™‚ã¯padSizeã®Widthã‹Heightã®å°ã•ã„æ–¹
                     //int landDia;
                     //if (((ulong)layerValue & innerLayerConnectionInfo) == 0) {
                     //    landDia = dia + 4000;
@@ -732,7 +732,7 @@ namespace mbe
                     //} else {
                     //    landDia = InnerLandDia;
                     //}
-                    //----------------2018/10/27 ‚±‚±‚Ü‚ÅƒRƒƒ“ƒgƒAƒEƒg
+                    //----------------2018/10/27 ã“ã“ã¾ã§ã‚³ãƒ¡ãƒ³ãƒˆã‚¢ã‚¦ãƒˆ
 
 
 

@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Drawing;
 using System.Collections.Generic;
 using System.Text;
@@ -17,7 +17,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒAƒŒƒOƒƒtƒH[ƒ}ƒbƒg‚Åo—Í‚·‚éB
+		/// ã‚¢ãƒ¬ã‚°ãƒ­ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã§å‡ºåŠ›ã™ã‚‹ã€‚
 		/// </summary>
 		/// <param name="filename"></param>
 		/// <returns></returns>
@@ -78,7 +78,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒlƒbƒgƒŠƒXƒgì¬’†‚É•ÏX‚µ‚½}–Ê—v‘f‚Ìƒƒ“ƒo[‚ğƒNƒŠƒA‚·‚é
+		/// ãƒãƒƒãƒˆãƒªã‚¹ãƒˆä½œæˆä¸­ã«å¤‰æ›´ã—ãŸå›³é¢è¦ç´ ã®ãƒ¡ãƒ³ãƒãƒ¼ã‚’ã‚¯ãƒªã‚¢ã™ã‚‹
 		/// </summary>
 		public void CleanUp()
 		{
@@ -94,7 +94,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒlƒbƒgƒŠƒXƒg‚É•K—v‚È}–Ê—v‘f‚¾‚¯‚ğ’Šo‚µ‚Ä workList ‚É“ü‚ê‚é
+		/// ãƒãƒƒãƒˆãƒªã‚¹ãƒˆã«å¿…è¦ãªå›³é¢è¦ç´ ã ã‘ã‚’æŠ½å‡ºã—ã¦ workList ã«å…¥ã‚Œã‚‹
 		/// </summary>
 		/// <param name="mbeList"></param>
 		/// <returns></returns>
@@ -151,18 +151,18 @@ namespace mbe
 
 
 		/// <summary>
-		/// workList‚©‚ç‚Ğ‚Æ‚Â‚Ìƒlƒbƒgî•ñ‚ğobjListNet‚Éæ‚èo‚·
+		/// workListã‹ã‚‰ã²ã¨ã¤ã®ãƒãƒƒãƒˆæƒ…å ±ã‚’objListNetã«å–ã‚Šå‡ºã™
 		/// </summary>
 		/// <param name="objListNet"></param>
-		/// <param name="pinOnly">ƒlƒbƒgo—ÍƒŠƒXƒg‚Éƒsƒ“î•ñ‚¾‚¯‚ğ•Ô‚·‚Æ‚«true</param>
-		/// <returns>‚Ğ‚Æ‚Â‚àƒm[ƒh‚ªŒ©‚Â‚©‚ç‚È‚©‚Á‚½ê‡‚Ífalse‚ğ•Ô‚·</returns>
+		/// <param name="pinOnly">ãƒãƒƒãƒˆå‡ºåŠ›ãƒªã‚¹ãƒˆã«ãƒ”ãƒ³æƒ…å ±ã ã‘ã‚’è¿”ã™ã¨ãtrue</param>
+		/// <returns>ã²ã¨ã¤ã‚‚ãƒãƒ¼ãƒ‰ãŒè¦‹ã¤ã‹ã‚‰ãªã‹ã£ãŸå ´åˆã¯falseã‚’è¿”ã™</returns>
 		public bool GetNet(LinkedList<MbeObj> objListNet,bool pinOnly)
 		{
-			//‚Ğ‚Æ‚Â‚Ìƒlƒbƒg‚Ì‹N“_‚É‚È‚éƒsƒ“‚ğ‘I‚Ño‚·
+			//ã²ã¨ã¤ã®ãƒãƒƒãƒˆã®èµ·ç‚¹ã«ãªã‚‹ãƒ”ãƒ³ã‚’é¸ã³å‡ºã™
 			objListNet.Clear();
 			MbeObj obj = null;
 			foreach (MbeObj _obj in workList) {
-				//‚·‚Å‚ÉConnectionCheckActiveƒtƒ‰ƒO‚ª‚ ‚é‚à‚Ì‚ÍAƒlƒbƒg‚Æ‚µ‚Ä’ŠoÏ‚İ
+				//ã™ã§ã«ConnectionCheckActiveãƒ•ãƒ©ã‚°ãŒã‚ã‚‹ã‚‚ã®ã¯ã€ãƒãƒƒãƒˆã¨ã—ã¦æŠ½å‡ºæ¸ˆã¿
 				if (_obj.ConnectionCheckActive) continue;
 
 				if (_obj.Id() == MbeObjID.MbePTH ||
@@ -177,10 +177,10 @@ namespace mbe
 
 			conChk.Clear();
 
-			//obj‚ğ‹N“_‚É‚µ‚ÄAÚ‘±‚³‚ê‚Ä‚¢‚é‚à‚Ì‚Ì ConnectionCheckActive ‘®«‚ğ—LŒø‚É‚·‚éB
+			//objã‚’èµ·ç‚¹ã«ã—ã¦ã€æ¥ç¶šã•ã‚Œã¦ã„ã‚‹ã‚‚ã®ã® ConnectionCheckActive å±æ€§ã‚’æœ‰åŠ¹ã«ã™ã‚‹ã€‚
 			conChk.ScanData(obj, workList);
 
-			//ConnectionCheckActive ‘®«‚ª—LŒø‚ÅA_obj.DeleteCount ‚ª-2‚Å‚È‚¢‚à‚Ì‚ªo—ÍƒŠƒXƒg‚É–¢“o˜^B
+			//ConnectionCheckActive å±æ€§ãŒæœ‰åŠ¹ã§ã€_obj.DeleteCount ãŒ-2ã§ãªã„ã‚‚ã®ãŒå‡ºåŠ›ãƒªã‚¹ãƒˆã«æœªç™»éŒ²ã€‚
 			foreach (MbeObj _obj in workList) {
 				if (_obj.ConnectionCheckActive && _obj.DeleteCount != -2) {
 					_obj.DeleteCount = -2;

@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 //using System.Collections.Generic;
 //using System.IO;
 using System.Text;
@@ -13,7 +13,7 @@ using System.Drawing.Imaging;
 namespace mbe
 {
 	/// <summary>
-	/// ƒŒƒCƒ„[İ’èƒpƒlƒ‹ƒNƒ‰ƒX
+	/// ãƒ¬ã‚¤ãƒ¤ãƒ¼è¨­å®šãƒ‘ãƒãƒ«ã‚¯ãƒ©ã‚¹
 	/// </summary>
 	class SetLayerWindow : Panel
 	{
@@ -52,7 +52,7 @@ namespace mbe
 		private ColorDialog colorDialog;
 
 		/// <summary>
-		/// ‘I‘ğ‰Â”\‚ÈƒŒƒCƒ„[‚Ìİ’è‚Ææ“¾
+		/// é¸æŠå¯èƒ½ãªãƒ¬ã‚¤ãƒ¤ãƒ¼ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public ulong SelectableLayer
 		{
@@ -61,7 +61,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‰Â‹ƒŒƒCƒ„[‚Ìİ’è‚Ææ“¾
+		/// å¯è¦–ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public ulong VisibleLayer
 		{
@@ -70,7 +70,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‘I‘ğƒŒƒCƒ„[‚Ìİ’è‚Ææ“¾
+		/// é¸æŠãƒ¬ã‚¤ãƒ¤ãƒ¼ã®è¨­å®šã¨å–å¾—
 		/// </summary>
 		public MbeLayer.LayerValue SelectLayer
 		{
@@ -79,7 +79,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		public SetLayerWindow()
 		{
@@ -102,7 +102,7 @@ namespace mbe
 			EnablePaint = false;
 
  
-			//ƒ_ƒuƒ‹ƒoƒbƒtƒ@ƒŠƒ“ƒOİ’è
+			//ãƒ€ãƒ–ãƒ«ãƒãƒƒãƒ•ã‚¡ãƒªãƒ³ã‚°è¨­å®š
 			this.SetStyle(ControlStyles.DoubleBuffer, true);
 			this.SetStyle(ControlStyles.AllPaintingInWmPaint, true);
 			this.SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
@@ -110,7 +110,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒyƒCƒ“ƒg‚Ì‹–‰Â
+		/// ãƒšã‚¤ãƒ³ãƒˆã®è¨±å¯
 		/// </summary>
 		public bool EnablePaint
 		{
@@ -123,51 +123,51 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// •\¦ƒŒƒCƒ„[î•ñ‚ª•Ï‚í‚Á‚½‚Æ‚«‚Ì’Ê’mƒfƒŠƒQ[ƒg
+		/// è¡¨ç¤ºãƒ¬ã‚¤ãƒ¤ãƒ¼æƒ…å ±ãŒå¤‰ã‚ã£ãŸã¨ãã®é€šçŸ¥ãƒ‡ãƒªã‚²ãƒ¼ãƒˆ
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
 		public delegate void VisibleLayerChangeHandler(object sender, LayerInfoEventArgs e);
 
 		/// <summary>
-		/// •\¦ƒŒƒCƒ„[î•ñ‚ª•Ï‚í‚Á‚½‚Æ‚«‚Ì’Ê’mƒnƒ“ƒhƒ‰
+		/// è¡¨ç¤ºãƒ¬ã‚¤ãƒ¤ãƒ¼æƒ…å ±ãŒå¤‰ã‚ã£ãŸã¨ãã®é€šçŸ¥ãƒãƒ³ãƒ‰ãƒ©
 		/// </summary>
 		public event VisibleLayerChangeHandler VisibleLayerChange;
 
 		/// <summary>
-		/// ‘I‘ğƒŒƒCƒ„[î•ñ‚ª•Ï‚í‚Á‚½‚Æ‚«‚Ì’Ê’mƒfƒŠƒQ[ƒg
+		/// é¸æŠãƒ¬ã‚¤ãƒ¤ãƒ¼æƒ…å ±ãŒå¤‰ã‚ã£ãŸã¨ãã®é€šçŸ¥ãƒ‡ãƒªã‚²ãƒ¼ãƒˆ
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
 		public delegate void SelectLayerChangeHandler(object sender, LayerInfoEventArgs e);
 
 		/// <summary>
-		/// ‘I‘ğƒŒƒCƒ„[î•ñ‚ª•Ï‚í‚Á‚½‚Æ‚«‚Ì’Ê’mƒnƒ“ƒhƒ‰
+		/// é¸æŠãƒ¬ã‚¤ãƒ¤ãƒ¼æƒ…å ±ãŒå¤‰ã‚ã£ãŸã¨ãã®é€šçŸ¥ãƒãƒ³ãƒ‰ãƒ©
 		/// </summary>
 		public event SelectLayerChangeHandler SelectLayerChange;
 
 		/// <summary>
-		/// Fİ’è‚ª•Ï‚í‚Á‚½‚Æ‚«‚Ì’Ê’mƒfƒŠƒQ[ƒg
+		/// è‰²è¨­å®šãŒå¤‰ã‚ã£ãŸã¨ãã®é€šçŸ¥ãƒ‡ãƒªã‚²ãƒ¼ãƒˆ
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
 		public delegate void LayerColorChangeHandler(object sender, EventArgs e);
 
 		/// <summary>
-		/// ‘I‘ğƒŒƒCƒ„[î•ñ‚ª•Ï‚í‚Á‚½‚Æ‚«‚Ì’Ê’mƒnƒ“ƒhƒ‰
+		/// é¸æŠãƒ¬ã‚¤ãƒ¤ãƒ¼æƒ…å ±ãŒå¤‰ã‚ã£ãŸã¨ãã®é€šçŸ¥ãƒãƒ³ãƒ‰ãƒ©
 		/// </summary>
 		public event LayerColorChangeHandler LayerColorChange;
 
 
 		/// <summary>
-		/// ƒŒƒCƒ„[î•ñ‚ª•Ï‚í‚Á‚½‚Æ‚«‚É–{ƒNƒ‰ƒX‚É’Ê’m‚·‚éƒnƒ“ƒhƒ‰
+		/// ãƒ¬ã‚¤ãƒ¤ãƒ¼æƒ…å ±ãŒå¤‰ã‚ã£ãŸã¨ãã«æœ¬ã‚¯ãƒ©ã‚¹ã«é€šçŸ¥ã™ã‚‹ãƒãƒ³ãƒ‰ãƒ©
 		/// </summary>
 		/// <param name="sender"></param>
 		/// <param name="e"></param>
 		/// <remarks>
-		/// mbeView‚Ìƒ‚[ƒh(ƒc[ƒ‹)‚ª•Ï‚í‚Á‚½‚Æ‚«‚ÌƒCƒxƒ“ƒgƒnƒ“ƒhƒ‰‚Æ‚µ‚Ä€”õ‚µ‚½‚ª
-		/// ƒCƒxƒ“ƒg‚Í‚¢‚Á‚½‚ñƒtƒŒ[ƒ€ƒEƒBƒ“ƒhƒE‚Åó‚¯‚é‚æ‚¤‚É‚µ‚Ä‚¢‚é‚½‚ßA
-		/// •’Ê‚Ìƒƒ\ƒbƒh‚Æ‚µ‚Äg‚Á‚Ä‚¢‚éB
+		/// mbeViewã®ãƒ¢ãƒ¼ãƒ‰(ãƒ„ãƒ¼ãƒ«)ãŒå¤‰ã‚ã£ãŸã¨ãã®ã‚¤ãƒ™ãƒ³ãƒˆãƒãƒ³ãƒ‰ãƒ©ã¨ã—ã¦æº–å‚™ã—ãŸãŒ
+		/// ã‚¤ãƒ™ãƒ³ãƒˆã¯ã„ã£ãŸã‚“ãƒ•ãƒ¬ãƒ¼ãƒ ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã§å—ã‘ã‚‹ã‚ˆã†ã«ã—ã¦ã„ã‚‹ãŸã‚ã€
+		/// æ™®é€šã®ãƒ¡ã‚½ãƒƒãƒ‰ã¨ã—ã¦ä½¿ã£ã¦ã„ã‚‹ã€‚
 		/// </remarks>
 		public void OnLayerSelectInfoChange(object sender, LayerInfoEventArgs e)
 		{
@@ -179,13 +179,13 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒNƒ‰ƒCƒAƒ“ƒgƒTƒCƒY•ÏXƒnƒ“ƒhƒ‰
+		/// ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆã‚µã‚¤ã‚ºå¤‰æ›´ãƒãƒ³ãƒ‰ãƒ©
 		/// </summary>
 		/// <param name="e"></param>
 		/// <remarks>
-		/// ¡‚ÍŠe€–Ú‚Ì‰¡ˆÊ’u‚ğİ’è‚·‚é‚Ì‚Ég‚Á‚Ä‚¢‚é‚¾‚¯B
-		/// «—ˆƒŒƒCƒ„[‚ª‘‚¦‚ÄApanel‚ÉƒXƒNƒ[ƒ‹ƒo[‚ª•t‚­‚æ‚¤‚É‚È‚é‚ÆA
-		/// ‚¢‚ë‚¢‚ë’²®‚ª•K—v‚É‚È‚é‚¾‚ë‚¤B
+		/// ä»Šã¯å„é …ç›®ã®æ¨ªä½ç½®ã‚’è¨­å®šã™ã‚‹ã®ã«ä½¿ã£ã¦ã„ã‚‹ã ã‘ã€‚
+		/// å°†æ¥ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒå¢—ãˆã¦ã€panelã«ã‚¹ã‚¯ãƒ­ãƒ¼ãƒ«ãƒãƒ¼ãŒä»˜ãã‚ˆã†ã«ãªã‚‹ã¨ã€
+		/// ã„ã‚ã„ã‚èª¿æ•´ãŒå¿…è¦ã«ãªã‚‹ã ã‚ã†ã€‚
 		/// </remarks>
 		protected override void OnClientSizeChanged(EventArgs e)
 		{
@@ -199,11 +199,11 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒJƒ‰[ƒTƒ“ƒvƒ‹‚ªƒNƒŠƒbƒN‚³‚ê‚½‚Æ‚«‚Ìˆ—
+		/// ã‚«ãƒ©ãƒ¼ã‚µãƒ³ãƒ—ãƒ«ãŒã‚¯ãƒªãƒƒã‚¯ã•ã‚ŒãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="index"></param>
 		/// <remarks>
-		/// ƒJƒ‰[ƒ_ƒCƒAƒƒO‚ğŒÄ‚Ño‚µA•ÏX‚ª‚ ‚ê‚ÎƒCƒxƒ“ƒg‚ğ”­s‚·‚éB
+		/// ã‚«ãƒ©ãƒ¼ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’å‘¼ã³å‡ºã—ã€å¤‰æ›´ãŒã‚ã‚Œã°ã‚¤ãƒ™ãƒ³ãƒˆã‚’ç™ºè¡Œã™ã‚‹ã€‚
 		/// </remarks>
 		protected void ColorSampleClick(int index)
 		{
@@ -222,22 +222,22 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‰Â‹ƒAƒCƒRƒ“‚ªƒNƒŠƒbƒN‚³‚ê‚½‚Æ‚«‚Ìˆ—
+		/// å¯è¦–ã‚¢ã‚¤ã‚³ãƒ³ãŒã‚¯ãƒªãƒƒã‚¯ã•ã‚ŒãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="index"></param>
 		/// <remarks>
-		/// •ÏX‚ª”­¶‚µ‚½‚çƒCƒxƒ“ƒg‚ğ”­s‚·‚éB
+		/// å¤‰æ›´ãŒç™ºç”Ÿã—ãŸã‚‰ã‚¤ãƒ™ãƒ³ãƒˆã‚’ç™ºè¡Œã™ã‚‹ã€‚
 		/// </remarks>
 		protected void VisibleIconClick(int index)
 		{
 			MbeLayer.LayerValue layer = MbeLayer.valueTable[index];
 			if ((visibleLayer & (ulong)layer) != 0) {
-				//‰Â‹‚¾‚Á‚½‚à‚Ì‚ªƒNƒŠƒbƒN‚³‚ê‚½ê‡
+				//å¯è¦–ã ã£ãŸã‚‚ã®ãŒã‚¯ãƒªãƒƒã‚¯ã•ã‚ŒãŸå ´åˆ
 				if ((selectLayer == layer) && 
 					((selectableLayer & (ulong)layer) != 0) )return;
 				visibleLayer &= ~((ulong)layer);
 			} else {
-				//•s‰Â‹‚¾‚Á‚½‚à‚Ì‚ªƒNƒŠƒbƒN‚³‚ê‚½ê‡
+				//ä¸å¯è¦–ã ã£ãŸã‚‚ã®ãŒã‚¯ãƒªãƒƒã‚¯ã•ã‚ŒãŸå ´åˆ
 				visibleLayer |= ((ulong)layer);
 			}
 
@@ -251,11 +251,11 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ‘I‘ğƒŒƒCƒ„[‚ªƒNƒŠƒbƒN‚³‚ê‚½‚Æ‚«‚Ìˆ—
+		/// é¸æŠãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒã‚¯ãƒªãƒƒã‚¯ã•ã‚ŒãŸã¨ãã®å‡¦ç†
 		/// </summary>
 		/// <param name="index"></param>
 		/// <remarks>
-		/// •ÏX‚ª”­¶‚µ‚½‚çƒCƒxƒ“ƒg‚ğ”­s‚·‚éB
+		/// å¤‰æ›´ãŒç™ºç”Ÿã—ãŸã‚‰ã‚¤ãƒ™ãƒ³ãƒˆã‚’ç™ºè¡Œã™ã‚‹ã€‚
 		/// </remarks>
 		protected void SelectIconClick(int index)
 		{
@@ -276,7 +276,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒ}ƒEƒXƒNƒŠƒbƒN
+		/// ãƒã‚¦ã‚¹ã‚¯ãƒªãƒƒã‚¯
 		/// </summary>
 		/// <param name="e"></param>
 		protected override void OnMouseClick(MouseEventArgs e)
@@ -327,10 +327,10 @@ namespace mbe
 
 			for (int i = 0; i < layerCount; i++) {
 				int y = MEMBER_HEIGHT * i;
-				//ƒŒƒCƒ„[–¼‚Ì•`‰æ
+				//ãƒ¬ã‚¤ãƒ¤ãƒ¼åã®æç”»
 				g.DrawString(MbeLayer.nameTable[i], font, brushText, new PointF(textX, y));
 
-				//ƒŒƒCƒ„[F‚Ì•`‰æ
+				//ãƒ¬ã‚¤ãƒ¤ãƒ¼è‰²ã®æç”»
 				uint nCol = MbeColors.GetLayerColor(i);
                 if (MbeLayer.nameTable[i] == "L2/4") {
                     System.Diagnostics.Debug.WriteLine("L2/4 color " + nCol);
@@ -344,7 +344,7 @@ namespace mbe
 
                 Rectangle iconDrawRect = new Rectangle(0, y, ICON_DRAWSIZE, ICON_DRAWSIZE);
 
-				//‰Â‹ƒAƒCƒRƒ“‚Ì•`‰æ
+				//å¯è¦–ã‚¢ã‚¤ã‚³ãƒ³ã®æç”»
                 
 				if((visibleLayer & (ulong)MbeLayer.valueTable[i])!=0){
 					if(visibleIcon == null){
@@ -357,13 +357,13 @@ namespace mbe
                     g.DrawIcon(visibleIcon, iconDrawRect);
 				}
 
-				//‘I‘ğƒAƒCƒRƒ“”wŒi(‘I‘ğ‰Â”\‘®«)‚Ì•`‰æ
+				//é¸æŠã‚¢ã‚¤ã‚³ãƒ³èƒŒæ™¯(é¸æŠå¯èƒ½å±æ€§)ã®æç”»
 				if ((selectableLayer & (ulong)MbeLayer.valueTable[i]) == 0) {
 					rc = new Rectangle(selectColumnX, y, ICON_COLUMN_WIDTH, MEMBER_HEIGHT);
 					g.FillRectangle(brushDisable, rc);
 				}
 
-				//‘I‘ğƒAƒCƒRƒ“‚Ì•`‰æ
+				//é¸æŠã‚¢ã‚¤ã‚³ãƒ³ã®æç”»
 				if((selectLayer == MbeLayer.valueTable[i])&&
 				   (((ulong)selectLayer & selectableLayer) != 0)){
 					if(placeIcon == null){

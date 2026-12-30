@@ -1,4 +1,4 @@
-/****************************************************************************
+ï»¿/****************************************************************************
     Minimal Board Editor
     Copyright (C) 2007-2022 H.Okada Suigyodo
 *****************************************************************************/
@@ -27,7 +27,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		public FillPolygon2()
 		{
@@ -86,7 +86,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// “h‚è‚Â‚Ô‚µ‚ÌƒAƒbƒvƒf[ƒg‚ğs‚¤
+		/// å¡—ã‚Šã¤ã¶ã—ã®ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆã‚’è¡Œã†
 		/// </summary>
 		/// <param name="polygon"></param>
 		/// <param name="objList"></param>
@@ -107,7 +107,7 @@ namespace mbe
             thermalGap = polygon.ThermalGap;
             removeFloating = polygon.RemoveFloating;
 
-            polygon.fillLineList.Clear();   //Version 0.49.00 2010/1/1 ‰º‚Ì•û‚©‚çˆÚ“®
+            polygon.fillLineList.Clear();   //Version 0.49.00 2010/1/1 ä¸‹ã®æ–¹ã‹ã‚‰ç§»å‹•
 
             orgFrameLineList.Clear();
             frameLineList.Clear();
@@ -208,7 +208,7 @@ namespace mbe
             System.Diagnostics.Debug.WriteLine("Fill polygon Step4: " + time_ms);
             sw.Reset();
 
-            ClearConnectCheck();//‚±‚ê‚ğ–Y‚ê‚é‚ÆÚ‘±ƒlƒbƒg‚Ì•`‰æ‚ªƒnƒCƒ‰ƒCƒg‚É‚È‚éB
+            ClearConnectCheck();//ã“ã‚Œã‚’å¿˜ã‚Œã‚‹ã¨æ¥ç¶šãƒãƒƒãƒˆã®æç”»ãŒãƒã‚¤ãƒ©ã‚¤ãƒˆã«ãªã‚‹ã€‚
 
             ClearWorkFlag();
 
@@ -232,7 +232,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ‘½ŠpŒ`‚Ì˜gü‚Ì¶¬
+		/// å¤šè§’å½¢ã®æ ç·šã®ç”Ÿæˆ
 		/// </summary>
 		/// <param name="polygon"></param>
 		/// <returns></returns>
@@ -277,11 +277,11 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// “h‚è‚Â‚Ô‚µ‚Ì‰¡ü‚Ì”z’u
+		/// å¡—ã‚Šã¤ã¶ã—ã®æ¨ªç·šã®é…ç½®
 		/// </summary>
 		/// <returns></returns>
         /// <remarks>
-        /// ƒ|ƒŠƒSƒ“‚Ì˜gü“à‚ğ…•½ƒ‰ƒCƒ“‚Å–„‚ß‚é
+        /// ãƒãƒªã‚´ãƒ³ã®æ ç·šå†…ã‚’æ°´å¹³ãƒ©ã‚¤ãƒ³ã§åŸ‹ã‚ã‚‹
         /// </remarks>
 		protected bool PlaceFillLines(int divisionCount,int divisionHeight)
 		{
@@ -305,13 +305,13 @@ namespace mbe
             if (fillType == MbeObjPolygon.FILL_TYPE.Plane)
             {
                 step = traceWidth * 2 / 3;
-                y= (double)rcArea.T - step - 0.5;//ƒ|ƒŠƒSƒ“˜g’¸“_‚ÆŒvZ‚Éˆê’v‚·‚é–Ê“|‚ğ”ğ‚¯‚é‚½‚ß‚ÉA¬”’l‚ÅƒIƒtƒZƒbƒg
+                y= (double)rcArea.T - step - 0.5;//ãƒãƒªã‚´ãƒ³æ é ‚ç‚¹ã¨è¨ˆç®—æ™‚ã«ä¸€è‡´ã™ã‚‹é¢å€’ã‚’é¿ã‘ã‚‹ãŸã‚ã«ã€å°æ•°å€¤ã§ã‚ªãƒ•ã‚»ãƒƒãƒˆ
             }
             else
             {
                 step = meshPitch;
                 int n = rcArea.T;
-                n = (n / meshPitch) * meshPitch;    //À•W‚ªŒ´“_‚©‚çƒƒbƒVƒ…ƒsƒbƒ`‚Ì”{”‚É‚È‚é‚æ‚¤‚É‚·‚éB
+                n = (n / meshPitch) * meshPitch;    //åº§æ¨™ãŒåŸç‚¹ã‹ã‚‰ãƒ¡ãƒƒã‚·ãƒ¥ãƒ”ãƒƒãƒã®å€æ•°ã«ãªã‚‹ã‚ˆã†ã«ã™ã‚‹ã€‚
                 y = (double)n - 0.5;
             }
 
@@ -322,7 +322,7 @@ namespace mbe
                     if (Util.LineCrossingY(obj.p0, obj.p1, y, out refX)) {
                         xpoint[xpIndex] = (int)Math.Round(refX);
                         xpIndex++;
-                        if (xpIndex == count) break;//‚±‚ê‚Åbreak‚Í‚ ‚è‚¦‚È‚¢‚Í‚¸
+                        if (xpIndex == count) break;//ã“ã‚Œã§breakã¯ã‚ã‚Šãˆãªã„ã¯ãš
                     }
                 }
                 Array.Sort(xpoint, 0, xpIndex, comparer);
@@ -350,7 +350,7 @@ namespace mbe
             if (fillType == MbeObjPolygon.FILL_TYPE.Mesh)
             {
                 int n = rcArea.R;
-                n = (n / meshPitch) * meshPitch;    //À•W‚ªŒ´“_‚©‚çƒƒbƒVƒ…ƒsƒbƒ`‚Ì”{”‚É‚È‚é‚æ‚¤‚É‚·‚éB
+                n = (n / meshPitch) * meshPitch;    //åº§æ¨™ãŒåŸç‚¹ã‹ã‚‰ãƒ¡ãƒƒã‚·ãƒ¥ãƒ”ãƒƒãƒã®å€æ•°ã«ãªã‚‹ã‚ˆã†ã«ã™ã‚‹ã€‚
                 double x = (double)n - 0.5;
                 
                 while (x > rcArea.L)
@@ -363,7 +363,7 @@ namespace mbe
                         {
                             xpoint[xpIndex] = (int)Math.Round(refY);
                             xpIndex++;
-                            if (xpIndex == count) break;//‚±‚ê‚Åbreak‚Í‚ ‚è‚¦‚È‚¢‚Í‚¸
+                            if (xpIndex == count) break;//ã“ã‚Œã§breakã¯ã‚ã‚Šãˆãªã„ã¯ãš
                         }
                     }
                     Array.Sort(xpoint, 0, xpIndex, comparer);
@@ -406,40 +406,40 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// M†ƒpƒ^[ƒ“‚Ìü‰ü‚Ì”z’u
+		/// ä¿¡å·ãƒ‘ã‚¿ãƒ¼ãƒ³ã®å‘¨ç¸ç·šã®é…ç½®
 		/// </summary>
         /// <remarks>
-        /// ƒ‰ƒ“ƒhAƒpƒbƒh‚ÌŠOŒ`ü‚ğ\’z‚µAtempList2‚É•Û‘¶‚·‚éB
-        ///    ‘ÎÛ‚Í”ñÚ‘±‚Ìƒ‰ƒ“ƒhAƒpƒbƒh‚ÆA•”•i‚Ìƒ‰ƒ“ƒhAƒpƒbƒh(ƒT[ƒ}ƒ‹‚ÌŒ„ŠÔ‚ğŠm•Û‚·‚é‚½‚ßB
-        /// tempList2‚©‚ç—¼’[“_‚ªAƒ|ƒŠƒSƒ“ÅŠOü‚ÌlŠpŒ`‚ÌŠO‚É‚ ‚é‚à‚Ì‚ğæ‚èœ‚«A‚»‚êˆÈŠO‚ğtempList1‚ÉˆÚ‚·B
-        /// tempList2‚ğƒNƒŠƒA‚·‚éB
-        /// “¾‚ç‚ê‚½ŠOŒ`ü‚Ì˜A‘±d•¡‚µ‚½…•½‚’¼ü‚ğÅ“K‰»‚·‚éBQFPƒpƒbƒh‚É‘Î‚µ‚ÄŒø‰Ê‚ª‚ ‚éB
-        /// Œğ“_‚ÅØ’f‚·‚éB
-        /// KeeepOutƒIƒuƒWƒFƒNƒg‚Éƒ^ƒbƒ`‚·‚é‚à‚Ì‚ğæ‚èœ‚«A‚»‚êˆÈŠO‚ğtempList2‚ÉˆÚ‚·B
-        /// tempList1‚ğƒNƒŠƒA‚·‚éB
+        /// ãƒ©ãƒ³ãƒ‰ã€ãƒ‘ãƒƒãƒ‰ã®å¤–å½¢ç·šã‚’æ§‹ç¯‰ã—ã€tempList2ã«ä¿å­˜ã™ã‚‹ã€‚
+        ///    å¯¾è±¡ã¯éæ¥ç¶šã®ãƒ©ãƒ³ãƒ‰ã€ãƒ‘ãƒƒãƒ‰ã¨ã€éƒ¨å“ã®ãƒ©ãƒ³ãƒ‰ã€ãƒ‘ãƒƒãƒ‰(ã‚µãƒ¼ãƒãƒ«ã®éš™é–“ã‚’ç¢ºä¿ã™ã‚‹ãŸã‚ã€‚
+        /// tempList2ã‹ã‚‰ä¸¡ç«¯ç‚¹ãŒã€ãƒãƒªã‚´ãƒ³æœ€å¤–å‘¨ã®å››è§’å½¢ã®å¤–ã«ã‚ã‚‹ã‚‚ã®ã‚’å–ã‚Šé™¤ãã€ãã‚Œä»¥å¤–ã‚’tempList1ã«ç§»ã™ã€‚
+        /// tempList2ã‚’ã‚¯ãƒªã‚¢ã™ã‚‹ã€‚
+        /// å¾—ã‚‰ã‚ŒãŸå¤–å½¢ç·šã®é€£ç¶šé‡è¤‡ã—ãŸæ°´å¹³å‚ç›´ç·šã‚’æœ€é©åŒ–ã™ã‚‹ã€‚QFPãƒ‘ãƒƒãƒ‰ã«å¯¾ã—ã¦åŠ¹æœãŒã‚ã‚‹ã€‚
+        /// äº¤ç‚¹ã§åˆ‡æ–­ã™ã‚‹ã€‚
+        /// KeeepOutã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«ã‚¿ãƒƒãƒã™ã‚‹ã‚‚ã®ã‚’å–ã‚Šé™¤ãã€ãã‚Œä»¥å¤–ã‚’tempList2ã«ç§»ã™ã€‚
+        /// tempList1ã‚’ã‚¯ãƒªã‚¢ã™ã‚‹ã€‚
         /// 
-        /// ƒ‰ƒ“ƒhƒpƒbƒhˆÈŠO‚ÌŠOŒ`ü‚ğ\’z‚µAtempList1‚É•Û‘¶‚·‚éB
-        /// ---- ‚±‚±‚Ü‚Å‚ªStep 2-1
+        /// ãƒ©ãƒ³ãƒ‰ãƒ‘ãƒƒãƒ‰ä»¥å¤–ã®å¤–å½¢ç·šã‚’æ§‹ç¯‰ã—ã€tempList1ã«ä¿å­˜ã™ã‚‹ã€‚
+        /// ---- ã“ã“ã¾ã§ãŒStep 2-1
         /// 
-        /// tempList1‚©‚ç—¼’[“_‚ªAƒ|ƒŠƒSƒ“ÅŠOü‚ÌlŠpŒ`‚ÌŠO‚É‚ ‚é‚à‚Ì‚ğæ‚èœ‚«A‚»‚êˆÈŠO‚ğtempList2‚É’Ç‰Á‚·‚éB
-        ///      tempList2‚É‚ÍAƒ‰ƒ“ƒhAƒpƒbƒh‚Æ‚»‚êˆÈŠO‚Ì‚à‚Ì‚ÌŠOŒ`ü‚ª•Û‘¶‚³‚ê‚Ä‚¢‚é
-        /// “¾‚ç‚ê‚½ŠOŒ`ü‚Ì˜A‘±d•¡‚µ‚½…•½‚’¼ü‚ğÅ“K‰»‚·‚éB
-        /// •ªŠ„”‚Æ•ªŠ„‚‚³‚ğŒˆ’è‚·‚éB
-        /// outlineListArray‚ÌŠm•Û‚ğs‚¤B
-        /// ƒT[ƒ}ƒ‹ˆ—Ú‘±ƒ‰ƒCƒ“(ƒT[ƒ}ƒ‹ƒpƒbƒh‚Ì\šü)‚ğ¶¬‚µ‚ÄthermalJunctionList‚ÉŠi”[‚·‚éB
+        /// tempList1ã‹ã‚‰ä¸¡ç«¯ç‚¹ãŒã€ãƒãƒªã‚´ãƒ³æœ€å¤–å‘¨ã®å››è§’å½¢ã®å¤–ã«ã‚ã‚‹ã‚‚ã®ã‚’å–ã‚Šé™¤ãã€ãã‚Œä»¥å¤–ã‚’tempList2ã«è¿½åŠ ã™ã‚‹ã€‚
+        ///      tempList2ã«ã¯ã€ãƒ©ãƒ³ãƒ‰ã€ãƒ‘ãƒƒãƒ‰ã¨ãã‚Œä»¥å¤–ã®ã‚‚ã®ã®å¤–å½¢ç·šãŒä¿å­˜ã•ã‚Œã¦ã„ã‚‹
+        /// å¾—ã‚‰ã‚ŒãŸå¤–å½¢ç·šã®é€£ç¶šé‡è¤‡ã—ãŸæ°´å¹³å‚ç›´ç·šã‚’æœ€é©åŒ–ã™ã‚‹ã€‚
+        /// åˆ†å‰²æ•°ã¨åˆ†å‰²é«˜ã•ã‚’æ±ºå®šã™ã‚‹ã€‚
+        /// outlineListArrayã®ç¢ºä¿ã‚’è¡Œã†ã€‚
+        /// ã‚µãƒ¼ãƒãƒ«å‡¦ç†æ¥ç¶šãƒ©ã‚¤ãƒ³(ã‚µãƒ¼ãƒãƒ«ãƒ‘ãƒƒãƒ‰ã®åå­—ç·š)ã‚’ç”Ÿæˆã—ã¦thermalJunctionListã«æ ¼ç´ã™ã‚‹ã€‚
         /// 
-        /// ---- ‚±‚±‚Ü‚Å‚ªStep 2-2
-        /// ƒ|ƒŠƒSƒ“˜gü‚ğtempList2‚ÌŠOŒ`ü‚É’Ç‰Á‚·‚éB
-        /// ŠOŒ`ü‚ğƒGƒŠƒA•ªŠ„‚·‚é
-        /// ƒGƒŠƒA‚²‚Æ‚ÉŠOŒ`üŒğ“_‚ÅØ’f‚µAÚGƒpƒ^[ƒ“‚ğíœ‚·‚é
+        /// ---- ã“ã“ã¾ã§ãŒStep 2-2
+        /// ãƒãƒªã‚´ãƒ³æ ç·šã‚’tempList2ã®å¤–å½¢ç·šã«è¿½åŠ ã™ã‚‹ã€‚
+        /// å¤–å½¢ç·šã‚’ã‚¨ãƒªã‚¢åˆ†å‰²ã™ã‚‹
+        /// ã‚¨ãƒªã‚¢ã”ã¨ã«å¤–å½¢ç·šäº¤ç‚¹ã§åˆ‡æ–­ã—ã€æ¥è§¦ãƒ‘ã‚¿ãƒ¼ãƒ³ã‚’å‰Šé™¤ã™ã‚‹
         /// 
-        /// ---- ‚±‚±‚Ü‚Å‚ªStep 2-3
-        /// ƒT[ƒ}ƒ‹ˆ—Ú‘±ƒ‰ƒCƒ“‚ğŠOŒ`ü‚ÅØ’f‚µ‚ÄAÚGƒpƒ^[ƒ“‚ğíœ‚·‚é
+        /// ---- ã“ã“ã¾ã§ãŒStep 2-3
+        /// ã‚µãƒ¼ãƒãƒ«å‡¦ç†æ¥ç¶šãƒ©ã‚¤ãƒ³ã‚’å¤–å½¢ç·šã§åˆ‡æ–­ã—ã¦ã€æ¥è§¦ãƒ‘ã‚¿ãƒ¼ãƒ³ã‚’å‰Šé™¤ã™ã‚‹
         /// 
-        /// ---- ‚±‚±‚Ü‚Å‚ªStep 2-4
+        /// ---- ã“ã“ã¾ã§ãŒStep 2-4
         /// 
-        /// •Ğ’[“_‚ªAƒ|ƒŠƒSƒ“ŠO‚Ì‚à‚Ì‚ğæ‚èœ‚­B
-        /// ---- ‚±‚±‚Ü‚Å‚ªStep 2-5
+        /// ç‰‡ç«¯ç‚¹ãŒã€ãƒãƒªã‚´ãƒ³å¤–ã®ã‚‚ã®ã‚’å–ã‚Šé™¤ãã€‚
+        /// ---- ã“ã“ã¾ã§ãŒStep 2-5
         /// </remarks>
 		protected void PlaceOutlines()
         {
@@ -447,7 +447,7 @@ namespace mbe
             LinkedList<MbeGapChkObjLine> tempList2 = new LinkedList<MbeGapChkObjLine>();
             LinkedList<MbeGapChkObjLine> tempList3 = new LinkedList<MbeGapChkObjLine>();
 
-            LinkedList<MbeObjPin> pinList = new LinkedList<MbeObjPin>();//ƒAƒEƒgƒ‰ƒCƒ“‚ğ¶¬‚·‚éƒsƒ“‚ÌƒŠƒXƒg
+            LinkedList<MbeObjPin> pinList = new LinkedList<MbeObjPin>();//ã‚¢ã‚¦ãƒˆãƒ©ã‚¤ãƒ³ã‚’ç”Ÿæˆã™ã‚‹ãƒ”ãƒ³ã®ãƒªã‚¹ãƒˆ
 
             GenOutlineParam outlineParam;
 
@@ -461,7 +461,7 @@ namespace mbe
             //--------------------------------------------------
             sw.Start();
 
-            //2012/04/22 “à‘wƒMƒƒƒbƒv‚Ì–â‘è‚ÌFIX‚Ì‚½‚ß‚Ìƒpƒbƒ`
+            //2012/04/22 å†…å±¤ã‚®ãƒ£ãƒƒãƒ—ã®å•é¡Œã®FIXã®ãŸã‚ã®ãƒ‘ãƒƒãƒ
             foreach (MbeObj obj in workList) {
                 if ((layer == MbeLayer.LayerValue.L2 || layer == MbeLayer.LayerValue.L3) && (obj.Layer == layer || obj.Layer == MbeLayer.LayerValue.PTH)) {
                     if (obj.Id() == MbeObjID.MbePTH) {
@@ -476,9 +476,9 @@ namespace mbe
                     }
                 }
             }
-            //2012/04/22 “à‘wƒMƒƒƒbƒv‚Ì–â‘è‚ÌFIX‚Ì‚½‚ß‚Ìƒpƒbƒ` ***‚±‚±‚Ü‚Å***
+            //2012/04/22 å†…å±¤ã‚®ãƒ£ãƒƒãƒ—ã®å•é¡Œã®FIXã®ãŸã‚ã®ãƒ‘ãƒƒãƒ ***ã“ã“ã¾ã§***
 
-            //Å‰‚Éƒ‰ƒ“ƒhAƒpƒbƒh‚¾‚¯‚ÌŠOŒ`ü‚ğ\’z‚·‚éB
+            //æœ€åˆã«ãƒ©ãƒ³ãƒ‰ã€ãƒ‘ãƒƒãƒ‰ã ã‘ã®å¤–å½¢ç·šã‚’æ§‹ç¯‰ã™ã‚‹ã€‚
             foreach (MbeObj obj in workList) {
                 if (obj.Id() == MbeObjID.MbePTH ||
                     obj.Id() == MbeObjID.MbePinSMD) {
@@ -487,18 +487,18 @@ namespace mbe
                     }
                     if (!obj.ConnectionCheckActive || obj.TempPropString.Length > 0) {
                         int netnum;
-                        if (!obj.ConnectionCheckActive) {       //Ú‘±‚³‚ê‚Ä‚¢‚È‚¢‚Æ‚«‚Í’Êí‚Ìƒpƒ^[ƒ“ƒMƒƒƒbƒv‚ğg‚¤
+                        if (!obj.ConnectionCheckActive) {       //æ¥ç¶šã•ã‚Œã¦ã„ãªã„ã¨ãã¯é€šå¸¸ã®ãƒ‘ã‚¿ãƒ¼ãƒ³ã‚®ãƒ£ãƒƒãƒ—ã‚’ä½¿ã†
                             outlineParam.gap = patternGap;
                             netnum = -1;
                         } else {
-                            outlineParam.gap = thermalGap;      //•”•i‚Ìƒsƒ“‚Ì‚Æ‚«‚ÍƒT[ƒ}ƒ‹ƒJƒbƒg‚ğw’è‚·‚éB
+                            outlineParam.gap = thermalGap;      //éƒ¨å“ã®ãƒ”ãƒ³ã®ã¨ãã¯ã‚µãƒ¼ãƒãƒ«ã‚«ãƒƒãƒˆã‚’æŒ‡å®šã™ã‚‹ã€‚
                             netnum = 0;
                         }
                         int c1 = tempList2.Count;
                         obj.GenerateOutlineData(tempList2, outlineParam);
                         if (c1 != tempList2.Count) {
                             obj.GenerateGapChkData(keepOutPatterns, netnum);
-                            pinList.AddLast((MbeObjPin)obj);//ƒAƒEƒgƒ‰ƒCƒ“‚ğ¶¬‚·‚éƒsƒ“‚ÌƒŠƒXƒg‚É“o˜^
+                            pinList.AddLast((MbeObjPin)obj);//ã‚¢ã‚¦ãƒˆãƒ©ã‚¤ãƒ³ã‚’ç”Ÿæˆã™ã‚‹ãƒ”ãƒ³ã®ãƒªã‚¹ãƒˆã«ç™»éŒ²
                         }
                     } else {
                         obj.GenerateGapChkData(connectPatterns, 0);
@@ -506,7 +506,7 @@ namespace mbe
                 }
             }
 
-            //lŠp˜gã‰º¶‰EŠO‚Ì‚à‚Ì‚ğæ‚èœ‚­
+            //å››è§’æ ä¸Šä¸‹å·¦å³å¤–ã®ã‚‚ã®ã‚’å–ã‚Šé™¤ã
             foreach (MbeGapChkObjLine obj in tempList2) {
                 if (Util.LineIsOutsideLTRB(obj.p0, obj.p1, rcArea)) {
                     continue;
@@ -518,7 +518,7 @@ namespace mbe
             
             optimizeVHLine(tempList1);
             
-            ////Œğ“_‚ÅØ’f‚·‚é
+            ////äº¤ç‚¹ã§åˆ‡æ–­ã™ã‚‹
             //DoDivideLineAtCrossing(tempList1);
             //RemovePtnTouchKeeepOut(tempList1, tempList2,keepOutPatterns);
             //tempList1.Clear();
@@ -532,11 +532,11 @@ namespace mbe
             tempList1.Clear();  //2008/01/03
 
 
-            //‚±‚±‚Ü‚Å‚Åƒ‰ƒ“ƒhAƒpƒbƒh‚¾‚¯‚ÌŠOŒ`ü‚ªtempList2‚É•Û‘¶‚³‚ê‚é
+            //ã“ã“ã¾ã§ã§ãƒ©ãƒ³ãƒ‰ã€ãƒ‘ãƒƒãƒ‰ã ã‘ã®å¤–å½¢ç·šãŒtempList2ã«ä¿å­˜ã•ã‚Œã‚‹
 
-            //ƒ‰ƒ“ƒhƒpƒbƒhˆÈŠO‚ÌŠOŒ`ü‚ğ’Ç‰Á‚·‚é
+            //ãƒ©ãƒ³ãƒ‰ãƒ‘ãƒƒãƒ‰ä»¥å¤–ã®å¤–å½¢ç·šã‚’è¿½åŠ ã™ã‚‹
             foreach (MbeObj obj in workList) {
-                //ƒ‰ƒ“ƒhƒpƒbƒh‚Íˆ—Ï‚İ‚È‚Ì‚Åcontinue‚Å”ò‚Î‚·
+                //ãƒ©ãƒ³ãƒ‰ãƒ‘ãƒƒãƒ‰ã¯å‡¦ç†æ¸ˆã¿ãªã®ã§continueã§é£›ã°ã™
                 if (obj.Id() == MbeObjID.MbePTH ||
                     obj.Id() == MbeObjID.MbePinSMD) {
                     continue;
@@ -546,17 +546,17 @@ namespace mbe
                 //outlineParam.option = 0;
                 if (!obj.ConnectionCheckActive) {
 
-                    //«ƒ‰ƒ“ƒh‚âƒpƒbƒh‚É–„‚Ü‚Á‚½ƒ‰ƒCƒ“ƒAƒEƒgƒ‰ƒCƒ“‚Ì’[“_ƒLƒƒƒbƒv‚ÍÈ‚¯‚é‚©‚Æl‚¦‚½
-                    //  ƒMƒƒƒbƒvƒgƒŒ[ƒXİ’è‚ª¬‚³‚¢‚Æ‚«‚Í’[“_‚Ìƒ‰ƒ“ƒh‚âƒpƒbƒh‚ÌŒŸõ‚ÉŠÔ‚ª‚©‚©‚Á‚ÄA
-                    //  ‚ ‚Ü‚è“¾‚É‚È‚ç‚È‚¢B
+                    //â†“ãƒ©ãƒ³ãƒ‰ã‚„ãƒ‘ãƒƒãƒ‰ã«åŸ‹ã¾ã£ãŸãƒ©ã‚¤ãƒ³ã‚¢ã‚¦ãƒˆãƒ©ã‚¤ãƒ³ã®ç«¯ç‚¹ã‚­ãƒ£ãƒƒãƒ—ã¯çœã‘ã‚‹ã‹ã¨è€ƒãˆãŸ
+                    //  ã‚®ãƒ£ãƒƒãƒ—ãƒˆãƒ¬ãƒ¼ã‚¹è¨­å®šãŒå°ã•ã„ã¨ãã¯ç«¯ç‚¹ã®ãƒ©ãƒ³ãƒ‰ã‚„ãƒ‘ãƒƒãƒ‰ã®æ¤œç´¢ã«æ™‚é–“ãŒã‹ã‹ã£ã¦ã€
+                    //  ã‚ã¾ã‚Šå¾—ã«ãªã‚‰ãªã„ã€‚
                     //
-                    ////ƒ‰ƒCƒ“ƒf[ƒ^‚Ì‚Æ‚«‚Í’[“_‚Éƒ‰ƒ“ƒhƒpƒbƒh‚ª‚È‚¢‚©ƒ`ƒFƒbƒN‚·‚éB
-                    ////’[“_‚Éƒ‰ƒ“ƒhƒpƒbƒh‚ª‚ ‚Á‚ÄA‚»‚ê‚ªü•‚æ‚è‘å‚«‚¢‚à‚Ì‚Å‚ ‚ê‚ÎAŠOŒ`ü‚ÌƒGƒ“ƒhƒLƒƒƒbƒv‚Í—v‚ç‚È‚¢
+                    ////ãƒ©ã‚¤ãƒ³ãƒ‡ãƒ¼ã‚¿ã®ã¨ãã¯ç«¯ç‚¹ã«ãƒ©ãƒ³ãƒ‰ãƒ‘ãƒƒãƒ‰ãŒãªã„ã‹ãƒã‚§ãƒƒã‚¯ã™ã‚‹ã€‚
+                    ////ç«¯ç‚¹ã«ãƒ©ãƒ³ãƒ‰ãƒ‘ãƒƒãƒ‰ãŒã‚ã£ã¦ã€ãã‚ŒãŒç·šå¹…ã‚ˆã‚Šå¤§ãã„ã‚‚ã®ã§ã‚ã‚Œã°ã€å¤–å½¢ç·šã®ã‚¨ãƒ³ãƒ‰ã‚­ãƒ£ãƒƒãƒ—ã¯è¦ã‚‰ãªã„
                     outlineParam.option = 0;
 
-                    //2022/05/26 ‚±‚±‚©‚ç  ’[“_ƒLƒƒƒbƒv‚Ì•ª‰ğ”‚ª“®“I‚É‚È‚Á‚½‚Ì‚ÅAu’[“_ƒLƒƒƒbƒv‚Ì¶¬È—ªv‚ğ‚â‚ß‚é
+                    //2022/05/26 ã“ã“ã‹ã‚‰  ç«¯ç‚¹ã‚­ãƒ£ãƒƒãƒ—ã®åˆ†è§£æ•°ãŒå‹•çš„ã«ãªã£ãŸã®ã§ã€ã€Œç«¯ç‚¹ã‚­ãƒ£ãƒƒãƒ—ã®ç”Ÿæˆçœç•¥ã€ã‚’ã‚„ã‚ã‚‹
                     /*
-                    // 2009/01/03 ’[“_ƒLƒƒƒbƒvÈ—ª•œŠˆ MbeObjLine.GenerateOutlineData()‚ÌƒoƒOC³  >>>>2009/01/01 ƒ‰ƒCƒ“ƒAƒEƒgƒ‰ƒCƒ“‚Ì’[“_ƒLƒƒƒbƒvÈ—ª‚ğ~‚ß‚éBí‚É’[“_ƒLƒƒƒbƒv¶¬
+                    // 2009/01/03 ç«¯ç‚¹ã‚­ãƒ£ãƒƒãƒ—çœç•¥å¾©æ´» MbeObjLine.GenerateOutlineData()ã®ãƒã‚°ä¿®æ­£  >>>>2009/01/01 ãƒ©ã‚¤ãƒ³ã‚¢ã‚¦ãƒˆãƒ©ã‚¤ãƒ³ã®ç«¯ç‚¹ã‚­ãƒ£ãƒƒãƒ—çœç•¥ã‚’æ­¢ã‚ã‚‹ã€‚å¸¸ã«ç«¯ç‚¹ã‚­ãƒ£ãƒƒãƒ—ç”Ÿæˆ
                     if (obj.Id() == MbeObjID.MbeLine && obj.Layer == layer) {
                         int linewidth = ((MbeObjLine)obj).LineWidth;
                         Point leP0 = ((MbeObjLine)obj).GetPos(0);
@@ -580,9 +580,9 @@ namespace mbe
                             }
                         }
                     }
-                    // 2009/01/03 ’[“_ƒLƒƒƒbƒvÈ—ª•œŠˆ MbeObjLine.GenerateOutlineData()‚ÌƒoƒOC³ <<<< 2009/01/01 ƒ‰ƒCƒ“ƒAƒEƒgƒ‰ƒCƒ“‚Ì’[“_ƒLƒƒƒbƒvÈ—ª‚ğ~‚ß‚éBí‚É’[“_ƒLƒƒƒbƒv¶¬
+                    // 2009/01/03 ç«¯ç‚¹ã‚­ãƒ£ãƒƒãƒ—çœç•¥å¾©æ´» MbeObjLine.GenerateOutlineData()ã®ãƒã‚°ä¿®æ­£ <<<< 2009/01/01 ãƒ©ã‚¤ãƒ³ã‚¢ã‚¦ãƒˆãƒ©ã‚¤ãƒ³ã®ç«¯ç‚¹ã‚­ãƒ£ãƒƒãƒ—çœç•¥ã‚’æ­¢ã‚ã‚‹ã€‚å¸¸ã«ç«¯ç‚¹ã‚­ãƒ£ãƒƒãƒ—ç”Ÿæˆ
                     */
-                    //2022/05/26 ‚±‚±‚Ü‚Å   ’[“_ƒLƒƒƒbƒv‚Ì•ª‰ğ”‚ª“®“I‚É‚È‚Á‚½‚Ì‚ÅAu’[“_ƒLƒƒƒbƒv‚Ì¶¬È—ªv‚ğ‚â‚ß‚é
+                    //2022/05/26 ã“ã“ã¾ã§   ç«¯ç‚¹ã‚­ãƒ£ãƒƒãƒ—ã®åˆ†è§£æ•°ãŒå‹•çš„ã«ãªã£ãŸã®ã§ã€ã€Œç«¯ç‚¹ã‚­ãƒ£ãƒƒãƒ—ã®ç”Ÿæˆçœç•¥ã€ã‚’ã‚„ã‚ã‚‹
 
                     outlineParam.gap = patternGap;
                     int c1 = tempList1.Count;
@@ -618,7 +618,7 @@ namespace mbe
 
             //if (tempList1.Count == 0) return;
 
-            //lŠp˜gã‰º¶‰EŠO‚Ì‚à‚Ì‚ğæ‚èœ‚­
+            //å››è§’æ ä¸Šä¸‹å·¦å³å¤–ã®ã‚‚ã®ã‚’å–ã‚Šé™¤ã
             foreach (MbeGapChkObjLine obj in tempList1) {
                 if (Util.LineIsOutsideLTRB(obj.p0, obj.p1, rcArea)) {
                     continue;
@@ -629,7 +629,7 @@ namespace mbe
 
             //optimizeVHLine(tempList2);
 
-            //•ªŠ„”‚Æ•ªŠ„‚‚³‚ÌŒˆ’è
+            //åˆ†å‰²æ•°ã¨åˆ†å‰²é«˜ã•ã®æ±ºå®š
             int countBeforeVivideLine = tempList2.Count;
             verticalDivision = countBeforeVivideLine / PROCESS_UNIT_SIZE + 1;
             verticalDivisionHeight = rcArea.Height / verticalDivision + 1;
@@ -642,13 +642,13 @@ namespace mbe
                 verticalDivision = (rcArea.Height + verticalDivisionHeight - 1) / verticalDivisionHeight;
             }
 
-            //outlineListArray‚ÌŠm•Û
+            //outlineListArrayã®ç¢ºä¿
             outlineListArray = new LinkedList<MbeGapChkObjLine>[verticalDivision];
             for (int i = 0; i < verticalDivision; i++) {
                 outlineListArray[i] = new LinkedList<MbeGapChkObjLine>();
             }
 
-            //ÚGƒ`ƒFƒbƒN‚ğs‚¤‚½‚ß‚ÌkeepOutPattern‚ğƒGƒŠƒA‚²‚Æ‚É•ª‚¯‚Ä‚¨‚­
+            //æ¥è§¦ãƒã‚§ãƒƒã‚¯ã‚’è¡Œã†ãŸã‚ã®keepOutPatternã‚’ã‚¨ãƒªã‚¢ã”ã¨ã«åˆ†ã‘ã¦ãŠã
             keepOutPatternsPerAreaArray = new LinkedList<MbeGapChkObj>[verticalDivision];
             for (int i = 0; i < verticalDivision; i++) {
                 keepOutPatternsPerAreaArray[i] = new LinkedList<MbeGapChkObj>();
@@ -677,7 +677,7 @@ namespace mbe
             //--------------------------------------------------
             sw.Start();
 
-            //ì‹Æ—p˜gü‚ğ’Ç‰Á‚·‚é
+            //ä½œæ¥­ç”¨æ ç·šã‚’è¿½åŠ ã™ã‚‹
             foreach (MbeGapChkObjLine obj in frameLineList) {
                 tempList2.AddLast(obj);
             }
@@ -686,7 +686,7 @@ namespace mbe
 
 
 
-            //ƒGƒŠƒA•ªŠ„‚·‚é
+            //ã‚¨ãƒªã‚¢åˆ†å‰²ã™ã‚‹
             for (int i = 0; i < verticalDivision; i++) {
                 int y = rcArea.T - (i + 1) * verticalDivisionHeight;
                 DoDivideAreaV(tempList2, outlineListArray[i], y);
@@ -694,8 +694,8 @@ namespace mbe
             tempList2.Clear();
 
 
-            //…•½•ªŠ„”‚Æ•‚Ìİ’è
-            //…•½•ªŠ„”‚Æ•‚Íƒ[ƒJƒ‹•Ï”
+            //æ°´å¹³åˆ†å‰²æ•°ã¨å¹…ã®è¨­å®š
+            //æ°´å¹³åˆ†å‰²æ•°ã¨å¹…ã¯ãƒ­ãƒ¼ã‚«ãƒ«å¤‰æ•°
             int horizontalDivisionWidth;
             int horizontalDivision;
             horizontalDivisionWidth = (verticalDivisionHeight > MIN_DIVISION_WIDTH ? verticalDivisionHeight : MIN_DIVISION_WIDTH);
@@ -705,7 +705,7 @@ namespace mbe
 
 
 
-            //ƒGƒŠƒA‚²‚Æ‚É“à•”‚ÌŠOŒ`ü‚ğŒğ“_‚ÅØ’f‚µ‚ÄAÚGƒpƒ^[ƒ“‚ğíœ‚·‚é
+            //ã‚¨ãƒªã‚¢ã”ã¨ã«å†…éƒ¨ã®å¤–å½¢ç·šã‚’äº¤ç‚¹ã§åˆ‡æ–­ã—ã¦ã€æ¥è§¦ãƒ‘ã‚¿ãƒ¼ãƒ³ã‚’å‰Šé™¤ã™ã‚‹
             for (int i = 0; i < verticalDivision; i++) {
                 LinkedList<MbeGapChkObjLine> outputList = new LinkedList<MbeGapChkObjLine>();
 
@@ -740,12 +740,12 @@ namespace mbe
             sw.Start();
 
 
-            //ƒT[ƒ}ƒ‹ƒpƒ^[ƒ“‚Ì\šü‚ğŠOŒ`ü‚Å•ªŠ„
+            //ã‚µãƒ¼ãƒãƒ«ãƒ‘ã‚¿ãƒ¼ãƒ³ã®åå­—ç·šã‚’å¤–å½¢ç·šã§åˆ†å‰²
             //for (int i = 0; i < verticalDivision; i++) {
             //    DoDivideThermalJunction(outlineListArray[i]);
             //}
 
-            //ƒT[ƒ}ƒ‹ƒpƒ^[ƒ“‚ÌÚGƒpƒ^[ƒ“‚Ìíœ
+            //ã‚µãƒ¼ãƒãƒ«ãƒ‘ã‚¿ãƒ¼ãƒ³ã®æ¥è§¦ãƒ‘ã‚¿ãƒ¼ãƒ³ã®å‰Šé™¤
             {
                 LinkedList<MbeGapChkObjLine> tempList = new LinkedList<MbeGapChkObjLine>();
                 RemovePtnTouchKeeepOut(thermalJunctionList, tempList,keepOutPatterns);
@@ -764,18 +764,18 @@ namespace mbe
             //--------------------------------------------------
             sw.Start();
 
-            //•Ğ’[“_‚ª˜gŠO‚Ì‚à‚Ì‚ğæ‚èœ‚­
+            //ç‰‡ç«¯ç‚¹ãŒæ å¤–ã®ã‚‚ã®ã‚’å–ã‚Šé™¤ã
             for (int i = 0; i < verticalDivision; i++) {
                 RemoveLineOutOfPolygon(outlineListArray[i]);
             }
             RemoveLineOutOfPolygon(thermalJunctionList);
 
 
-            //thermalJunctionList‚©‚ç•Ğ’[“_•‚‚«‚ğíœ Version 0.44.01
+            //thermalJunctionListã‹ã‚‰ç‰‡ç«¯ç‚¹æµ®ãã‚’å‰Šé™¤ Version 0.44.01
             {
                 LinkedList<MbeGapChkObjLine> tempList = new LinkedList<MbeGapChkObjLine>();
 
-                //thermalJunction“¯m‚ªƒ^ƒbƒ`‚µ‚Ä‚¢‚é‚à‚Ì‚ğc‚·(tempList‚ÉƒRƒs[‚µ‚ÄƒŠƒXƒg‚©‚çíœ)
+                //thermalJunctionåŒå£«ãŒã‚¿ãƒƒãƒã—ã¦ã„ã‚‹ã‚‚ã®ã‚’æ®‹ã™(tempListã«ã‚³ãƒ”ãƒ¼ã—ã¦ãƒªã‚¹ãƒˆã‹ã‚‰å‰Šé™¤)
                 LinkedListNode<MbeGapChkObjLine> nodeDel;
                 LinkedListNode<MbeGapChkObjLine> node1 = thermalJunctionList.First;
                 while (node1 != null) {
@@ -806,7 +806,7 @@ namespace mbe
                     }
                 }
 
-                //ƒAƒEƒgƒ‰ƒCƒ“‚Æƒ^ƒbƒ`‚µ‚Ä‚¢‚é‚à‚Ì‚ğc‚·(tempList‚ÉƒRƒs[)
+                //ã‚¢ã‚¦ãƒˆãƒ©ã‚¤ãƒ³ã¨ã‚¿ãƒƒãƒã—ã¦ã„ã‚‹ã‚‚ã®ã‚’æ®‹ã™(tempListã«ã‚³ãƒ”ãƒ¼)
                 foreach(MbeGapChkObjLine tline in thermalJunctionList){
                     Point pe = tline.p1;
                     int distance = tline.lineWidth;
@@ -849,7 +849,7 @@ namespace mbe
                 if (!PointIsInside(obj.p0, 600, out p0onFrame) || !PointIsInside(obj.p1, 600, out p1onFrame)) {
                     continue;
                 }
-                //—¼’[“_‚ª˜g“à‚Æ”»’è‚³‚ê‚Ä‚àA—¼’[“_‚ª˜güã‚É‚ ‚Á‚ÄA’†“_‚ª˜gŠO‚Ì‚Æ‚«‚Íæ‚èœ‚­
+                //ä¸¡ç«¯ç‚¹ãŒæ å†…ã¨åˆ¤å®šã•ã‚Œã¦ã‚‚ã€ä¸¡ç«¯ç‚¹ãŒæ ç·šä¸Šã«ã‚ã£ã¦ã€ä¸­ç‚¹ãŒæ å¤–ã®ã¨ãã¯å–ã‚Šé™¤ã
                 if (obj.status != LINE_STATUS_FRAME && p0onFrame && p1onFrame) {
                     Point pc = new Point((obj.p0.X + obj.p1.X) / 2, (obj.p0.Y + obj.p1.Y) / 2);
                     bool pconFrame;
@@ -869,7 +869,7 @@ namespace mbe
 
 
         /// <summary>
-        /// ƒT[ƒ}ƒ‹ƒpƒbƒh‚ÌÚ‘±ü‚Ì¶¬
+        /// ã‚µãƒ¼ãƒãƒ«ãƒ‘ãƒƒãƒ‰ã®æ¥ç¶šç·šã®ç”Ÿæˆ
         /// </summary>
         private void CreateThermalJunction()
         {
@@ -944,7 +944,7 @@ namespace mbe
                             thLine.netNum = 0;
                             thermalJunctionList.AddLast(thLine);
 
-                            //PTH‚Ì‚Æ‚«‚Í“à‘wƒ|ƒŠƒSƒ“Ú‘±ƒtƒ‰ƒO‚ğ—§‚Ä‚é
+                            //PTHã®ã¨ãã¯å†…å±¤ãƒãƒªã‚´ãƒ³æ¥ç¶šãƒ•ãƒ©ã‚°ã‚’ç«‹ã¦ã‚‹
                             if (obj.Id() == MbeObjID.MbePTH) {
                                 ((MbeObjPTH)obj).innerLayerConnectionInfo |= (ulong)layer;
                             }
@@ -958,7 +958,7 @@ namespace mbe
 
 		protected void RemovePtnTouchKeeepOut(LinkedList<MbeGapChkObjLine> srcList, LinkedList<MbeGapChkObjLine> dstList,LinkedList<MbeGapChkObj> koList)
 		{
-			//ƒL[ƒvƒAƒEƒgƒpƒ^[ƒ“‚É‹ßÚ‚µ‚Ä‚¢‚é‚à‚Ì‚ğæ‚èœ‚­
+			//ã‚­ãƒ¼ãƒ—ã‚¢ã‚¦ãƒˆãƒ‘ã‚¿ãƒ¼ãƒ³ã«è¿‘æ¥ã—ã¦ã„ã‚‹ã‚‚ã®ã‚’å–ã‚Šé™¤ã
 			dstList.Clear();
 			foreach (MbeGapChkObjLine obj in srcList) {
 				bool removeIt = false;
@@ -996,14 +996,14 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒtƒBƒ‹ƒ‰ƒCƒ“‚ÌƒgƒŠƒ~ƒ“ƒO
+		/// ãƒ•ã‚£ãƒ«ãƒ©ã‚¤ãƒ³ã®ãƒˆãƒªãƒŸãƒ³ã‚°
 		/// </summary>
 		protected void TrimFillLines(LinkedList<MbeGapChkObjLine>fillLineList, LinkedList<MbeGapChkObjLine> outlineList,LinkedList<MbeGapChkObj> koList)
 		{
 			LinkedList<MbeGapChkObjLine> tempList1 = new LinkedList<MbeGapChkObjLine>();
 			MbeGapChkObjLine line1 = new MbeGapChkObjLine();
 
-			//outline‚Æ‚ÌŒğ“_‚ÅØ’f‚·‚é
+			//outlineã¨ã®äº¤ç‚¹ã§åˆ‡æ–­ã™ã‚‹
 			foreach (MbeGapChkObjLine line0 in outlineList) {
 
 				line1.p0 = line0.p0;
@@ -1192,7 +1192,7 @@ namespace mbe
             LinkedList<MbeGapChkObjLine> filllinelist = new LinkedList<MbeGapChkObjLine>();
 
 
-            //‚’¼•ûŒü‚ÉƒuƒƒbƒN‚Å•ª‚¯‚Ä‚¢‚½‚à‚Ì‚ğ‚±‚±‚Å‚Ü‚Æ‚ß‚é
+            //å‚ç›´æ–¹å‘ã«ãƒ–ãƒ­ãƒƒã‚¯ã§åˆ†ã‘ã¦ã„ãŸã‚‚ã®ã‚’ã“ã“ã§ã¾ã¨ã‚ã‚‹
             for (int i = 0; i < verticalDivision; i++) {
                 foreach (MbeGapChkObjLine obj in outlineListArray[i]) {
                     outlinelist.AddLast(obj);
@@ -1205,7 +1205,7 @@ namespace mbe
                 outlinelist.AddLast(obj);
             }
             
-            //fillline ‚Ì‚’¼ü‚ÌÅ“K‰»‚ğ‚µ‚Ä‚¨‚­
+            //fillline ã®å‚ç›´ç·šã®æœ€é©åŒ–ã‚’ã—ã¦ãŠã
             {
                 bool changeFlag = true;
                 while (changeFlag)
@@ -1243,8 +1243,8 @@ namespace mbe
             
             //int connect_count = 0;
 
-            //ƒAƒEƒgƒ‰ƒCƒ“‚Ìü‚ÌÚGƒ`ƒFƒbƒN
-            //Ú‘±ƒpƒ^[ƒ“‚ÉÚG‚µ‚Ä‚¢‚éü‚ÌnetNum‚É0‚ğƒZƒbƒg‚·‚éB
+            //ã‚¢ã‚¦ãƒˆãƒ©ã‚¤ãƒ³ã®ç·šã®æ¥è§¦ãƒã‚§ãƒƒã‚¯
+            //æ¥ç¶šãƒ‘ã‚¿ãƒ¼ãƒ³ã«æ¥è§¦ã—ã¦ã„ã‚‹ç·šã®netNumã«0ã‚’ã‚»ãƒƒãƒˆã™ã‚‹ã€‚
             foreach (MbeGapChkObjLine obj in outlinelist) {
                 if (obj.netNum == 0) {
                     //connect_count++;
@@ -1263,8 +1263,8 @@ namespace mbe
             }
 
 
-            //“h‚è‚Â‚Ô‚µü‚ÌÚGƒ`ƒFƒbƒN
-            //Ú‘±ƒpƒ^[ƒ“‚ÉÚG‚µ‚Ä‚¢‚é“h‚è‚Â‚Ô‚µü‚ÌnetNum‚É0‚ğƒZƒbƒg‚·‚éB
+            //å¡—ã‚Šã¤ã¶ã—ç·šã®æ¥è§¦ãƒã‚§ãƒƒã‚¯
+            //æ¥ç¶šãƒ‘ã‚¿ãƒ¼ãƒ³ã«æ¥è§¦ã—ã¦ã„ã‚‹å¡—ã‚Šã¤ã¶ã—ç·šã®netNumã«0ã‚’ã‚»ãƒƒãƒˆã™ã‚‹ã€‚
             foreach (MbeGapChkObjLine obj in filllinelist) {
                 if (obj.netNum == 0) {
                     //connect_count++;
@@ -1283,7 +1283,7 @@ namespace mbe
             }
 
 
-            //“h‚è‚Â‚Ô‚µü‚ÌƒAƒEƒgƒ‰ƒCƒ“‚ÆƒtƒBƒ‹ƒ‰ƒCƒ“‚ğ linelist ‚É‚Ü‚Æ‚ß‚é
+            //å¡—ã‚Šã¤ã¶ã—ç·šã®ã‚¢ã‚¦ãƒˆãƒ©ã‚¤ãƒ³ã¨ãƒ•ã‚£ãƒ«ãƒ©ã‚¤ãƒ³ã‚’ linelist ã«ã¾ã¨ã‚ã‚‹
             LinkedList<MbeGapChkObjLine> linelist = new LinkedList<MbeGapChkObjLine>();
             foreach (MbeGapChkObjLine obj in outlinelist) {
                 linelist.AddLast(obj);
@@ -1386,11 +1386,11 @@ namespace mbe
 		}
 
         /// <summary>
-        /// linelistintƒŠƒXƒg“à‚ÅÚGƒ`ƒFƒbƒN‚ğs‚¤
+        /// linelistintãƒªã‚¹ãƒˆå†…ã§æ¥è§¦ãƒã‚§ãƒƒã‚¯ã‚’è¡Œã†
         /// </summary>
         /// <param name="linelistint"></param>
         /// <param name="line1"></param>
-        /// <remarks>outlinelist“à‚Ì‘ŠŒİƒ`ƒFƒbƒN‚Ég‚¤BÚG‚ªŒ©‚Â‚©‚Á‚½‚à‚Ì‚ÍnetNum‚Æ‚µ‚Ä0‚ğİ’è‚·‚éB</remarks>
+        /// <remarks>outlinelistå†…ã®ç›¸äº’ãƒã‚§ãƒƒã‚¯ã«ä½¿ã†ã€‚æ¥è§¦ãŒè¦‹ã¤ã‹ã£ãŸã‚‚ã®ã¯netNumã¨ã—ã¦0ã‚’è¨­å®šã™ã‚‹ã€‚</remarks>
         protected bool checkOutLineTouch(LinkedList<MbeGapChkObjLine> linelistint, MbeGapChkObjLine line1)
         {
             bool resultFlag = false;
@@ -1419,13 +1419,13 @@ namespace mbe
 
 
         /// <summary>
-        /// fillline”z—ñ“à‚ÅÚGƒ`ƒFƒbƒN‚ğs‚¤
+        /// filllineé…åˆ—å†…ã§æ¥è§¦ãƒã‚§ãƒƒã‚¯ã‚’è¡Œã†
         /// </summary>
         /// <param name="lineArray"></param>
         /// <param name="startIndex"></param>
         /// <remarks>
-        /// ÚG‚ªŒ©‚Â‚©‚Á‚½‚à‚Ì‚ÍnetNum‚Æ‚µ‚Ä0‚ğİ’è‚·‚éB
-        /// ‚Æ‚è‚ ‚¦‚¸A‚¢‚í‚ä‚éFloodFill‚Ì‚æ‚¤‚É•ªŠò‚ğ‹l‚ß‚Ä‚¢‚­‚±‚Æ‚Í‚µ‚È‚¢B
+        /// æ¥è§¦ãŒè¦‹ã¤ã‹ã£ãŸã‚‚ã®ã¯netNumã¨ã—ã¦0ã‚’è¨­å®šã™ã‚‹ã€‚
+        /// ã¨ã‚Šã‚ãˆãšã€ã„ã‚ã‚†ã‚‹FloodFillã®ã‚ˆã†ã«åˆ†å²ã‚’è©°ã‚ã¦ã„ãã“ã¨ã¯ã—ãªã„ã€‚
         /// </remarks>
         protected void checkFillLineTouch(MbeGapChkObjLine[] lineArray,int startIndex)
         {
@@ -1481,7 +1481,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒ|ƒŠƒSƒ“‚ÌÚ‘±“_‚ğ‹N“_‚É‚µ‚ÄAworkList“à‚Ì—v‘f‚ÉConnectCheck‚Ìƒtƒ‰ƒO‚ğ—§‚Ä‚é
+		/// ãƒãƒªã‚´ãƒ³ã®æ¥ç¶šç‚¹ã‚’èµ·ç‚¹ã«ã—ã¦ã€workListå†…ã®è¦ç´ ã«ConnectCheckã®ãƒ•ãƒ©ã‚°ã‚’ç«‹ã¦ã‚‹
 		/// </summary>
 		/// <param name="ptConnect"></param>
 		/// <param name="layer"></param>
@@ -1514,7 +1514,7 @@ namespace mbe
 		}
 		
 		/// <summary>
-		/// ‰ñ”ğƒf[ƒ^‚ğì¬‚·‚é‚½‚ß‚É•K—v‚È—v‘f‚ÌƒŠƒXƒg‚ğì¬‚·‚é
+		/// å›é¿ãƒ‡ãƒ¼ã‚¿ã‚’ä½œæˆã™ã‚‹ãŸã‚ã«å¿…è¦ãªè¦ç´ ã®ãƒªã‚¹ãƒˆã‚’ä½œæˆã™ã‚‹
 		/// </summary>
 		/// <param name="mbeList"></param>
 		protected void SetupWorkList(LinkedList<MbeObj> mbeList)
@@ -1556,12 +1556,12 @@ namespace mbe
 
 		
 		/// <summary>
-		/// w’è‚µ‚½ƒ|ƒCƒ“ƒg‚ª˜gü‚Ì“à‘¤‚É‚ ‚é‚©‚Ç‚¤‚©‚ğ”»’è‚·‚é
+		/// æŒ‡å®šã—ãŸãƒã‚¤ãƒ³ãƒˆãŒæ ç·šã®å†…å´ã«ã‚ã‚‹ã‹ã©ã†ã‹ã‚’åˆ¤å®šã™ã‚‹
 		/// </summary>
 		/// <param name="pt"></param>
 		/// <returns></returns>
 		/// <remarks>
-		/// ƒ|ƒCƒ“ƒg‚Ì¶‘¤‚Å˜gü‚ÆŒğ·‚·‚é‰ñ”‚ªŠï”‚È‚ç“à‘¤‚Æ‚İ‚È‚·
+		/// ãƒã‚¤ãƒ³ãƒˆã®å·¦å´ã§æ ç·šã¨äº¤å·®ã™ã‚‹å›æ•°ãŒå¥‡æ•°ãªã‚‰å†…å´ã¨ã¿ãªã™
 		/// </remarks>
 		protected bool PointIsInside(Point pt, int tolerance, out bool onFrame)
 		{
@@ -1595,7 +1595,7 @@ namespace mbe
 		}
 
         /// <summary>
-        /// ƒŠƒXƒg‚Éû‚ß‚ç‚ê‚½ü‚Ìy‚æ‚èã‚Ì•”•ª‚ğ’Šo‚·‚é
+        /// ãƒªã‚¹ãƒˆã«åã‚ã‚‰ã‚ŒãŸç·šã®yã‚ˆã‚Šä¸Šã®éƒ¨åˆ†ã‚’æŠ½å‡ºã™ã‚‹
         /// </summary>
         /// <param name="srcList"></param>
         /// <param name="dstList"></param>
@@ -1628,7 +1628,7 @@ namespace mbe
         }
 
         /// <summary>
-        /// ƒŠƒXƒg‚Éû‚ß‚ç‚ê‚½ü‚Ìx‚æ‚è¶‚Ì•”•ª‚ğ’Šo‚·‚é
+        /// ãƒªã‚¹ãƒˆã«åã‚ã‚‰ã‚ŒãŸç·šã®xã‚ˆã‚Šå·¦ã®éƒ¨åˆ†ã‚’æŠ½å‡ºã™ã‚‹
         /// </summary>
         /// <param name="srcList"></param>
         /// <param name="dstList"></param>
@@ -1642,7 +1642,7 @@ namespace mbe
 
             //objLine.layer = layer;
 
-            //********** x‚Éˆê’v‚·‚é‚’¼ü‚ÍƒRƒs[‚ª•K—v?
+            //********** xã«ä¸€è‡´ã™ã‚‹å‚ç›´ç·šã¯ã‚³ãƒ”ãƒ¼ãŒå¿…è¦?
 
 
             LinkedListNode<MbeGapChkObjLine> node = srcList.First;
@@ -1667,7 +1667,7 @@ namespace mbe
 
 
         /// <summary>
-        /// ƒT[ƒ}ƒ‹ƒpƒ^[ƒ“‚Ì\šü‚ğŠOŒ`ü‚ÅØ’f‚·‚éB
+        /// ã‚µãƒ¼ãƒãƒ«ãƒ‘ã‚¿ãƒ¼ãƒ³ã®åå­—ç·šã‚’å¤–å½¢ç·šã§åˆ‡æ–­ã™ã‚‹ã€‚
         /// </summary>
         /// <param name="lineList"></param>
         protected void DoDivideThermalJunction(LinkedList<MbeGapChkObjLine> lineList)
@@ -1726,8 +1726,8 @@ namespace mbe
 		}
 
         /// <summary>
-        /// ü•ª‚ğ…•½ü‚Å•ªŠ„‚·‚éB
-        /// newLine‚É‚ÍAy‚æ‚èã‚Ìü‚ª“ü‚é
+        /// ç·šåˆ†ã‚’æ°´å¹³ç·šã§åˆ†å‰²ã™ã‚‹ã€‚
+        /// newLineã«ã¯ã€yã‚ˆã‚Šä¸Šã®ç·šãŒå…¥ã‚‹
         /// </summary>
         /// <param name="line"></param>
         /// <param name="y"></param>
@@ -1759,8 +1759,8 @@ namespace mbe
         }
 
         /// <summary>
-        /// ü•ª‚ğ‚’¼ü‚Å•ªŠ„‚·‚éB
-        /// newLine‚É‚ÍAx‚æ‚è¶‚Ìü‚ª“ü‚é
+        /// ç·šåˆ†ã‚’å‚ç›´ç·šã§åˆ†å‰²ã™ã‚‹ã€‚
+        /// newLineã«ã¯ã€xã‚ˆã‚Šå·¦ã®ç·šãŒå…¥ã‚‹
         /// </summary>
         /// <param name="line"></param>
         /// <param name="y"></param>
@@ -1795,10 +1795,10 @@ namespace mbe
 
 
 		/// <summary>
-		/// 2–{‚Ìü•ª‚ªŒğ·‚µ‚Ä‚¢‚é‚Æ‚«AŒğ·“_‚Å•ªŠ„‚·‚é
+		/// 2æœ¬ã®ç·šåˆ†ãŒäº¤å·®ã—ã¦ã„ã‚‹ã¨ãã€äº¤å·®ç‚¹ã§åˆ†å‰²ã™ã‚‹
 		/// </summary>
-		/// <param name="divideLine2only">true‚Ì‚Æ‚«Aline1‚Í•ªŠ„‚µ‚È‚¢</param>
-		/// <param name="tolerance">Œğ“_‚ª‚±‚Ì’l‚æ‚è’[“_‚ÉÚ‹ß‚µ‚Ä‚¢‚éê‡‚Í•ªŠ„‚µ‚È‚¢</param>
+		/// <param name="divideLine2only">trueã®ã¨ãã€line1ã¯åˆ†å‰²ã—ãªã„</param>
+		/// <param name="tolerance">äº¤ç‚¹ãŒã“ã®å€¤ã‚ˆã‚Šç«¯ç‚¹ã«æ¥è¿‘ã—ã¦ã„ã‚‹å ´åˆã¯åˆ†å‰²ã—ãªã„</param>
 		/// <param name="line1"></param>
 		/// <param name="line2"></param>
 		/// <param name="nLine1"></param>
@@ -1907,13 +1907,13 @@ namespace mbe
         protected int verticalDivisionHeight;
 
 
-		protected LinkedList<MbeGapChkObjLine> orgFrameLineList;	//GUI‚Åw’è‚µ‚½‘½ŠpŒ`‚ğƒgƒŒ[ƒX‚µ‚½‚à‚Ì
-		protected LinkedList<MbeGapChkObjLine> frameLineList;	//ì‹Æ—p‚Ì‘½ŠpŒ`
-        protected LinkedList<MbeGapChkObjLine>[] fillLineListArray;	//“h‚è‚Â‚Ô‚µ‚Ì‰¡ü
+		protected LinkedList<MbeGapChkObjLine> orgFrameLineList;	//GUIã§æŒ‡å®šã—ãŸå¤šè§’å½¢ã‚’ãƒˆãƒ¬ãƒ¼ã‚¹ã—ãŸã‚‚ã®
+		protected LinkedList<MbeGapChkObjLine> frameLineList;	//ä½œæ¥­ç”¨ã®å¤šè§’å½¢
+        protected LinkedList<MbeGapChkObjLine>[] fillLineListArray;	//å¡—ã‚Šã¤ã¶ã—ã®æ¨ªç·š
         protected LinkedList<MbeGapChkObjLine>[] outlineListArray;
-        protected LinkedList<MbeGapChkObjLine> thermalJunctionList; //ƒT[ƒ}ƒ‹ƒpƒ^[ƒ“‚Ì\šü
+        protected LinkedList<MbeGapChkObjLine> thermalJunctionList; //ã‚µãƒ¼ãƒãƒ«ãƒ‘ã‚¿ãƒ¼ãƒ³ã®åå­—ç·š
 
-		protected LinkedList<MbeObj> workList;	//‰ñ”ğƒpƒ^[ƒ“‚ğ¶¬‚·‚é‚½‚ß‚É•K—v‚ÈCMP/SOL/PTH‚Ìƒf[ƒ^
+		protected LinkedList<MbeObj> workList;	//å›é¿ãƒ‘ã‚¿ãƒ¼ãƒ³ã‚’ç”Ÿæˆã™ã‚‹ãŸã‚ã«å¿…è¦ãªCMP/SOL/PTHã®ãƒ‡ãƒ¼ã‚¿
 
 		protected LinkedList<MbeGapChkObj> keepOutPatterns;
         protected LinkedList<MbeGapChkObj>[] keepOutPatternsPerAreaArray;

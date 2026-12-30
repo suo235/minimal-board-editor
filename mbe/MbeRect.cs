@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Drawing;
@@ -6,9 +6,9 @@ using System.Drawing;
 namespace mbe
 {
 	/// <summary>
-	/// À}–ÊÀ•W‚Åg‚¤‹éŒ`\‘¢‘ÌB
-	/// Rectangle‚Æˆá‚¢A“ñ“_‚Å‹éŒ`‚ğŒˆ‚ß‚Ä‚¢‚é
-	/// ã‚És‚­‚É]‚Á‚Ä‘å‚«‚È’l‚É‚È‚éB
+	/// å®Ÿå›³é¢åº§æ¨™ã§ä½¿ã†çŸ©å½¢æ§‹é€ ä½“ã€‚
+	/// Rectangleã¨é•ã„ã€äºŒç‚¹ã§çŸ©å½¢ã‚’æ±ºã‚ã¦ã„ã‚‹
+	/// ä¸Šã«è¡Œãã«å¾“ã£ã¦å¤§ããªå€¤ã«ãªã‚‹ã€‚
 	/// </summary>
 	public struct MbeRect
 	{

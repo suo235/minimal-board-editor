@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -38,7 +38,7 @@ namespace mbe
             buttonDown.Enabled = false; //20111008
 		}
 
-		private int drill;//ƒhƒŠƒ‹Œa
+		private int drill;//ãƒ‰ãƒªãƒ«å¾„
 
 		private void OnOK(object sender, EventArgs e)
 		{
@@ -55,7 +55,7 @@ namespace mbe
             int _nDrill = (int)(_drill * 10000);
 
 
-            //“ü—Í’l‚Ì”ÍˆÍƒ`ƒFƒbƒN
+            //å…¥åŠ›å€¤ã®ç¯„å›²ãƒã‚§ãƒƒã‚¯
             if ((_nDrill < MbeObjHole.MIN_DIA) || (_nDrill > MbeObjHole.MAX_DIA)) {
                 textDrill.BackColor = MbeColors.ColorInputErr;
                 return false;
@@ -148,7 +148,7 @@ namespace mbe
 
         private void LoadMyStandard()
         {
-            //MyStandard’l‚Ìƒ[ƒh
+            //MyStandardå€¤ã®ãƒ­ãƒ¼ãƒ‰
             string strMyStdInfo = Properties.Settings.Default.MyStandardHoleString;
             MbeMyStd[] myStdInfoArray = MbeMyStd.LoadMyStdInfoArray(strMyStdInfo);
 

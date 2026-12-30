@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Drawing;
 using System.Collections.Generic;
@@ -23,7 +23,7 @@ namespace mbe
 		public const int CAMOUT_YOFFSET = 25400;	//2.54mm
 
 		/// <summary>
-		/// �K�[�o�[�t�@�C���̃w�b�_�[
+		/// ガーバーファイルのヘッダー
 		/// </summary>
 		public string[] GerberHeaderStringArray_INCH ={
 			"G70*",
@@ -42,7 +42,7 @@ namespace mbe
 		};
 
 		/// <summary>
-		/// �K�[�o�[�t�@�C���̃t�b�^�[
+		/// ガーバーファイルのフッター
 		/// </summary>
 		public string[] GerberFooterStringArray ={
 			"M02*"
@@ -100,8 +100,8 @@ namespace mbe
 
 
         /// <summary>
-        /// CAM�f�[�^���\�[�g����B
-        /// Shape����(�h�����̏ꍇ�͒��a)�������̗D�揇��
+        /// CAMデータをソートする。
+        /// Shape→幅(ドリルの場合は直径)→高さの優先順位
         /// </summary>
         /// <param name="camd0"></param>
         /// <param name="camd1"></param>
@@ -121,7 +121,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// T�R�[�h�AD�R�[�h������̐ݒ�
+		/// Tコード、Dコード文字列の設定
 		/// </summary>
 		protected CamOutResult SetCodeString()
 		{
@@ -278,7 +278,7 @@ namespace mbe
 					streamWriter.WriteLine(dCode + "*");
 				}
 				if (camd.ctype == CamOutBaseData.CamType.VECTOR) {
-                    if (camd.pt0.X != camd.pt1.X || camd.pt0.Y != camd.pt1.Y) { //0.48.02(2009/04/24) ���Ƃ̍��W�Ń[�����̃x�N�g���͏o�͂��Ȃ��悤�ɕύX
+                    if (camd.pt0.X != camd.pt1.X || camd.pt0.Y != camd.pt1.Y) { //0.48.02(2009/04/24) もとの座標でゼロ長のベクトルは出力しないように変更
                         x1 = camd.pt0.X + CAMOUT_XOFFSET;
                         y1 = camd.pt0.Y + CAMOUT_YOFFSET;
                         x2 = camd.pt1.X + CAMOUT_XOFFSET;
@@ -289,17 +289,17 @@ namespace mbe
                             y1 = convertToUnitINCH(y1);
                             x2 = convertToUnitINCH(x2);
                             y2 = convertToUnitINCH(y2);
-                        }//METRIC�̂Ƃ��͕ϊ���K�v�Ƃ��Ȃ�
+                        }//METRICのときは変換を必要としない
 
-                        //0.46.01(2008/12/31) ** ���̏C���� 0.48.02 �ŕύX���� **
-                        //�K�[�o�[�f�[�^�̍��W�ɕϊ��������Ƃɍ��W����v�����ꍇ�́A
-                        //�ŏ�������(0.1��m)���p�b�h�̑���Ɏg�p���Ă���\��������̂ŁA
-                        //�K�[�o�[�f�[�^��ł��ŏ�������(2.54��m)�Ƃ���B
-                        //���ۂɂ�x2��1�𑫂��āA���������Ƃ��Ă���B
+                        //0.46.01(2008/12/31) ** この修正は 0.48.02 で変更した **
+                        //ガーバーデータの座標に変換したあとに座標が一致した場合は、
+                        //最小長線分(0.1μm)をパッドの代わりに使用している可能性もあるので、
+                        //ガーバーデータ上でも最小長線分(2.54μm)とする。
+                        //実際にはx2に1を足して、水平線分としている。
 
                         //0.48.02(2009/04/24)
-                        //�K�[�o�[�f�[�^�̍��W�ɕϊ��������Ƃɍ��W����v�����ꍇ�́A
-                        //�t���b�V���f�[�^�Ƃ��ďo�͂���
+                        //ガーバーデータの座標に変換したあとに座標が一致した場合は、
+                        //フラッシュデータとして出力する
                         if (x1 == x2 && y1 == y2) {
                             if (m_CamOutUnit == CamOUtUnit.INCH) {
                                 str = string.Format("X{0:000000}Y{1:000000}D03*", x1, y1);
@@ -321,7 +321,7 @@ namespace mbe
                             }
                             streamWriter.WriteLine(str);
                         }
-                        //if (x1 != x2 || y1 != y2) { //�K�[�o�[�f�[�^�̍��W�ɕϊ��������Ƃł��n�_�I�_���قȂ�ꍇ�̂ݏo�͂���B0.46.00(2008/12/28)
+                        //if (x1 != x2 || y1 != y2) { //ガーバーデータの座標に変換したあとでも始点終点が異なる場合のみ出力する。0.46.00(2008/12/28)
                         //    str = string.Format("X{0:000000}Y{1:000000}D02*", x1, y1);
                         //    streamWriter.WriteLine(str);
                         //    str = string.Format("X{0:000000}Y{1:000000}D01*", x2, y2);
@@ -339,7 +339,7 @@ namespace mbe
                         y1 = convertToUnitINCH(y1);
                         str = string.Format("X{0:000000}Y{1:000000}D03*", x1, y1);
                     } else {
-                        //METRIC�̂Ƃ��͕ϊ���K�v�Ƃ��Ȃ�
+                        //METRICのときは変換を必要としない
                         str = string.Format("X{0:00000000}Y{1:00000000}D03*", x1, y1);
                     }
 					streamWriter.WriteLine(str);

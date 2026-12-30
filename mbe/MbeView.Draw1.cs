@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows.Forms;
@@ -12,7 +12,7 @@ namespace mbe
 {
 	partial class MbeView
 	{
-		#region •`‰æ’è”
+		#region æç”»å®šæ•°
 		public const int ORIGIN_MARK_SIZE = 8;
 		public const int MINIMUM_GRID_PITCH = 10;
 		#endregion
@@ -35,7 +35,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// \šƒJ[ƒ\ƒ‹‚Ì•`‰æ
+		/// åå­—ã‚«ãƒ¼ã‚½ãƒ«ã®æç”»
 		/// </summary>
 		/// <param name="g"></param>
 		/// <param name="scale"></param>
@@ -54,7 +54,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒJƒŒƒ“ƒgƒAƒNƒeƒBƒuƒ|ƒCƒ“ƒgƒ}[ƒN‚Ì•`‰æ
+		/// ã‚«ãƒ¬ãƒ³ãƒˆã‚¢ã‚¯ãƒ†ã‚£ãƒ–ãƒã‚¤ãƒ³ãƒˆãƒãƒ¼ã‚¯ã®æç”»
 		/// </summary>
 		/// <param name="g"></param>
 		/// <param name="scale"></param>
@@ -74,7 +74,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ü•ª•ªŠ„ƒ}[ƒN‚Ì•`‰æ
+		/// ç·šåˆ†åˆ†å‰²ãƒãƒ¼ã‚¯ã®æç”»
 		/// </summary>
 		/// <param name="g"></param>
 		/// <param name="scale"></param>
@@ -153,7 +153,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// }–ÊŒ´“_ƒ}[ƒN‚Ì•`‰æ 
+		/// å›³é¢åŸç‚¹ãƒãƒ¼ã‚¯ã®æç”» 
 		/// </summary>
 		/// <param name="g"></param>
 		/// <param name="scale"></param>
@@ -169,7 +169,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒOƒŠƒbƒhŒ´“_ƒ}[ƒN‚Ì•`‰æ 
+		/// ã‚°ãƒªãƒƒãƒ‰åŸç‚¹ãƒãƒ¼ã‚¯ã®æç”» 
 		/// </summary>
 		/// <param name="g"></param>
 		/// <param name="scale"></param>
@@ -187,7 +187,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ƒƒCƒ“ƒŠƒXƒg‚Ìƒf[ƒ^‚Ì•`‰æ
+		/// ãƒ¡ã‚¤ãƒ³ãƒªã‚¹ãƒˆã®ãƒ‡ãƒ¼ã‚¿ã®æç”»
 		/// </summary>
 		/// <param name="g"></param>
 		/// <param name="scale"></param>
@@ -217,7 +217,7 @@ namespace mbe
 
 
 		/// <summary>
-		/// ˆêƒŠƒXƒg‚Ìƒf[ƒ^‚Ì•`‰æ
+		/// ä¸€æ™‚ãƒªã‚¹ãƒˆã®ãƒ‡ãƒ¼ã‚¿ã®æç”»
 		/// </summary>
 		/// <param name="g"></param>
 		/// <param name="scale"></param>
@@ -243,7 +243,7 @@ namespace mbe
 
 
 
-		//ƒOƒŠƒbƒh‚Ì•`‰æ
+		//ã‚°ãƒªãƒƒãƒ‰ã®æç”»
 		protected void DrawGrid(Graphics g, double scale)
 		{
             int gridPitch;
@@ -299,7 +299,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ˆóü‚Ì‚½‚ß‚ÌƒƒCƒ“ƒŠƒXƒg‚Ìƒf[ƒ^‚Ì•`‰æ
+		/// å°åˆ·ã®ãŸã‚ã®ãƒ¡ã‚¤ãƒ³ãƒªã‚¹ãƒˆã®ãƒ‡ãƒ¼ã‚¿ã®æç”»
 		/// </summary>
 		/// <param name="g"></param>
 		/// <param name="scale"></param>

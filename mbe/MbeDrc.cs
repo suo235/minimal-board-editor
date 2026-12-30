@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Drawing;
 using System.Collections.Generic;
 using System.Text;
@@ -81,38 +81,38 @@ namespace mbe
 		protected bool SetData(LinkedList<MbeObj> dataList)
 		{
 			MbeNetOut netOut = new MbeNetOut();
-			netOut.SetMbeObjData(dataList);		//ƒlƒbƒgî•ñæ“¾‚É•K—v‚È—v‘f‚¾‚¯ûW
+			netOut.SetMbeObjData(dataList);		//ãƒãƒƒãƒˆæƒ…å ±å–å¾—ã«å¿…è¦ãªè¦ç´ ã ã‘åé›†
 			int netNum = 0;
 			LinkedList<MbeObj> netObjList = new LinkedList<MbeObj>();
 			chkObjLList.Clear();
 			chkObjList.Clear();
 
-			//—LŒø‚Èƒlƒbƒg‚É‘®‚µ‚Ä‚¢‚éƒIƒuƒWƒFƒNƒg‚©‚çƒMƒƒƒbƒvƒ`ƒFƒbƒN—pƒf[ƒ^‚ğì‚é
-			while (netOut.GetNet(netObjList, false)) {			//ƒlƒbƒg‚É‘®‚·‚éƒIƒuƒWƒFƒNƒg‚ğæ“¾‚µ‚Ä
-				netNum++;										//ƒlƒbƒg”Ô†‚ği‚ß‚Ä
+			//æœ‰åŠ¹ãªãƒãƒƒãƒˆã«å±ã—ã¦ã„ã‚‹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‹ã‚‰ã‚®ãƒ£ãƒƒãƒ—ãƒã‚§ãƒƒã‚¯ç”¨ãƒ‡ãƒ¼ã‚¿ã‚’ä½œã‚‹
+			while (netOut.GetNet(netObjList, false)) {			//ãƒãƒƒãƒˆã«å±ã™ã‚‹ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å–å¾—ã—ã¦
+				netNum++;										//ãƒãƒƒãƒˆç•ªå·ã‚’é€²ã‚ã¦
 				foreach (MbeObj netMember in netObjList) {
-					//netMember.GenerateGapChkData(this, netNum);	//ƒMƒƒƒbƒvƒ`ƒFƒbƒN—pƒf[ƒ^‚Ì¶¬
-					netMember.GenerateGapChkData(chkObjLList, netNum);	//ƒMƒƒƒbƒvƒ`ƒFƒbƒN—pƒf[ƒ^‚Ì¶¬
+					//netMember.GenerateGapChkData(this, netNum);	//ã‚®ãƒ£ãƒƒãƒ—ãƒã‚§ãƒƒã‚¯ç”¨ãƒ‡ãƒ¼ã‚¿ã®ç”Ÿæˆ
+					netMember.GenerateGapChkData(chkObjLList, netNum);	//ã‚®ãƒ£ãƒƒãƒ—ãƒã‚§ãƒƒã‚¯ç”¨ãƒ‡ãƒ¼ã‚¿ã®ç”Ÿæˆ
 				}
 			}
-			if(netNum==0){			//netNum==0‚Í—LŒø‚Èƒlƒbƒg‚ª‚È‚©‚Á‚½‚Æ‚«
+			if(netNum==0){			//netNum==0ã¯æœ‰åŠ¹ãªãƒãƒƒãƒˆãŒãªã‹ã£ãŸã¨ã
 				netOut.CleanUp();
 				return false;
 			}
 
-			netNum++;				//‰~ŒÊ‚â•¶š‚Ì—v‘f‚È‚ÇAƒlƒbƒg‚ÉŠÜ‚Ü‚ê‚È‚¢ƒƒ“ƒo[‚Í‚·‚×‚Ä‚±‚ÌnetNum‚É‘®‚·‚é
+			netNum++;				//å††å¼§ã‚„æ–‡å­—ã®è¦ç´ ãªã©ã€ãƒãƒƒãƒˆã«å«ã¾ã‚Œãªã„ãƒ¡ãƒ³ãƒãƒ¼ã¯ã™ã¹ã¦ã“ã®netNumã«å±ã™ã‚‹
 
-			//ƒlƒbƒg‚ÉŠÜ‚Ü‚ê‚È‚©‚Á‚½ƒƒ“ƒo[‚Ìİ’è
+			//ãƒãƒƒãƒˆã«å«ã¾ã‚Œãªã‹ã£ãŸãƒ¡ãƒ³ãƒãƒ¼ã®è¨­å®š
 			foreach (MbeObj netMember in netOut.workList) {
 				if(!netMember.ConnectionCheckActive){
 					//netMember.GenerateGapChkData(this, netNum);
 					netMember.GenerateGapChkData(chkObjLList, netNum);
 				}
 			}
-			netOut.CleanUp();		//ƒlƒbƒgî•ñ¶¬‚Ì‚½‚ß‚É•ÏX‚µ‚½ƒtƒ‰ƒO‚È‚Ç‚ğ‘|œ
+			netOut.CleanUp();		//ãƒãƒƒãƒˆæƒ…å ±ç”Ÿæˆã®ãŸã‚ã«å¤‰æ›´ã—ãŸãƒ•ãƒ©ã‚°ãªã©ã‚’æƒé™¤
 
-			//ƒeƒLƒXƒg‚Ìİ’è
-            //Version 0.44‚ÅArc‚ğƒlƒbƒg‚ÉŠÜ‚ß‚é‚æ‚¤‚É•ÏX
+			//ãƒ†ã‚­ã‚¹ãƒˆã®è¨­å®š
+            //Version 0.44ã§Arcã‚’ãƒãƒƒãƒˆã«å«ã‚ã‚‹ã‚ˆã†ã«å¤‰æ›´
 			foreach (MbeObj obj in dataList) {
 				if (obj.DeleteCount >= 0) continue;
 
@@ -168,8 +168,8 @@ namespace mbe
 
 	public abstract class MbeGapChkObj
 	{
-		public int netNum;			//ƒlƒbƒg‚Ì¯•Ê”Ô†
-		public MbeObj mbeObj;		//Œ³‚É‚È‚Á‚½ƒIƒuƒWƒFƒNƒg
+		public int netNum;			//ãƒãƒƒãƒˆã®è­˜åˆ¥ç•ªå·
+		public MbeObj mbeObj;		//å…ƒã«ãªã£ãŸã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 		public MbeLayer.LayerValue layer;
 		public int status;
 
@@ -255,12 +255,12 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ü‚©‚ç‚Ì‹——£‚ªİ’è’l‚æ‚è‹ß‚¢‚©‚Ç‚¤‚©‚Ì”»’èB
+		/// ç·šã‹ã‚‰ã®è·é›¢ãŒè¨­å®šå€¤ã‚ˆã‚Šè¿‘ã„ã‹ã©ã†ã‹ã®åˆ¤å®šã€‚
 		/// </summary>
 		/// <param name="gapObj"></param>
 		/// <param name="chkPoint"></param>
 		/// <returns></returns>
-		/// <remarks>Polygon‚ÌXV‚Ég‚¤‚½‚ß‚ÉŒy—Ê‰»‚ğ–Úw‚·</remarks>
+		/// <remarks>Polygonã®æ›´æ–°æ™‚ã«ä½¿ã†ãŸã‚ã«è»½é‡åŒ–ã‚’ç›®æŒ‡ã™</remarks>
 		public override bool IsCloseTo(MbeGapChkObj gapObj,int limit)
 		{
 			//Point chkPoint;

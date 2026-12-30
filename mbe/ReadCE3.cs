@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.IO;
 using System.Text;
 
@@ -20,9 +20,9 @@ namespace CE3IO
         protected TextReader textReader;
 
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
-		/// <remarks> ‚ ‚Æ‚©‚çTextReader‚ğAttach‚·‚é </remarks>
+		/// <remarks> ã‚ã¨ã‹ã‚‰TextReaderã‚’Attachã™ã‚‹ </remarks>
 	    public ReadCE3()
 	    {
 		    //
@@ -31,7 +31,7 @@ namespace CE3IO
 	    }
 
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		/// <param name="reader"></param>
         public ReadCE3(TextReader reader)
@@ -40,7 +40,7 @@ namespace CE3IO
         }
 
         /// <summary>
-        /// “Ç‚İ‚İ‘ÎÛ‚ÌTextReader‚ğİ’è
+        /// èª­ã¿è¾¼ã¿å¯¾è±¡ã®TextReaderã‚’è¨­å®š
         /// </summary>
         /// <param name="reader"></param>
 		public void Attach(TextReader reader)
@@ -49,11 +49,11 @@ namespace CE3IO
         }
 
 		/// <summary>
-		/// ƒŒƒR[ƒh‚Ìæ“¾
+		/// ãƒ¬ã‚³ãƒ¼ãƒ‰ã®å–å¾—
 		/// </summary>
 		/// <param name="rStr1"></param>
 		/// <param name="rStr2"></param>
-		/// <returns>ƒŒƒR[ƒh‚Ìæ“¾‘O‚ÉTextReader‚ªI’[‚É“’B‚µ‚½‚çfalse</returns>
+		/// <returns>ãƒ¬ã‚³ãƒ¼ãƒ‰ã®å–å¾—å‰ã«TextReaderãŒçµ‚ç«¯ã«åˆ°é”ã—ãŸã‚‰false</returns>
         public bool GetRecord(out string rStr1, out string rStr2)
         {
 			rStr1 = "";
@@ -99,13 +99,13 @@ namespace CE3IO
         }
 
 		/// <summary>
-		/// w’è‚µ‚½•¶š—ñ‚Ü‚Å‚Ì“Ç‚İ”ò‚Î‚µ
+		/// æŒ‡å®šã—ãŸæ–‡å­—åˆ—ã¾ã§ã®èª­ã¿é£›ã°ã—
 		/// </summary>
 		/// <param name="strSkipTo"></param>
 		/// <returns></returns>
 		/// <remarks>
-		/// –¢’m‚ÌƒuƒƒbƒN +blockname ‚ªŒ»‚ê‚½‚Æ‚«‚ÉA-blockname‚Ü‚Å“Ç‚İ”ò‚Î‚·
-		/// ‚Ì‚Ég‚¤B
+		/// æœªçŸ¥ã®ãƒ–ãƒ­ãƒƒã‚¯ +blockname ãŒç¾ã‚ŒãŸã¨ãã«ã€-blocknameã¾ã§èª­ã¿é£›ã°ã™
+		/// ã®ã«ä½¿ã†ã€‚
 		/// </remarks>
         public bool SkipTo(string strSkipTo)
         {
@@ -117,7 +117,7 @@ namespace CE3IO
         }
 
 		/// <summary>
-		/// CE3•¶š—ñ(%xx ‚ğŠÜ‚Ş)‚ÌƒfƒR[ƒh
+		/// CE3æ–‡å­—åˆ—(%xx ã‚’å«ã‚€)ã®ãƒ‡ã‚³ãƒ¼ãƒ‰
 		/// </summary>
 		/// <param name="str"></param>
 		/// <returns></returns>

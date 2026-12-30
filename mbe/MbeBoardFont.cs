@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -8,14 +8,14 @@ using System.Drawing.Drawing2D;
 namespace mbe
 {
 	/// <summary>
-	/// 1•¶Žš•ª‚ÌƒtƒHƒ“ƒgƒf[ƒ^‚ðˆµ‚¤ƒNƒ‰ƒX
+	/// 1æ–‡å­—åˆ†ã®ãƒ•ã‚©ãƒ³ãƒˆãƒ‡ãƒ¼ã‚¿ã‚’æ‰±ã†ã‚¯ãƒ©ã‚¹
 	/// </summary>
 	class MbeBoardFontData
 	{
 
 
 		/// <summary>
-		/// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+		/// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 		/// </summary>
 		public MbeBoardFontData()
 		{
@@ -24,14 +24,14 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// •¶Žš—ñ‚Å1•¶Žš•ª‚ÌƒtƒHƒ“ƒg‚ð‰Šú‰»‚·‚é
+		/// æ–‡å­—åˆ—ã§1æ–‡å­—åˆ†ã®ãƒ•ã‚©ãƒ³ãƒˆã‚’åˆæœŸåŒ–ã™ã‚‹
 		/// </summary>
 		/// <param name="str"></param>
 		/// <returns></returns>
 		/// <remarks>
-		/// •¶Žš—ñ‚Í16i”
-		/// æ“ª4•¶Žš‚ªƒxƒNƒgƒ‹”
-		/// ˆÈŒã2•¶Žš‚²‚Æ‚É(x0,y0),(x1,y1)B1ƒxƒNƒgƒ‹‚ ‚½‚è4•Ï”‚È‚Ì‚Å8•¶Žš
+		/// æ–‡å­—åˆ—ã¯16é€²æ•°
+		/// å…ˆé ­4æ–‡å­—ãŒãƒ™ã‚¯ãƒˆãƒ«æ•°
+		/// ä»¥å¾Œ2æ–‡å­—ã”ã¨ã«(x0,y0),(x1,y1)ã€‚1ãƒ™ã‚¯ãƒˆãƒ«ã‚ãŸã‚Š4å¤‰æ•°ãªã®ã§8æ–‡å­—
 		/// </remarks>
 		public bool SetData(string str)
 		{
@@ -68,7 +68,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ƒxƒNƒgƒ‹‚Ì”‚ð•Ô‚·
+		/// ãƒ™ã‚¯ãƒˆãƒ«ã®æ•°ã‚’è¿”ã™
 		/// </summary>
 		public int Count
 		{
@@ -76,7 +76,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// Žw’è‚µ‚½ƒCƒ“ƒfƒbƒNƒX‚Ìƒ‰ƒCƒ“ƒf[ƒ^‚ð•Ô‚·
+		/// æŒ‡å®šã—ãŸã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã®ãƒ©ã‚¤ãƒ³ãƒ‡ãƒ¼ã‚¿ã‚’è¿”ã™
 		/// </summary>
 		/// <param name="index"></param>
 		/// <param name="pt0"></param>
@@ -98,7 +98,7 @@ namespace mbe
 
 
 	/// <summary>
-	/// 0x21`0x7E‚Ì94•¶Žš‚Ô‚ñ‚ÌƒtƒHƒ“ƒg‚ðŠÇ—‚·‚éƒNƒ‰ƒX
+	/// 0x21ï½ž0x7Eã®94æ–‡å­—ã¶ã‚“ã®ãƒ•ã‚©ãƒ³ãƒˆã‚’ç®¡ç†ã™ã‚‹ã‚¯ãƒ©ã‚¹
 	/// </summary>
 	class MbeBoardFont
 	{
@@ -158,19 +158,19 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// 1•¶Žš‚Ì•`‰æ
+		/// 1æ–‡å­—ã®æç”»
 		/// </summary>
 		/// <param name="g"></param>
 		/// <param name="x"></param>
 		/// <param name="y"></param>
-		/// <param name="reverse">¶‰E”½“]</param>
-		/// <param name="code">•¶ŽšƒR[ƒh</param>
-		/// <param name="height">‚‚³ƒsƒNƒZƒ‹’PˆÊ</param>
-		/// <param name="lineWidth">ƒ‰ƒCƒ“•ƒsƒNƒZƒ‹’PˆÊ</param>
+		/// <param name="reverse">å·¦å³åè»¢</param>
+		/// <param name="code">æ–‡å­—ã‚³ãƒ¼ãƒ‰</param>
+		/// <param name="height">é«˜ã•ãƒ”ã‚¯ã‚»ãƒ«å˜ä½</param>
+		/// <param name="lineWidth">ãƒ©ã‚¤ãƒ³å¹…ãƒ”ã‚¯ã‚»ãƒ«å˜ä½</param>
 		/// <param name="col"></param>
 		/// <remarks>
-		/// ƒtƒHƒ“ƒgƒf[ƒ^‚Í‚‚³100‚ðŠî€‚Éì‚Á‚Ä‚¢‚éB
-		/// nƒsƒNƒZƒ‹‚‚³‚Éo—Í‚·‚é‚½‚ß‚É‚ÍAn/100”{‚É‚·‚ê‚Î—Ç‚¢‚±‚Æ‚É‚È‚éB 
+		/// ãƒ•ã‚©ãƒ³ãƒˆãƒ‡ãƒ¼ã‚¿ã¯é«˜ã•100ã‚’åŸºæº–ã«ä½œã£ã¦ã„ã‚‹ã€‚
+		/// nãƒ”ã‚¯ã‚»ãƒ«é«˜ã•ã«å‡ºåŠ›ã™ã‚‹ãŸã‚ã«ã¯ã€n/100å€ã«ã™ã‚Œã°è‰¯ã„ã“ã¨ã«ãªã‚‹ã€‚ 
 		/// </remarks>
 		public void Draw(Graphics g, int x, int y,bool reverse, int code, int height, int lineWidth, Color col)
 		{
@@ -218,18 +218,18 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// 1•¶Žš‚ÌCAMƒf[ƒ^‚Ì¶¬
+		/// 1æ–‡å­—ã®CAMãƒ‡ãƒ¼ã‚¿ã®ç”Ÿæˆ
 		/// </summary>
 		/// <param name="camdataLList"></param>
 		/// <param name="x"></param>
 		/// <param name="y"></param>
 		/// <param name="reverse"></param>
-		/// <param name="code">•¶ŽšƒR[ƒh</param>
-		/// <param name="height">0.1ƒÊm’PˆÊ</param>
-		/// <param name="lineWidth">0.1ƒÊm’PˆÊ</param>
+		/// <param name="code">æ–‡å­—ã‚³ãƒ¼ãƒ‰</param>
+		/// <param name="height">0.1Î¼må˜ä½</param>
+		/// <param name="lineWidth">0.1Î¼må˜ä½</param>
 		/// <remarks>
-		/// ƒtƒHƒ“ƒgƒf[ƒ^‚Í‚‚³100‚ðŠî€‚Éì‚Á‚Ä‚¢‚éB
-		/// n(0.1ƒÊm)‚‚³‚Éo—Í‚·‚é‚½‚ß‚É‚ÍAn/100”{‚É‚·‚ê‚Î—Ç‚¢‚±‚Æ‚É‚È‚éB 
+		/// ãƒ•ã‚©ãƒ³ãƒˆãƒ‡ãƒ¼ã‚¿ã¯é«˜ã•100ã‚’åŸºæº–ã«ä½œã£ã¦ã„ã‚‹ã€‚
+		/// n(0.1Î¼m)é«˜ã•ã«å‡ºåŠ›ã™ã‚‹ãŸã‚ã«ã¯ã€n/100å€ã«ã™ã‚Œã°è‰¯ã„ã“ã¨ã«ãªã‚‹ã€‚ 
 		/// </remarks>
 		public void GenerateCamData(LinkedList<CamOutBaseData> camdataLList, int x, int y, bool reverse, int code, int height, int lineWidth)
 		{
@@ -259,7 +259,7 @@ namespace mbe
 
 		
 		/// <summary>
-		/// •¶Žš—ñ‚ÌCAMƒf[ƒ^‚Ì¶¬
+		/// æ–‡å­—åˆ—ã®CAMãƒ‡ãƒ¼ã‚¿ã®ç”Ÿæˆ
 		/// </summary>
 		/// <param name="camdataLList"></param>
 		/// <param name="x"></param>

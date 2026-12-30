@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Drawing;
@@ -7,12 +7,12 @@ using CE3IO;
 
 namespace mbe
 {	/// <summary>
-	/// �t�@�C�����o�͂̃w�b�_�[�B�h�L�������g�ŗL�̏��������B
+	/// ファイル入出力のヘッダー。ドキュメント固有の情報を扱う。
 	/// </summary>
 	class MbeDocInfo
 	{
 		/// <summary>
-		/// ���[�U�[���ݒ肷�郏�[�N�G���A�T�C�Y�̐ݒ�Ǝ擾
+		/// ユーザーが設定するワークエリアサイズの設定と取得
 		/// </summary>
 		public Size SizeWorkArea
 		{
@@ -52,7 +52,7 @@ namespace mbe
         }
 
 		/// <summary>
-		/// �����C���[�̐ݒ�Ǝ擾
+		/// 可視レイヤーの設定と取得
 		/// </summary>
 		//public ulong VisibleLayer
 		//{
@@ -61,7 +61,7 @@ namespace mbe
 		//}
 
 		/// <summary>
-		/// �R���X�g���N�^
+		/// コンストラクタ
 		/// </summary>
 		public MbeDocInfo()
 		{
@@ -80,14 +80,14 @@ namespace mbe
 
 
 		/// <summary>
-		/// Mb3�t�@�C���̓ǂݍ��ݎ��̃����o�[�̉��߂��s��
+		/// Mb3ファイルの読み込み時のメンバーの解釈を行う
 		/// </summary>
-		/// <param name="str1">�ϐ����܂���"+"�Ŏn�܂�u���b�N�^�O</param>
-		/// <param name="str2">�ϐ��l</param>
-		/// <param name="readCE3">�u���b�N�ǂݍ��ݎ��Ɏg��ReadCE3�N���X</param>
+		/// <param name="str1">変数名または"+"で始まるブロックタグ</param>
+		/// <param name="str2">変数値</param>
+		/// <param name="readCE3">ブロック読み込み時に使うReadCE3クラス</param>
 		/// <returns>
-		/// ����I������ReadCE3.RdStatus.NoError��Ԃ��B
-		/// �����������_�ł͖{���\�b�h�͏��ReadCE3.RdStatus.NoError��Ԃ��B
+		/// 正常終了時にReadCE3.RdStatus.NoErrorを返す。
+		/// ただし現時点では本メソッドは常にReadCE3.RdStatus.NoErrorを返す。
 		/// </returns>
 		protected ReadCE3.RdStatus RdMb3Member(string str1, string str2, ReadCE3 readCE3)
 		{
@@ -117,10 +117,10 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ���̃N���X��Mb3�t�@�C���̓ǂݍ���
+		/// このクラスのMb3ファイルの読み込み
 		/// </summary>
-		/// <param name="readCE3">�ǂݍ��ݑΏۂ�ReadCE3�N���X</param>
-		/// <returns>����I������ReadCE3.RdStatus.NoError ��Ԃ�</returns>
+		/// <param name="readCE3">読み込み対象のReadCE3クラス</param>
+		/// <returns>正常終了時にReadCE3.RdStatus.NoError を返す</returns>
 		public ReadCE3.RdStatus RdMb3(ReadCE3 readCE3)
 		{
 			//VisibleLayer = 0L;
@@ -144,7 +144,7 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// ���̃N���X��Mb3�t�@�C���ւ̏����o��
+		/// このクラスのMb3ファイルへの書き出し
 		/// </summary>
 		/// <param name="writeCE3"></param>
 		/// <returns></returns>
