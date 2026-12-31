@@ -79,7 +79,7 @@ namespace mbe
 
 	
 		/// <summary>
-		/// ギャップチェック用データを生成できたときtrueを返す
+		/// ギャップチェック対象の図面要素からチェック用データを生成する
 		/// </summary>
 		/// <param name="dataList">図面要素のリスト</param>
 		/// <returns>有効なネットが存在するときtrueを返す</returns>
