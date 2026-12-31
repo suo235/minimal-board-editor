@@ -52,6 +52,23 @@ namespace mbe
         }
 
 		/// <summary>
+		/// フォーク版独自のファイル形式のデータバージョン
+		/// </summary>
+		/// <remarks>
+		/// オリジナル版のDATA_VERSIONとは別に管理する。フォーク版独自の情報を含まないファイルは0として扱う
+		/// 1: 図面要素の位置ロック(POSITIONLOCK)を追加
+		/// </remarks>
+		public const int FORK_DATA_VERSION = 1;
+
+		/// <summary>
+		/// 読み込んだファイルのフォーク版データバージョンの取得
+		/// </summary>
+		public int FileForkDataVersion
+		{
+			get { return fileForkDataVersion; }
+		}
+
+		/// <summary>
 		/// 可視レイヤーの設定と取得
 		/// </summary>
 		//public ulong VisibleLayer
@@ -75,6 +92,7 @@ namespace mbe
 			//sizeWorkArea = new Size(MbeView.WORK_AREA_DEFAULT_WIDTH, MbeView.WORK_AREA_DEFAULT_HEIGHT);
             sizeWorkArea = new Size(MbeDoc.WORK_AREA_DEFAULT_WIDTH, MbeDoc.WORK_AREA_DEFAULT_HEIGHT);
             fileDataVersion = DATA_VERSION;
+			fileForkDataVersion = 0;
 			//sizeWorkArea = new Size(3000000, 3000000);
 		}
 
@@ -107,6 +125,10 @@ namespace mbe
                     try { fileDataVersion = Convert.ToInt32(str2); }
                     catch (Exception) { fileDataVersion = DATA_VERSION; }
                     return ReadCE3.RdStatus.NoError;
+				case "FORKDATAVERSION":
+					try { fileForkDataVersion = Convert.ToInt32(str2); }
+					catch (Exception) { fileForkDataVersion = FORK_DATA_VERSION; }
+					return ReadCE3.RdStatus.NoError;
 
 				//case "VISIBLE":
 				//    VisibleLayer |= (ulong)MbeLayer.GetLayerValue(str2);
@@ -154,6 +176,7 @@ namespace mbe
 			writeCE3.WriteRecordInt("HEIGHT", sizeWorkArea.Height);
 			writeCE3.WriteRecordInt("WIDTH", sizeWorkArea.Width);
             writeCE3.WriteRecordInt("DATAVERSION", DATA_VERSION);
+			writeCE3.WriteRecordInt("FORKDATAVERSION", FORK_DATA_VERSION);
 			//writeCE3.WriteNewLine();
 			//int count = MbeLayer.valueTable.Length;
 			//for (int i = 0; i < count; i++) {
@@ -170,6 +193,7 @@ namespace mbe
 		//private ulong visibleLayer;
 		private Size sizeWorkArea;
         private int fileDataVersion;
+		private int fileForkDataVersion;
 
 	}
 }

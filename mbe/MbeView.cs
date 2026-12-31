@@ -405,6 +405,8 @@ namespace mbe
 		private ToolStripMenuItem contextMenuCut;
 		private ToolStripMenuItem contextMenuCopy;
 		private ToolStripMenuItem contextMenuPaste;
+		private ToolStripMenuItem contextMenuLockPosition;
+		private ToolStripMenuItem contextMenuUnlockPosition;
         private ToolStripMenuItem contextMenuBulkProperty;
 //#endif
 
@@ -2063,6 +2065,7 @@ namespace mbe
                             if (dlg.ShowDialog() == DialogResult.OK) {
                                 MbeObjComponent obj = dlg.SelectedComponent;
                                 if (obj != null) {
+									obj.PositionLocked = false;
                                     obj.Layer = SelectLayer;
                                     placeComponentLayer = SelectLayer;
                                     obj.Move(false, CursorPos, CursorPos, false);
@@ -2701,11 +2704,12 @@ namespace mbe
 		}
 
 
+		/// <summary>
+		/// 選択中の図面要素の切り取り
+		/// </summary>
 		public void Cut()
 		{
-            Point dummyPt;
-            if (Document.Copy(out dummyPt)) {
-				Document.Delete();
+			if (Document.Cut()) {
 				RedrawAll();
 			}
 		}
@@ -3035,6 +3039,8 @@ namespace mbe
             this.contextMenuCut = new System.Windows.Forms.ToolStripMenuItem();
             this.contextMenuCopy = new System.Windows.Forms.ToolStripMenuItem();
             this.contextMenuPaste = new System.Windows.Forms.ToolStripMenuItem();
+            this.contextMenuLockPosition = new System.Windows.Forms.ToolStripMenuItem();
+            this.contextMenuUnlockPosition = new System.Windows.Forms.ToolStripMenuItem();
             this.contextMenuProperty = new System.Windows.Forms.ToolStripMenuItem();
             this.contextMenuBulkProperty = new System.Windows.Forms.ToolStripMenuItem();
             this.MenuBulkPropHole = new System.Windows.Forms.ToolStripMenuItem();
@@ -3067,6 +3073,8 @@ namespace mbe
             this.contextMenuCut,
             this.contextMenuCopy,
             this.contextMenuPaste,
+            this.contextMenuLockPosition,
+            this.contextMenuUnlockPosition,
             this.contextMenuProperty,
             this.contextMenuBulkProperty,
             this.contextMenuOption0,
@@ -3108,6 +3116,20 @@ namespace mbe
             this.contextMenuPaste.Size = new System.Drawing.Size(193, 22);
             this.contextMenuPaste.Text = "Paste";
             this.contextMenuPaste.Click += new System.EventHandler(this.OnContextMenuPaste);
+            // 
+            // contextMenuLockPosition
+            // 
+            this.contextMenuLockPosition.Name = "contextMenuLockPosition";
+            this.contextMenuLockPosition.Size = new System.Drawing.Size(193, 22);
+            this.contextMenuLockPosition.Text = "Lock position";
+            this.contextMenuLockPosition.Click += new System.EventHandler(this.OnContextMenuLockPosition);
+            // 
+            // contextMenuUnlockPosition
+            // 
+            this.contextMenuUnlockPosition.Name = "contextMenuUnlockPosition";
+            this.contextMenuUnlockPosition.Size = new System.Drawing.Size(193, 22);
+            this.contextMenuUnlockPosition.Text = "Unlock position";
+            this.contextMenuUnlockPosition.Click += new System.EventHandler(this.OnContextMenuUnlockPosition);
             // 
             // contextMenuProperty
             // 
@@ -3873,6 +3895,8 @@ namespace mbe
 			contextMenuCut.Enabled = Document.CanCopy();
 			contextMenuCopy.Enabled = Document.CanCopy();
 			contextMenuPaste.Enabled = Document.CanPaste();
+			contextMenuLockPosition.Enabled = Document.CanSetPositionLock(true);
+			contextMenuUnlockPosition.Enabled = Document.CanSetPositionLock(false);
 
             setContextMenuOption();
 		}
@@ -3901,6 +3925,26 @@ namespace mbe
 		private void OnContextMenuPaste(object sender, EventArgs e)
 		{
 			Paste();
+		}
+
+		/// <summary>
+		/// コンテキストメニューのLock positionの処理
+		/// </summary>
+		/// <param name="sender"></param>
+		/// <param name="e"></param>
+		private void OnContextMenuLockPosition(object sender, EventArgs e)
+		{
+			Document.SetPositionLock(true);
+		}
+
+		/// <summary>
+		/// コンテキストメニューのUnlock positionの処理
+		/// </summary>
+		/// <param name="sender"></param>
+		/// <param name="e"></param>
+		private void OnContextMenuUnlockPosition(object sender, EventArgs e)
+		{
+			Document.SetPositionLock(false);
 		}
 
         private void OnContextMenuBulkPropOpen(object sender, EventArgs e)

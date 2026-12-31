@@ -108,6 +108,7 @@ namespace mbe
 		/// </remarks>
 		protected string strTempProp;
 
+		protected bool positionLocked;
 
 
 
@@ -123,6 +124,7 @@ namespace mbe
 			snapLayer = 0;
 			connectionCheckActive = false;
 			strTempProp = "";
+			positionLocked = false;
 		}
 
 		/// <summary>
@@ -145,6 +147,28 @@ namespace mbe
 			deleteCount = mbeObj.deleteCount;
 			connectionCheckActive = mbeObj.connectionCheckActive;
 			strTempProp = mbeObj.strTempProp;
+			positionLocked = mbeObj.positionLocked;
+		}
+
+		/// <summary>
+		/// 位置ロックの設定と取得
+		/// </summary>
+		/// <remarks>
+		/// ロックされた図面要素は、移動、回転、裏返し、切り取りの対象から除外される
+		/// </remarks>
+		public bool PositionLocked
+		{
+			get { return positionLocked; }
+			set { positionLocked = value; }
+		}
+
+		/// <summary>
+		/// 選択されている部分が位置ロックされているかどうかを返す
+		/// </summary>
+		/// <returns>位置ロックされているときtrueを返す</returns>
+		public virtual bool IsSelectionLocked()
+		{
+			return positionLocked;
 		}
 
 		/// <summary>
@@ -501,6 +525,12 @@ namespace mbe
 				case "SIGNAME":
 					SigName = ReadCE3.DecodeCE3String(str2);
 					return ReadCE3.RdStatus.NoError;
+				case "POSITIONLOCK":
+					try { positionLocked = (Convert.ToInt32(str2) != 0); }
+					catch (Exception) {
+						positionLocked = false;
+					}
+					return ReadCE3.RdStatus.NoError;
 			}
 
 			if ((str1.Substring(1, 3) == "POS") && (str1.Length > 4)) {
@@ -552,6 +582,10 @@ namespace mbe
 				writeCE3.WriteRecordInt(string.Format("YPOS{0}", i), posArray[i].Y - origin.Y);
 			}
 			writeCE3.WriteRecordString("SIGNAME", signame);
+			//ロックされていないときは書き込まず、従来のファイル内容を維持する
+			if (positionLocked) {
+				writeCE3.WriteRecordInt("POSITIONLOCK", 1);
+			}
 			return true;
 		}
 		

@@ -71,6 +71,18 @@ namespace mbe
             }
         }
 
+		/// <summary>
+		/// 選択されている部分が位置ロックされているかどうかを返す
+		/// </summary>
+		/// <returns>位置ロックされた部品本体が選択されているときtrueを返す</returns>
+		/// <remarks>
+		/// リファレンス文字列だけが選択されているときはfalseを返す
+		/// </remarks>
+		public override bool IsSelectionLocked()
+		{
+			return (positionLocked && selectFlag[0]);
+		}
+
 
 		public bool DrawRefOnDoc
 		{

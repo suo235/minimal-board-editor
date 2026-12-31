@@ -401,23 +401,48 @@ namespace mbe
 		{
 			if (offset.X == 0 && offset.Y == 0) return;
 			bool moveSingle = (tempList.Count == 1);	//Arcの端点移動のときだけ有効
+			bool moved = false;
 		    foreach (MbeObj obj in tempList) {
+				if (IsPositionLocked(obj)) continue;
 				obj.Move(selectedOnly, offset, ptAbs, moveSingle);
+				moved = true;
 			}
-			tempModified = true;
+			if (moved) {
+				tempModified = true;
+			}
 		}
 
 
-        public void MoveTemp(int x,int y)
-        {
-            if (x == 0 && y == 0) return;
-            Point offset = new Point(x, y);
-            Point ptAbs = new Point(0, 0);
-            foreach (MbeObj obj in tempList) {
-                obj.Move(true, offset, ptAbs, false);
-            }
-            tempModified = true;
-        }
+		/// <summary>
+		/// 選択ポイントを指定した距離だけ移動する
+		/// </summary>
+		/// <param name="x">X方向の移動距離</param>
+		/// <param name="y">Y方向の移動距離</param>
+		public void MoveTemp(int x, int y)
+		{
+			if (x == 0 && y == 0) return;
+			Point offset = new Point(x, y);
+			Point ptAbs = new Point(0, 0);
+			bool moved = false;
+			foreach (MbeObj obj in tempList) {
+				if (IsPositionLocked(obj)) continue;
+				obj.Move(true, offset, ptAbs, false);
+				moved = true;
+			}
+			if (moved) {
+				tempModified = true;
+			}
+		}
+
+		/// <summary>
+		/// 移動、回転、裏返し、切り取りの対象から除外する図面要素かどうかを返す
+		/// </summary>
+		/// <param name="obj">判定する図面要素</param>
+		/// <returns>選択されている部分が位置ロックされているときtrueを返す</returns>
+		protected static bool IsPositionLocked(MbeObj obj)
+		{
+			return obj.IsSelectionLocked();
+		}
 
 
 
@@ -503,6 +528,7 @@ namespace mbe
             pointProperty = "";
 
 			foreach (MbeObj obj in tempList) {
+				if (IsPositionLocked(obj)) continue;
 				MbePointInfo[] pinfoArray = obj.GetPosInfoArray();
 				int n = pinfoArray.Length;
 				for (int i = 0; i < n; i++) {
@@ -645,6 +671,7 @@ namespace mbe
             MbeRect rc = new MbeRect();
             bool first = true;
             foreach (MbeObj obj in tempList) {
+				if (IsPositionLocked(obj)) continue;
                 MbePointInfo[] pinfoArray = obj.GetPosInfoArray();
                 int n = pinfoArray.Length;
                 if (obj.Id() == MbeObjID.MbeComponent) {
@@ -804,7 +831,8 @@ namespace mbe
 				    ReleaseTemp();
                     docModified = false;
 
-                    if (docinfo.FileDataVersion > MbeDocInfo.DATA_VERSION) {
+                    if (docinfo.FileDataVersion > MbeDocInfo.DATA_VERSION ||
+						docinfo.FileForkDataVersion > MbeDocInfo.FORK_DATA_VERSION) {
                         MessageBox.Show("This file was created by the later version. \nSome data may not be loaded correctly.", "MBE", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                     }
 			    //}
@@ -937,10 +965,15 @@ namespace mbe
 
             Point ptCenter = TempFlipRotCenter();
 
+			bool rotated = false;
 			foreach (MbeObj obj in tempList) {
+				if (IsPositionLocked(obj)) continue;
 				obj.Rotate90(selectedOnly, ptCenter);
+				rotated = true;
 			}
-			tempModified = true;
+			if (rotated) {
+				tempModified = true;
+			}
 			return true;
 		}
 
@@ -958,11 +991,16 @@ namespace mbe
             Point ptCenter = TempFlipRotCenter();
             int hCenter = ptCenter.X;
 
+			bool flipped = false;
 			foreach (MbeObj obj in tempList) {
+				if (IsPositionLocked(obj)) continue;
 				obj.Flip(hCenter);
 				layers |= (ulong)obj.Layer;
+				flipped = true;
 			}
-			tempModified = true;
+			if (flipped) {
+				tempModified = true;
+			}
 			return true;
 		}
 
@@ -1024,12 +1062,52 @@ namespace mbe
 			if (tempList.Count == 0) return 0;
 
 			foreach (MbeObj obj in tempList) {
+				obj.PositionLocked = false;
 				obj.SetAllSelectFlag();
 				obj.Move(false, offset, offset,false);
 				layers |= obj.ShouldBeVisibleLayer();
 			}
 
 			return tempList.Count;
+		}
+
+		/// <summary>
+		/// 切り取り
+		/// </summary>
+		/// <returns>切り取りを行ったときtrueを返す</returns>
+		/// <remarks>
+		/// 位置ロックされた図面要素は切り取らずに元の位置に残す
+		/// </remarks>
+		public bool Cut()
+		{
+			if (!CanCopy()) return false;
+			LinkedList<MbeObj> lockedList = new LinkedList<MbeObj>();
+			LinkedListNode<MbeObj> node = tempList.First;
+			while (node != null) {
+				LinkedListNode<MbeObj> nextNode = node.Next;
+				if (IsPositionLocked(node.Value)) {
+					tempList.Remove(node);
+					lockedList.AddLast(node.Value);
+				}
+				node = nextNode;
+			}
+
+			Point ptLT;
+			if (tempList.Count == 0 || !Copy(out ptLT)) {
+				foreach (MbeObj obj in lockedList) {
+					tempList.AddLast(obj);
+				}
+				return false;
+			}
+
+			//ロックされた図面要素は、残りの図面要素の消去と同じ操作としてメインリストに戻す
+			foreach (MbeObj obj in lockedList) {
+				obj.AddCount = opCount;
+				obj.ClearAllSelectFlag();
+				mainList.AddLast(obj);
+			}
+			Delete();
+			return true;
 		}
 
 		/// <summary>
@@ -1223,6 +1301,37 @@ namespace mbe
 		}
 
 		/// <summary>
+		/// 選択中の図面要素の位置ロックを設定または解除できるかどうかを返す
+		/// </summary>
+		/// <param name="locked">ロックするときtrue、解除するときfalse</param>
+		/// <returns>設定が異なる図面要素が選択されているときtrueを返す</returns>
+		public bool CanSetPositionLock(bool locked)
+		{
+			foreach (MbeObj obj in tempList) {
+				if (obj.PositionLocked != locked) return true;
+			}
+			return false;
+		}
+
+		/// <summary>
+		/// 選択中の図面要素の位置ロックの設定または解除
+		/// </summary>
+		/// <param name="locked">ロックするときtrue、解除するときfalse</param>
+		public void SetPositionLock(bool locked)
+		{
+			bool changed = false;
+			foreach (MbeObj obj in tempList) {
+				if (obj.PositionLocked != locked) {
+					obj.PositionLocked = locked;
+					changed = true;
+				}
+			}
+			if (changed) {
+				tempModified = true;
+			}
+		}
+
+		/// <summary>
 		/// コンポーネント化
 		/// </summary>
 		/// <param name="ptOrigin"></param>
@@ -1230,6 +1339,10 @@ namespace mbe
 		public void Componenting(Point ptOrigin,String strReference)
 		{
 			if(!CanComponenting())return;
+			//部品を構成する図面要素は個別には位置ロックしない
+			foreach (MbeObj obj in tempList) {
+				obj.PositionLocked = false;
+			}
 			MbeObjComponent componentObj = new MbeObjComponent(ptOrigin,strReference,tempList);
 			componentObj.AngleX10 = 0;
 			componentObj.SetAllSelectFlag();
