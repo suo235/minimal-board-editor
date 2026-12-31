@@ -827,7 +827,8 @@ namespace mbe
 				    ReleaseTemp();
                     docModified = false;
 
-                    if (docinfo.FileDataVersion > MbeDocInfo.DATA_VERSION) {
+                    if (docinfo.FileDataVersion > MbeDocInfo.DATA_VERSION ||
+						docinfo.FileForkDataVersion > MbeDocInfo.FORK_DATA_VERSION) {
                         MessageBox.Show("This file was created by the later version. \nSome data may not be loaded correctly.", "MBE", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                     }
 			    //}
