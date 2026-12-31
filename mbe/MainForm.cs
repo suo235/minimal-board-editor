@@ -1094,6 +1094,8 @@ namespace mbe
 			this.MenuEditUncomponenting.Enabled = mbeView.Document.CanUncomponenting();
 			this.MenuEditUpdateFillPolygon.Enabled = !MbeView.ViewPolygonFrame;
             this.MenuEditMove.Enabled = bCanCopy;                                   //SC
+			this.MenuEditLockPosition.Enabled = mbeView.Document.CanSetPositionLock(true);
+			this.MenuEditUnlockPosition.Enabled = mbeView.Document.CanSetPositionLock(false);
 
 		}
 
@@ -1643,6 +1645,16 @@ namespace mbe
         {
             mbeView.MoveByValue();
         }
+
+		private void OnMenuEditLockPosition(object sender, EventArgs e)
+		{
+			mbeView.Document.SetPositionLock(true);
+		}
+
+		private void OnMenuEditUnlockPosition(object sender, EventArgs e)
+		{
+			mbeView.Document.SetPositionLock(false);
+		}
 
         private void MenuSetTextformatClipboard_Click(object sender, EventArgs e)
         {

@@ -1296,6 +1296,37 @@ namespace mbe
 		}
 
 		/// <summary>
+		/// 選択中の図面要素の位置ロックを設定または解除できるかどうかを返す
+		/// </summary>
+		/// <param name="locked">ロックするときtrue、解除するときfalse</param>
+		/// <returns>設定が異なる図面要素が選択されているときtrueを返す</returns>
+		public bool CanSetPositionLock(bool locked)
+		{
+			foreach (MbeObj obj in tempList) {
+				if (obj.PositionLocked != locked) return true;
+			}
+			return false;
+		}
+
+		/// <summary>
+		/// 選択中の図面要素の位置ロックの設定または解除
+		/// </summary>
+		/// <param name="locked">ロックするときtrue、解除するときfalse</param>
+		public void SetPositionLock(bool locked)
+		{
+			bool changed = false;
+			foreach (MbeObj obj in tempList) {
+				if (obj.PositionLocked != locked) {
+					obj.PositionLocked = locked;
+					changed = true;
+				}
+			}
+			if (changed) {
+				tempModified = true;
+			}
+		}
+
+		/// <summary>
 		/// コンポーネント化
 		/// </summary>
 		/// <param name="ptOrigin"></param>

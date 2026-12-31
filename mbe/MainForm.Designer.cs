@@ -62,6 +62,8 @@
             this.MenuEditFlip = new System.Windows.Forms.ToolStripMenuItem();
             this.MenuEditRotate = new System.Windows.Forms.ToolStripMenuItem();
             this.MenuEditMove = new System.Windows.Forms.ToolStripMenuItem();
+            this.MenuEditLockPosition = new System.Windows.Forms.ToolStripMenuItem();
+            this.MenuEditUnlockPosition = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
             this.MenuEditComponenting = new System.Windows.Forms.ToolStripMenuItem();
             this.MenuEditUncomponenting = new System.Windows.Forms.ToolStripMenuItem();
@@ -302,6 +304,8 @@
             this.MenuEditFlip,
             this.MenuEditRotate,
             this.MenuEditMove,
+            this.MenuEditLockPosition,
+            this.MenuEditUnlockPosition,
             this.toolStripSeparator7,
             this.MenuEditComponenting,
             this.MenuEditUncomponenting,
@@ -406,6 +410,20 @@
             this.MenuEditMove.Size = new System.Drawing.Size(183, 22);
             this.MenuEditMove.Text = "Move";
             this.MenuEditMove.Click += new System.EventHandler(this.OnMenuEditMove);
+            // 
+            // MenuEditLockPosition
+            // 
+            this.MenuEditLockPosition.Name = "MenuEditLockPosition";
+            this.MenuEditLockPosition.Size = new System.Drawing.Size(183, 22);
+            this.MenuEditLockPosition.Text = "Lock position";
+            this.MenuEditLockPosition.Click += new System.EventHandler(this.OnMenuEditLockPosition);
+            // 
+            // MenuEditUnlockPosition
+            // 
+            this.MenuEditUnlockPosition.Name = "MenuEditUnlockPosition";
+            this.MenuEditUnlockPosition.Size = new System.Drawing.Size(183, 22);
+            this.MenuEditUnlockPosition.Text = "Unlock position";
+            this.MenuEditUnlockPosition.Click += new System.EventHandler(this.OnMenuEditUnlockPosition);
             // 
             // toolStripSeparator7
             // 
@@ -1102,6 +1120,8 @@
         private System.Windows.Forms.ToolStripMenuItem MenuEditFind;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.ToolStripMenuItem MenuEditMove;
+        private System.Windows.Forms.ToolStripMenuItem MenuEditLockPosition;
+        private System.Windows.Forms.ToolStripMenuItem MenuEditUnlockPosition;
         private System.Windows.Forms.ToolStripMenuItem MenuSetTextformatClipboard;
         private System.Windows.Forms.ToolStripButton TBarRuler;
         private System.Windows.Forms.ToolStripMenuItem MenuToolRuler;
