@@ -433,11 +433,10 @@ namespace mbe
 		/// 移動、回転、裏返し、切り取りの対象から除外する図面要素かどうかを返す
 		/// </summary>
 		/// <param name="obj"></param>
-		/// <returns>位置ロックされた部品本体が選択されているときtrueを返す</returns>
+		/// <returns>選択されている部分が位置ロックされているときtrueを返す</returns>
 		protected static bool IsPositionLocked(MbeObj obj)
 		{
-			if (obj.Id() != MbeObjID.MbeComponent) return false;
-			return ((MbeObjComponent)obj).IsSelectedBodyLocked();
+			return obj.IsSelectionLocked();
 		}
 
 
@@ -1058,9 +1057,7 @@ namespace mbe
 			if (tempList.Count == 0) return 0;
 
 			foreach (MbeObj obj in tempList) {
-				if (obj.Id() == MbeObjID.MbeComponent) {
-					((MbeObjComponent)obj).PositionLocked = false;
-				}
+				obj.PositionLocked = false;
 				obj.SetAllSelectFlag();
 				obj.Move(false, offset, offset,false);
 				layers |= obj.ShouldBeVisibleLayer();
@@ -1074,7 +1071,7 @@ namespace mbe
 		/// </summary>
 		/// <returns>切り取りを行ったときtrueを返す</returns>
 		/// <remarks>
-		/// 位置ロックされた部品は切り取らずに元の位置に残す
+		/// 位置ロックされた図面要素は切り取らずに元の位置に残す
 		/// </remarks>
 		public bool Cut()
 		{
@@ -1098,7 +1095,7 @@ namespace mbe
 				return false;
 			}
 
-			//ロックされた部品は、残りの図面要素の消去と同じ操作としてメインリストに戻す
+			//ロックされた図面要素は、残りの図面要素の消去と同じ操作としてメインリストに戻す
 			foreach (MbeObj obj in lockedList) {
 				obj.AddCount = opCount;
 				obj.ClearAllSelectFlag();
@@ -1306,6 +1303,10 @@ namespace mbe
 		public void Componenting(Point ptOrigin,String strReference)
 		{
 			if(!CanComponenting())return;
+			//部品を構成する図面要素は個別には位置ロックしない
+			foreach (MbeObj obj in tempList) {
+				obj.PositionLocked = false;
+			}
 			MbeObjComponent componentObj = new MbeObjComponent(ptOrigin,strReference,tempList);
 			componentObj.AngleX10 = 0;
 			componentObj.SetAllSelectFlag();

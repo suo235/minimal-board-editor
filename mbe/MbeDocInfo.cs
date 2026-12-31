@@ -56,7 +56,7 @@ namespace mbe
 		/// </summary>
 		/// <remarks>
 		/// オリジナル版のDATA_VERSIONとは別に管理する。フォーク版独自の情報を含まないファイルは0として扱う
-		/// 1: 部品の位置ロック(POSITIONLOCK)を追加
+		/// 1: 図面要素の位置ロック(POSITIONLOCK)を追加
 		/// </remarks>
 		public const int FORK_DATA_VERSION = 1;
 

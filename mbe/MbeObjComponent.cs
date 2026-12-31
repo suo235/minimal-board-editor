@@ -72,25 +72,13 @@ namespace mbe
         }
 
 		/// <summary>
-		/// 位置ロックの設定と取得
-		/// </summary>
-		/// <remarks>
-		/// ロックされた部品は、移動、回転、裏返し、切り取りの対象から除外される
-		/// </remarks>
-		public bool PositionLocked
-		{
-			get { return positionLocked; }
-			set { positionLocked = value; }
-		}
-
-		/// <summary>
-		/// 選択されている部品本体が位置ロックされているかどうかを返す
+		/// 選択されている部分が位置ロックされているかどうかを返す
 		/// </summary>
 		/// <returns>位置ロックされた部品本体が選択されているときtrueを返す</returns>
 		/// <remarks>
 		/// リファレンス文字列だけが選択されているときはfalseを返す
 		/// </remarks>
-		public bool IsSelectedBodyLocked()
+		public override bool IsSelectionLocked()
 		{
 			return (positionLocked && selectFlag[0]);
 		}
@@ -137,7 +125,6 @@ namespace mbe
             angleX10 = -1;
             packageName = "";
 			remarksText = "";
-			positionLocked = false;
 		}
 
 		/// <summary>
@@ -152,7 +139,6 @@ namespace mbe
             packageName = mbeObjComponent.packageName;
 			remarksText = mbeObjComponent.remarksText;
             angleX10 = mbeObjComponent.angleX10;
-			positionLocked = mbeObjComponent.positionLocked;
 			//pinCount = mbeObjComponent.pinCount;
 			if (mbeObjComponent.contentsObj != null) {
 				int n=mbeObjComponent.contentsObj.Count;
@@ -185,7 +171,6 @@ namespace mbe
             packageName = "";
 			remarksText = "";
             angleX10 = -1;
-			positionLocked = false;
 
 			posArray[0] = ptOrigin;
 			Point ptRef = new Point(10000, -10000);
@@ -538,12 +523,6 @@ namespace mbe
                         AngleX10 = -1; 
                     }
                     return ReadCE3.RdStatus.NoError;
-				case "POSITIONLOCK":
-					try { positionLocked = (Convert.ToInt32(str2) != 0); }
-					catch (Exception) {
-						positionLocked = false;
-					}
-					return ReadCE3.RdStatus.NoError;
                 case "+REFNUM": {
 						while (readCE3.GetRecord(out _str1, out _str2)) {
 							if (_str1[0] == '-') {
@@ -660,11 +639,6 @@ namespace mbe
 			writeCE3.WriteNewLine();
             writeCE3.WriteRecordInt("ANGLEX10", AngleX10);
             writeCE3.WriteNewLine();
-			//ロックされていないときは書き込まず、従来のファイル内容を維持する
-			if (positionLocked) {
-				writeCE3.WriteRecordInt("POSITIONLOCK", 1);
-				writeCE3.WriteNewLine();
-			}
             writeCE3.WriteRecord("+REFNUM");
 			writeCE3.WriteNewLine();
 			refNum.WrMb3(writeCE3, origin);
@@ -869,7 +843,6 @@ namespace mbe
         protected string packageName;
 		protected string remarksText;
         protected int angleX10;
-		protected bool positionLocked;
 	}
 
 
