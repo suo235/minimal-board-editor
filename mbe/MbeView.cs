@@ -2063,7 +2063,7 @@ namespace mbe
                             if (dlg.ShowDialog() == DialogResult.OK) {
                                 MbeObjComponent obj = dlg.SelectedComponent;
                                 if (obj != null) {
-                                    obj.PositionLocked = false;
+									obj.PositionLocked = false;
                                     obj.Layer = SelectLayer;
                                     placeComponentLayer = SelectLayer;
                                     obj.Move(false, CursorPos, CursorPos, false);
@@ -2704,7 +2704,7 @@ namespace mbe
 
 		public void Cut()
 		{
-            if (Document.Cut()) {
+			if (Document.Cut()) {
 				RedrawAll();
 			}
 		}

@@ -413,27 +413,27 @@ namespace mbe
 		}
 
 
-        public void MoveTemp(int x,int y)
-        {
-            if (x == 0 && y == 0) return;
-            Point offset = new Point(x, y);
-            Point ptAbs = new Point(0, 0);
-            bool moved = false;
-            foreach (MbeObj obj in tempList) {
-                if (IsPositionLocked(obj)) continue;
-                obj.Move(true, offset, ptAbs, false);
-                moved = true;
-            }
-            if (moved) {
-                tempModified = true;
-            }
-        }
+		public void MoveTemp(int x,int y)
+		{
+			if (x == 0 && y == 0) return;
+			Point offset = new Point(x, y);
+			Point ptAbs = new Point(0, 0);
+			bool moved = false;
+			foreach (MbeObj obj in tempList) {
+				if (IsPositionLocked(obj)) continue;
+				obj.Move(true, offset, ptAbs, false);
+				moved = true;
+			}
+			if (moved) {
+				tempModified = true;
+			}
+		}
 
 		/// <summary>
-		/// 移動、回転、裏返しの対象から除外する図面要素かどうかを返す
+		/// 移動、回転、裏返し、切り取りの対象から除外する図面要素かどうかを返す
 		/// </summary>
 		/// <param name="obj"></param>
-		/// <returns>位置ロックされた部品本体が選択されているときtrue</returns>
+		/// <returns>位置ロックされた部品本体が選択されているときtrueを返す</returns>
 		protected static bool IsPositionLocked(MbeObj obj)
 		{
 			if (obj.Id() != MbeObjID.MbeComponent) return false;
@@ -667,7 +667,7 @@ namespace mbe
             MbeRect rc = new MbeRect();
             bool first = true;
             foreach (MbeObj obj in tempList) {
-                if (IsPositionLocked(obj)) continue;
+				if (IsPositionLocked(obj)) continue;
                 MbePointInfo[] pinfoArray = obj.GetPosInfoArray();
                 int n = pinfoArray.Length;
                 if (obj.Id() == MbeObjID.MbeComponent) {
@@ -1071,9 +1071,9 @@ namespace mbe
 		/// <summary>
 		/// 切り取り
 		/// </summary>
-		/// <returns>切り取りを行ったときtrue</returns>
+		/// <returns>切り取りを行ったときtrueを返す</returns>
 		/// <remarks>
-		/// 位置ロックされた部品は切り取らずに元の位置に残す。
+		/// 位置ロックされた部品は切り取らずに元の位置に残す
 		/// </remarks>
 		public bool Cut()
 		{

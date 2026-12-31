@@ -72,10 +72,10 @@ namespace mbe
         }
 
 		/// <summary>
-		/// 位置ロックの取得と設定
+		/// 位置ロックの設定と取得
 		/// </summary>
 		/// <remarks>
-		/// ロックされた部品は、移動、回転、裏返しの対象から除外される。
+		/// ロックされた部品は、移動、回転、裏返し、切り取りの対象から除外される
 		/// </remarks>
 		public bool PositionLocked
 		{
@@ -86,8 +86,9 @@ namespace mbe
 		/// <summary>
 		/// 選択されている部品本体が位置ロックされているかどうかを返す
 		/// </summary>
+		/// <returns>位置ロックされた部品本体が選択されているときtrueを返す</returns>
 		/// <remarks>
-		/// リファレンス文字列だけが選択されているときはfalseを返す。
+		/// リファレンス文字列だけが選択されているときはfalseを返す
 		/// </remarks>
 		public bool IsSelectedBodyLocked()
 		{
