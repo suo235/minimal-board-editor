@@ -19,7 +19,6 @@ namespace mbe
 			textHeight = MbeObjText.DEFAULT_TEXT_HEIGHT;
 			lineWidth = MbeObjText.DEFAULT_LINE_WIDTH;
 			drawRefOnDoc = false;
-			positionLocked = false;
 		}
 
 		public string ComponentName
@@ -50,12 +49,6 @@ namespace mbe
 		{
 			get { return drawRefOnDoc; }
 			set { drawRefOnDoc = value; }
-		}
-
-		public bool PositionLocked
-		{
-			get { return positionLocked; }
-			set { positionLocked = value; }
 		}
 
 		public int TextHeight
@@ -101,7 +94,6 @@ namespace mbe
 		private int lineWidth;
 		private bool drawRefOnDoc;
         private int anglex10;
-		private bool positionLocked;
 
 
 		private void FormLoad(object sender, EventArgs e)
@@ -134,7 +126,6 @@ namespace mbe
             }
 
 			checkBoxDrawOnDoc.Checked = drawRefOnDoc;
-			checkBoxPositionLocked.Checked = positionLocked;
 		}
 
 		private void OnOK(object sender, EventArgs e)
@@ -194,7 +185,6 @@ namespace mbe
             packageName = textBoxPackage.Text;
 			remarksText = textBoxRemarks.Text;
 			drawRefOnDoc = checkBoxDrawOnDoc.Checked;
-			positionLocked = checkBoxPositionLocked.Checked;
 			DialogResult = DialogResult.OK;
 		}
 

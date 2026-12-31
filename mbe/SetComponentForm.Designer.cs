@@ -51,7 +51,6 @@
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.textBoxPackage = new System.Windows.Forms.TextBox();
             this.label8 = new System.Windows.Forms.Label();
-            this.checkBoxPositionLocked = new System.Windows.Forms.CheckBox();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.SuspendLayout();
@@ -282,24 +281,13 @@
             this.label8.TabIndex = 3;
             this.label8.Text = "Package";
             // 
-            // checkBoxPositionLocked
-            // 
-            this.checkBoxPositionLocked.AutoSize = true;
-            this.checkBoxPositionLocked.Location = new System.Drawing.Point(16, 352);
-            this.checkBoxPositionLocked.Name = "checkBoxPositionLocked";
-            this.checkBoxPositionLocked.Size = new System.Drawing.Size(92, 16);
-            this.checkBoxPositionLocked.TabIndex = 10;
-            this.checkBoxPositionLocked.Text = "Lock position";
-            this.checkBoxPositionLocked.UseVisualStyleBackColor = true;
-            // 
             // SetComponentForm
             // 
             this.AcceptButton = this.IDOK;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.IDCANCEL;
-            this.ClientSize = new System.Drawing.Size(321, 376);
-            this.Controls.Add(this.checkBoxPositionLocked);
+            this.ClientSize = new System.Drawing.Size(321, 351);
             this.Controls.Add(this.label8);
             this.Controls.Add(this.textBoxPackage);
             this.Controls.Add(this.groupBox2);
@@ -354,6 +342,5 @@
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.TextBox textBoxPackage;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.CheckBox checkBoxPositionLocked;
 	}
 }

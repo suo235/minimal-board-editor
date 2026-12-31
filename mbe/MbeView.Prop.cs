@@ -73,7 +73,6 @@ namespace mbe
 			dlg.RemarksText = obj.RemarksText;
 			dlg.DrawRefOnDoc = obj.DrawRefOnDoc;
             dlg.Anglex10 = obj.AngleX10;
-			dlg.PositionLocked = obj.PositionLocked;
 			DialogResult retv = dlg.ShowDialog();
 			if (retv == DialogResult.OK) {
 				obj.RefNumLineWidth = dlg.LineWidth;
@@ -84,7 +83,6 @@ namespace mbe
 				obj.RemarksText = dlg.RemarksText;
 				obj.DrawRefOnDoc = dlg.DrawRefOnDoc;
                 obj.AngleX10 = dlg.Anglex10;
-				obj.PositionLocked = dlg.PositionLocked;
 				return true;
 			}
 			return false;
