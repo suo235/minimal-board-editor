@@ -413,7 +413,12 @@ namespace mbe
 		}
 
 
-		public void MoveTemp(int x,int y)
+		/// <summary>
+		/// 選択ポイントを指定した距離だけ移動する
+		/// </summary>
+		/// <param name="x">X方向の移動距離</param>
+		/// <param name="y">Y方向の移動距離</param>
+		public void MoveTemp(int x, int y)
 		{
 			if (x == 0 && y == 0) return;
 			Point offset = new Point(x, y);
@@ -432,7 +437,7 @@ namespace mbe
 		/// <summary>
 		/// 移動、回転、裏返し、切り取りの対象から除外する図面要素かどうかを返す
 		/// </summary>
-		/// <param name="obj"></param>
+		/// <param name="obj">判定する図面要素</param>
 		/// <returns>選択されている部分が位置ロックされているときtrueを返す</returns>
 		protected static bool IsPositionLocked(MbeObj obj)
 		{

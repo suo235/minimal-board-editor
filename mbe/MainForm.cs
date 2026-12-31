@@ -1646,11 +1646,21 @@ namespace mbe
             mbeView.MoveByValue();
         }
 
+		/// <summary>
+		/// EditメニューのLock positionの処理
+		/// </summary>
+		/// <param name="sender"></param>
+		/// <param name="e"></param>
 		private void OnMenuEditLockPosition(object sender, EventArgs e)
 		{
 			mbeView.Document.SetPositionLock(true);
 		}
 
+		/// <summary>
+		/// EditメニューのUnlock positionの処理
+		/// </summary>
+		/// <param name="sender"></param>
+		/// <param name="e"></param>
 		private void OnMenuEditUnlockPosition(object sender, EventArgs e)
 		{
 			mbeView.Document.SetPositionLock(false);

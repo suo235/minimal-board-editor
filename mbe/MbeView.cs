@@ -2704,6 +2704,9 @@ namespace mbe
 		}
 
 
+		/// <summary>
+		/// 選択中の図面要素の切り取り
+		/// </summary>
 		public void Cut()
 		{
 			if (Document.Cut()) {
@@ -3924,11 +3927,21 @@ namespace mbe
 			Paste();
 		}
 
+		/// <summary>
+		/// コンテキストメニューのLock positionの処理
+		/// </summary>
+		/// <param name="sender"></param>
+		/// <param name="e"></param>
 		private void OnContextMenuLockPosition(object sender, EventArgs e)
 		{
 			Document.SetPositionLock(true);
 		}
 
+		/// <summary>
+		/// コンテキストメニューのUnlock positionの処理
+		/// </summary>
+		/// <param name="sender"></param>
+		/// <param name="e"></param>
 		private void OnContextMenuUnlockPosition(object sender, EventArgs e)
 		{
 			Document.SetPositionLock(false);
