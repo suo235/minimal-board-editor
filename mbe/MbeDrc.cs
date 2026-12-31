@@ -78,6 +78,11 @@ namespace mbe
 		}
 
 	
+		/// <summary>
+		/// ギャップチェック対象の図面要素からチェック用データを生成する
+		/// </summary>
+		/// <param name="dataList">図面要素のリスト</param>
+		/// <returns>有効なネットが存在するときtrueを返す</returns>
 		protected bool SetData(LinkedList<MbeObj> dataList)
 		{
 			MbeNetOut netOut = new MbeNetOut();
@@ -127,15 +132,12 @@ namespace mbe
 					}
 				}else if (obj.Id() == MbeObjID.MbeComponent) {
 					foreach (MbeObj objContent in ((MbeObjComponent)obj).ContentsObj) {
-						if (obj.Id() == MbeObjID.MbeText){
-							 //|| obj.Id() == MbeObjID.MbeArc) {
-
+						if (objContent.Id() == MbeObjID.MbeText) {
 							if (objContent.Layer == MbeLayer.LayerValue.CMP ||
-                                obj.Layer == MbeLayer.LayerValue.L2 ||
-                                obj.Layer == MbeLayer.LayerValue.L3 ||
+								objContent.Layer == MbeLayer.LayerValue.L2 ||
+								objContent.Layer == MbeLayer.LayerValue.L3 ||
 								objContent.Layer == MbeLayer.LayerValue.SOL) {
-								//obj.GenerateGapChkData(this, netNum);
-								obj.GenerateGapChkData(chkObjLList, netNum);
+								objContent.GenerateGapChkData(chkObjLList, netNum);
 							}
 						}
 					}
