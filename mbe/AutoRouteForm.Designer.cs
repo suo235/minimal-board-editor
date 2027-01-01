@@ -37,6 +37,15 @@
 			this.checkLayerSOL = new System.Windows.Forms.CheckBox();
 			this.labelGrid = new System.Windows.Forms.Label();
 			this.labelGridValue = new System.Windows.Forms.Label();
+			this.checkUseVia = new System.Windows.Forms.CheckBox();
+			this.labelViaDrill = new System.Windows.Forms.Label();
+			this.textViaDrill = new System.Windows.Forms.TextBox();
+			this.labelViaDrillUnit = new System.Windows.Forms.Label();
+			this.labelRangeViaDrill = new System.Windows.Forms.Label();
+			this.labelViaPad = new System.Windows.Forms.Label();
+			this.textViaPad = new System.Windows.Forms.TextBox();
+			this.labelViaPadUnit = new System.Windows.Forms.Label();
+			this.labelRangeViaPad = new System.Windows.Forms.Label();
 			this.IDOK = new System.Windows.Forms.Button();
 			this.IDCANCEL = new System.Windows.Forms.Button();
 			this.SuspendLayout();
@@ -135,9 +144,90 @@
 			this.labelGridValue.TabIndex = 11;
 			this.labelGridValue.Text = "gridValue";
 			// 
+			// checkUseVia
+			// 
+			this.checkUseVia.AutoSize = true;
+			this.checkUseVia.Location = new System.Drawing.Point(8, 116);
+			this.checkUseVia.Name = "checkUseVia";
+			this.checkUseVia.Size = new System.Drawing.Size(67, 16);
+			this.checkUseVia.TabIndex = 12;
+			this.checkUseVia.Text = "Add vias";
+			this.checkUseVia.UseVisualStyleBackColor = true;
+			this.checkUseVia.CheckedChanged += new System.EventHandler(this.OnCheckUseViaChanged);
+			// 
+			// labelViaDrill
+			// 
+			this.labelViaDrill.AutoSize = true;
+			this.labelViaDrill.Location = new System.Drawing.Point(24, 144);
+			this.labelViaDrill.Name = "labelViaDrill";
+			this.labelViaDrill.Size = new System.Drawing.Size(28, 12);
+			this.labelViaDrill.TabIndex = 13;
+			this.labelViaDrill.Text = "Drill";
+			// 
+			// textViaDrill
+			// 
+			this.textViaDrill.Location = new System.Drawing.Point(88, 136);
+			this.textViaDrill.Name = "textViaDrill";
+			this.textViaDrill.Size = new System.Drawing.Size(64, 19);
+			this.textViaDrill.TabIndex = 14;
+			this.textViaDrill.TextChanged += new System.EventHandler(this.OnTextViaChanged);
+			// 
+			// labelViaDrillUnit
+			// 
+			this.labelViaDrillUnit.AutoSize = true;
+			this.labelViaDrillUnit.Location = new System.Drawing.Point(152, 144);
+			this.labelViaDrillUnit.Name = "labelViaDrillUnit";
+			this.labelViaDrillUnit.Size = new System.Drawing.Size(23, 12);
+			this.labelViaDrillUnit.TabIndex = 15;
+			this.labelViaDrillUnit.Text = "mm";
+			// 
+			// labelRangeViaDrill
+			// 
+			this.labelRangeViaDrill.AutoSize = true;
+			this.labelRangeViaDrill.Location = new System.Drawing.Point(184, 144);
+			this.labelRangeViaDrill.Name = "labelRangeViaDrill";
+			this.labelRangeViaDrill.Size = new System.Drawing.Size(80, 12);
+			this.labelRangeViaDrill.TabIndex = 16;
+			this.labelRangeViaDrill.Text = "rangeViaDrill";
+			// 
+			// labelViaPad
+			// 
+			this.labelViaPad.AutoSize = true;
+			this.labelViaPad.Location = new System.Drawing.Point(24, 168);
+			this.labelViaPad.Name = "labelViaPad";
+			this.labelViaPad.Size = new System.Drawing.Size(24, 12);
+			this.labelViaPad.TabIndex = 17;
+			this.labelViaPad.Text = "Pad";
+			// 
+			// textViaPad
+			// 
+			this.textViaPad.Location = new System.Drawing.Point(88, 160);
+			this.textViaPad.Name = "textViaPad";
+			this.textViaPad.Size = new System.Drawing.Size(64, 19);
+			this.textViaPad.TabIndex = 18;
+			this.textViaPad.TextChanged += new System.EventHandler(this.OnTextViaChanged);
+			// 
+			// labelViaPadUnit
+			// 
+			this.labelViaPadUnit.AutoSize = true;
+			this.labelViaPadUnit.Location = new System.Drawing.Point(152, 168);
+			this.labelViaPadUnit.Name = "labelViaPadUnit";
+			this.labelViaPadUnit.Size = new System.Drawing.Size(23, 12);
+			this.labelViaPadUnit.TabIndex = 19;
+			this.labelViaPadUnit.Text = "mm";
+			// 
+			// labelRangeViaPad
+			// 
+			this.labelRangeViaPad.AutoSize = true;
+			this.labelRangeViaPad.Location = new System.Drawing.Point(184, 168);
+			this.labelRangeViaPad.Name = "labelRangeViaPad";
+			this.labelRangeViaPad.Size = new System.Drawing.Size(76, 12);
+			this.labelRangeViaPad.TabIndex = 20;
+			this.labelRangeViaPad.Text = "rangeViaPad";
+			// 
 			// IDOK
 			// 
-			this.IDOK.Location = new System.Drawing.Point(144, 120);
+			this.IDOK.Location = new System.Drawing.Point(144, 192);
 			this.IDOK.Name = "IDOK";
 			this.IDOK.Size = new System.Drawing.Size(75, 23);
 			this.IDOK.TabIndex = 0;
@@ -148,7 +238,7 @@
 			// IDCANCEL
 			// 
 			this.IDCANCEL.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-			this.IDCANCEL.Location = new System.Drawing.Point(232, 120);
+			this.IDCANCEL.Location = new System.Drawing.Point(232, 192);
 			this.IDCANCEL.Name = "IDCANCEL";
 			this.IDCANCEL.Size = new System.Drawing.Size(75, 23);
 			this.IDCANCEL.TabIndex = 1;
@@ -161,7 +251,16 @@
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.CancelButton = this.IDCANCEL;
-			this.ClientSize = new System.Drawing.Size(314, 150);
+			this.ClientSize = new System.Drawing.Size(314, 222);
+			this.Controls.Add(this.labelRangeViaPad);
+			this.Controls.Add(this.labelViaPadUnit);
+			this.Controls.Add(this.textViaPad);
+			this.Controls.Add(this.labelViaPad);
+			this.Controls.Add(this.labelRangeViaDrill);
+			this.Controls.Add(this.labelViaDrillUnit);
+			this.Controls.Add(this.textViaDrill);
+			this.Controls.Add(this.labelViaDrill);
+			this.Controls.Add(this.checkUseVia);
 			this.Controls.Add(this.labelGridValue);
 			this.Controls.Add(this.labelGrid);
 			this.Controls.Add(this.checkLayerSOL);
@@ -200,6 +299,15 @@
 		private System.Windows.Forms.CheckBox checkLayerSOL;
 		private System.Windows.Forms.Label labelGrid;
 		private System.Windows.Forms.Label labelGridValue;
+		private System.Windows.Forms.CheckBox checkUseVia;
+		private System.Windows.Forms.Label labelViaDrill;
+		private System.Windows.Forms.TextBox textViaDrill;
+		private System.Windows.Forms.Label labelViaDrillUnit;
+		private System.Windows.Forms.Label labelRangeViaDrill;
+		private System.Windows.Forms.Label labelViaPad;
+		private System.Windows.Forms.TextBox textViaPad;
+		private System.Windows.Forms.Label labelViaPadUnit;
+		private System.Windows.Forms.Label labelRangeViaPad;
 		private System.Windows.Forms.Button IDOK;
 		private System.Windows.Forms.Button IDCANCEL;
 	}

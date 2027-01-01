@@ -1390,5 +1390,41 @@ namespace mbe.Properties {
                 this["AutoRouteLayerMask"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool AutoRouteUseVia {
+            get {
+                return ((bool)(this["AutoRouteUseVia"]));
+            }
+            set {
+                this["AutoRouteUseVia"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("6000")]
+        public int AutoRouteViaDrill {
+            get {
+                return ((int)(this["AutoRouteViaDrill"]));
+            }
+            set {
+                this["AutoRouteViaDrill"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("12000")]
+        public int AutoRouteViaPad {
+            get {
+                return ((int)(this["AutoRouteViaPad"]));
+            }
+            set {
+                this["AutoRouteViaPad"] = value;
+            }
+        }
     }
 }

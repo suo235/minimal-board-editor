@@ -344,5 +344,14 @@
     <Setting Name="AutoRouteLayerMask" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">3</Value>
     </Setting>
+    <Setting Name="AutoRouteUseVia" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="AutoRouteViaDrill" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">6000</Value>
+    </Setting>
+    <Setting Name="AutoRouteViaPad" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">12000</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

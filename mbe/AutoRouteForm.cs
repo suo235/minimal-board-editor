@@ -61,6 +61,8 @@ namespace mbe
 			colorTextBack = textClearance.BackColor;
 			colorCheckBack = checkLayerCMP.BackColor;
 			labelRangeClearance.Text = String.Format("({0:##0.0###} - {1:##0.0###}mm)", MbeGapChk.MIN_GAP / 10000.0, MbeGapChk.MAX_GAP / 10000.0);
+			labelRangeViaDrill.Text = String.Format("({0:##0.0###} - {1:##0.0###}mm)", MbeObjPTH.MIN_DIA / 10000.0, MbeObjPTH.MAX_DIA / 10000.0);
+			labelRangeViaPad.Text = String.Format("({0:##0.0###} - {1:##0.0###}mm)", MbeObjPTH.MIN_PAD_SIZE / 10000.0, MbeObjPin.MAX_PAD_SIZE / 10000.0);
 			labelGridValue.Text = String.Format("{0:##0.0###} x {1:##0.0###}mm", gridPitchX / 10000.0, gridPitchY / 10000.0);
 			SetValueToCtrl();
 		}
@@ -74,6 +76,19 @@ namespace mbe
 			checkAllow45.Checked = param.Allow45;
 			checkLayerCMP.Checked = ((param.LayerMask & AutoRouteParam.LAYER_BIT_CMP) != 0);
 			checkLayerSOL.Checked = ((param.LayerMask & AutoRouteParam.LAYER_BIT_SOL) != 0);
+			checkUseVia.Checked = param.UseVia;
+			textViaDrill.Text = String.Format("{0:##0.0###}", param.ViaDrill / 10000.0);
+			textViaPad.Text = String.Format("{0:##0.0###}", param.ViaPad / 10000.0);
+			UpdateViaCtrlEnabled();
+		}
+
+		/// <summary>
+		/// ビアの入力欄の有効・無効を更新する
+		/// </summary>
+		private void UpdateViaCtrlEnabled()
+		{
+			textViaDrill.Enabled = checkUseVia.Checked;
+			textViaPad.Enabled = checkUseVia.Checked;
 		}
 
 		/// <summary>
@@ -106,6 +121,26 @@ namespace mbe
 				result = false;
 			} else {
 				param.LayerMask = layerMask;
+			}
+
+			param.UseVia = checkUseVia.Checked;
+			if (param.UseVia) {
+				d = LengthString.ToDouble(textViaDrill.Text, -1);
+				n = (int)Math.Round(d * 10000);
+				param.ViaDrill = n;
+				bool drillOK = (param.ViaDrill == n);
+				if (!drillOK) {
+					textViaDrill.BackColor = MbeColors.ColorInputErr;
+					result = false;
+				}
+
+				d = LengthString.ToDouble(textViaPad.Text, -1);
+				n = (int)Math.Round(d * 10000);
+				param.ViaPad = n;
+				if (param.ViaPad != n || (drillOK && param.ViaPad <= param.ViaDrill)) {
+					textViaPad.BackColor = MbeColors.ColorInputErr;
+					result = false;
+				}
 			}
 
 			return result;
@@ -141,6 +176,27 @@ namespace mbe
 		{
 			checkLayerCMP.BackColor = colorCheckBack;
 			checkLayerSOL.BackColor = colorCheckBack;
+		}
+
+		/// <summary>
+		/// ビアの入力欄を変更したときの処理
+		/// </summary>
+		/// <param name="sender"></param>
+		/// <param name="e"></param>
+		private void OnTextViaChanged(object sender, EventArgs e)
+		{
+			textViaDrill.BackColor = colorTextBack;
+			textViaPad.BackColor = colorTextBack;
+		}
+
+		/// <summary>
+		/// ビアのチェックボックスを変更したときの処理
+		/// </summary>
+		/// <param name="sender"></param>
+		/// <param name="e"></param>
+		private void OnCheckUseViaChanged(object sender, EventArgs e)
+		{
+			UpdateViaCtrlEnabled();
 		}
 
 		private AutoRouteParam param;

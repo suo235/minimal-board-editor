@@ -3040,6 +3040,9 @@ namespace mbe
 			param.Clearance = Properties.Settings.Default.AutoRouteClearance;
 			param.Allow45 = Properties.Settings.Default.AutoRouteAllow45;
 			param.LayerMask = Properties.Settings.Default.AutoRouteLayerMask;
+			param.UseVia = Properties.Settings.Default.AutoRouteUseVia;
+			param.ViaDrill = Properties.Settings.Default.AutoRouteViaDrill;
+			param.ViaPad = Properties.Settings.Default.AutoRouteViaPad;
 			if (param.LayerMask == 0) {
 				param.LayerMask = AutoRouteParam.LAYER_BIT_CMP | AutoRouteParam.LAYER_BIT_SOL;
 			}
@@ -3056,6 +3059,9 @@ namespace mbe
 			Properties.Settings.Default.AutoRouteClearance = param.Clearance;
 			Properties.Settings.Default.AutoRouteAllow45 = param.Allow45;
 			Properties.Settings.Default.AutoRouteLayerMask = param.LayerMask;
+			Properties.Settings.Default.AutoRouteUseVia = param.UseVia;
+			Properties.Settings.Default.AutoRouteViaDrill = param.ViaDrill;
+			Properties.Settings.Default.AutoRouteViaPad = param.ViaPad;
 			Properties.Settings.Default.Save();
 
 			AutoRouteJob job = new AutoRouteJob(param, gridOrigin, currentGridInfo.Horizontal, currentGridInfo.Vertical);
@@ -3072,7 +3078,7 @@ namespace mbe
 			} else if (job.RoutedNetCount + job.FailedNetCount == 0) {
 				msg = "There are no lines to route.";
 			} else {
-				msg = String.Format("{0} nets routed, {1} nets not routed.", job.RoutedNetCount, job.FailedNetCount);
+				msg = String.Format("{0} nets routed, {1} nets not routed, {2} vias added.", job.RoutedNetCount, job.FailedNetCount, job.ViaCount);
 				if (changed) {
 					MbeDrcParam drcParam = new MbeDrcParam();
 					drcParam.patternGap = Properties.Settings.Default.DrcPatternGap;
