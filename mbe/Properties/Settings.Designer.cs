@@ -1426,5 +1426,17 @@ namespace mbe.Properties {
                 this["AutoRouteViaPad"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool AutoRouteKeepConnections {
+            get {
+                return ((bool)(this["AutoRouteKeepConnections"]));
+            }
+            set {
+                this["AutoRouteKeepConnections"] = value;
+            }
+        }
     }
 }

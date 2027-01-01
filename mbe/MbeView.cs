@@ -3043,6 +3043,7 @@ namespace mbe
 			param.UseVia = Properties.Settings.Default.AutoRouteUseVia;
 			param.ViaDrill = Properties.Settings.Default.AutoRouteViaDrill;
 			param.ViaPad = Properties.Settings.Default.AutoRouteViaPad;
+			param.KeepConnections = Properties.Settings.Default.AutoRouteKeepConnections;
 			if (param.LayerMask == 0) {
 				param.LayerMask = AutoRouteParam.LAYER_BIT_CMP | AutoRouteParam.LAYER_BIT_SOL;
 			}
@@ -3062,6 +3063,7 @@ namespace mbe
 			Properties.Settings.Default.AutoRouteUseVia = param.UseVia;
 			Properties.Settings.Default.AutoRouteViaDrill = param.ViaDrill;
 			Properties.Settings.Default.AutoRouteViaPad = param.ViaPad;
+			Properties.Settings.Default.AutoRouteKeepConnections = param.KeepConnections;
 			Properties.Settings.Default.Save();
 
 			AutoRouteJob job = new AutoRouteJob(param, gridOrigin, currentGridInfo.Horizontal, currentGridInfo.Vertical);

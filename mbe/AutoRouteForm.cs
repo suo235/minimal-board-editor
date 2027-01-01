@@ -74,6 +74,7 @@ namespace mbe
 		{
 			textClearance.Text = String.Format("{0:##0.0###}", param.Clearance / 10000.0);
 			checkAllow45.Checked = param.Allow45;
+			checkKeepConnections.Checked = param.KeepConnections;
 			checkLayerCMP.Checked = ((param.LayerMask & AutoRouteParam.LAYER_BIT_CMP) != 0);
 			checkLayerSOL.Checked = ((param.LayerMask & AutoRouteParam.LAYER_BIT_SOL) != 0);
 			checkUseVia.Checked = param.UseVia;
@@ -111,6 +112,7 @@ namespace mbe
 			}
 
 			param.Allow45 = checkAllow45.Checked;
+			param.KeepConnections = checkKeepConnections.Checked;
 
 			int layerMask = 0;
 			if (checkLayerCMP.Checked) layerMask |= AutoRouteParam.LAYER_BIT_CMP;

@@ -353,5 +353,8 @@
     <Setting Name="AutoRouteViaPad" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">12000</Value>
     </Setting>
+    <Setting Name="AutoRouteKeepConnections" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
   </Settings>
 </SettingsFile>
