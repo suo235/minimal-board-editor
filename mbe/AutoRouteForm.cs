@@ -78,6 +78,7 @@ namespace mbe
 			checkLayerCMP.Checked = ((param.LayerMask & AutoRouteParam.LAYER_BIT_CMP) != 0);
 			checkLayerSOL.Checked = ((param.LayerMask & AutoRouteParam.LAYER_BIT_SOL) != 0);
 			checkUseVia.Checked = param.UseVia;
+			checkNoResistMask.Checked = param.NoResistMask;
 			textViaDrill.Text = String.Format("{0:##0.0###}", param.ViaDrill / 10000.0);
 			textViaPad.Text = String.Format("{0:##0.0###}", param.ViaPad / 10000.0);
 			UpdateViaCtrlEnabled();
@@ -90,6 +91,7 @@ namespace mbe
 		{
 			textViaDrill.Enabled = checkUseVia.Checked;
 			textViaPad.Enabled = checkUseVia.Checked;
+			checkNoResistMask.Enabled = checkUseVia.Checked;
 		}
 
 		/// <summary>
@@ -126,6 +128,7 @@ namespace mbe
 			}
 
 			param.UseVia = checkUseVia.Checked;
+			param.NoResistMask = checkNoResistMask.Checked;
 			if (param.UseVia) {
 				d = LengthString.ToDouble(textViaDrill.Text, -1);
 				n = (int)Math.Round(d * 10000);

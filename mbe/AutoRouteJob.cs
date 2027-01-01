@@ -261,6 +261,7 @@ namespace mbe
 					MbeObjPTH via = new MbeObjPTH();
 					via.Diameter = param.ViaDrill;
 					via.PadSize = new Size(param.ViaPad, param.ViaPad);
+					via.No_ResistMask = param.NoResistMask;
 					via.Shape = MbeObjPin.PadShape.Obround;
 					via.SetPos(pt, 0);
 					addList.Add(via);

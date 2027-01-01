@@ -347,6 +347,9 @@
     <Setting Name="AutoRouteUseVia" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
+    <Setting Name="AutoRouteNoResistMask" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
     <Setting Name="AutoRouteViaDrill" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">6000</Value>
     </Setting>

@@ -3041,6 +3041,7 @@ namespace mbe
 			param.Allow45 = Properties.Settings.Default.AutoRouteAllow45;
 			param.LayerMask = Properties.Settings.Default.AutoRouteLayerMask;
 			param.UseVia = Properties.Settings.Default.AutoRouteUseVia;
+			param.NoResistMask = Properties.Settings.Default.AutoRouteNoResistMask;
 			param.ViaDrill = Properties.Settings.Default.AutoRouteViaDrill;
 			param.ViaPad = Properties.Settings.Default.AutoRouteViaPad;
 			param.KeepConnections = Properties.Settings.Default.AutoRouteKeepConnections;
@@ -3061,6 +3062,7 @@ namespace mbe
 			Properties.Settings.Default.AutoRouteAllow45 = param.Allow45;
 			Properties.Settings.Default.AutoRouteLayerMask = param.LayerMask;
 			Properties.Settings.Default.AutoRouteUseVia = param.UseVia;
+			Properties.Settings.Default.AutoRouteNoResistMask = param.NoResistMask;
 			Properties.Settings.Default.AutoRouteViaDrill = param.ViaDrill;
 			Properties.Settings.Default.AutoRouteViaPad = param.ViaPad;
 			Properties.Settings.Default.AutoRouteKeepConnections = param.KeepConnections;

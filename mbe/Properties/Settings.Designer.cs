@@ -1402,6 +1402,18 @@ namespace mbe.Properties {
                 this["AutoRouteUseVia"] = value;
             }
         }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool AutoRouteNoResistMask {
+            get {
+                return ((bool)(this["AutoRouteNoResistMask"]));
+            }
+            set {
+                this["AutoRouteNoResistMask"] = value;
+            }
+        }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

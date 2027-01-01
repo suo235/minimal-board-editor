@@ -39,6 +39,7 @@
 			this.labelGrid = new System.Windows.Forms.Label();
 			this.labelGridValue = new System.Windows.Forms.Label();
 			this.checkUseVia = new System.Windows.Forms.CheckBox();
+			this.checkNoResistMask = new System.Windows.Forms.CheckBox();
 			this.labelViaDrill = new System.Windows.Forms.Label();
 			this.textViaDrill = new System.Windows.Forms.TextBox();
 			this.labelViaDrillUnit = new System.Windows.Forms.Label();
@@ -165,6 +166,16 @@
 			this.checkUseVia.Text = "Add vias";
 			this.checkUseVia.UseVisualStyleBackColor = true;
 			this.checkUseVia.CheckedChanged += new System.EventHandler(this.OnCheckUseViaChanged);
+			//
+			// checkNoResistMask
+			//
+			this.checkNoResistMask.AutoSize = true;
+			this.checkNoResistMask.Location = new System.Drawing.Point(88, 140);
+			this.checkNoResistMask.Name = "checkNoResistMask";
+			this.checkNoResistMask.Size = new System.Drawing.Size(106, 16);
+			this.checkNoResistMask.TabIndex = 14;
+			this.checkNoResistMask.Text = "No Resist mask";
+			this.checkNoResistMask.UseVisualStyleBackColor = true;
 			// 
 			// labelViaDrill
 			// 
@@ -172,7 +183,7 @@
 			this.labelViaDrill.Location = new System.Drawing.Point(24, 168);
 			this.labelViaDrill.Name = "labelViaDrill";
 			this.labelViaDrill.Size = new System.Drawing.Size(28, 12);
-			this.labelViaDrill.TabIndex = 14;
+			this.labelViaDrill.TabIndex = 15;
 			this.labelViaDrill.Text = "Drill";
 			// 
 			// textViaDrill
@@ -180,7 +191,7 @@
 			this.textViaDrill.Location = new System.Drawing.Point(88, 160);
 			this.textViaDrill.Name = "textViaDrill";
 			this.textViaDrill.Size = new System.Drawing.Size(64, 19);
-			this.textViaDrill.TabIndex = 15;
+			this.textViaDrill.TabIndex = 16;
 			this.textViaDrill.TextChanged += new System.EventHandler(this.OnTextViaChanged);
 			// 
 			// labelViaDrillUnit
@@ -189,7 +200,7 @@
 			this.labelViaDrillUnit.Location = new System.Drawing.Point(152, 168);
 			this.labelViaDrillUnit.Name = "labelViaDrillUnit";
 			this.labelViaDrillUnit.Size = new System.Drawing.Size(23, 12);
-			this.labelViaDrillUnit.TabIndex = 16;
+			this.labelViaDrillUnit.TabIndex = 17;
 			this.labelViaDrillUnit.Text = "mm";
 			// 
 			// labelRangeViaDrill
@@ -198,7 +209,7 @@
 			this.labelRangeViaDrill.Location = new System.Drawing.Point(184, 168);
 			this.labelRangeViaDrill.Name = "labelRangeViaDrill";
 			this.labelRangeViaDrill.Size = new System.Drawing.Size(80, 12);
-			this.labelRangeViaDrill.TabIndex = 17;
+			this.labelRangeViaDrill.TabIndex = 18;
 			this.labelRangeViaDrill.Text = "rangeViaDrill";
 			// 
 			// labelViaPad
@@ -207,7 +218,7 @@
 			this.labelViaPad.Location = new System.Drawing.Point(24, 192);
 			this.labelViaPad.Name = "labelViaPad";
 			this.labelViaPad.Size = new System.Drawing.Size(24, 12);
-			this.labelViaPad.TabIndex = 18;
+			this.labelViaPad.TabIndex = 19;
 			this.labelViaPad.Text = "Pad";
 			// 
 			// textViaPad
@@ -215,7 +226,7 @@
 			this.textViaPad.Location = new System.Drawing.Point(88, 184);
 			this.textViaPad.Name = "textViaPad";
 			this.textViaPad.Size = new System.Drawing.Size(64, 19);
-			this.textViaPad.TabIndex = 19;
+			this.textViaPad.TabIndex = 20;
 			this.textViaPad.TextChanged += new System.EventHandler(this.OnTextViaChanged);
 			// 
 			// labelViaPadUnit
@@ -224,7 +235,7 @@
 			this.labelViaPadUnit.Location = new System.Drawing.Point(152, 192);
 			this.labelViaPadUnit.Name = "labelViaPadUnit";
 			this.labelViaPadUnit.Size = new System.Drawing.Size(23, 12);
-			this.labelViaPadUnit.TabIndex = 20;
+			this.labelViaPadUnit.TabIndex = 21;
 			this.labelViaPadUnit.Text = "mm";
 			// 
 			// labelRangeViaPad
@@ -233,7 +244,7 @@
 			this.labelRangeViaPad.Location = new System.Drawing.Point(184, 192);
 			this.labelRangeViaPad.Name = "labelRangeViaPad";
 			this.labelRangeViaPad.Size = new System.Drawing.Size(76, 12);
-			this.labelRangeViaPad.TabIndex = 21;
+			this.labelRangeViaPad.TabIndex = 22;
 			this.labelRangeViaPad.Text = "rangeViaPad";
 			// 
 			// IDOK
@@ -271,6 +282,7 @@
 			this.Controls.Add(this.labelViaDrillUnit);
 			this.Controls.Add(this.textViaDrill);
 			this.Controls.Add(this.labelViaDrill);
+			this.Controls.Add(this.checkNoResistMask);
 			this.Controls.Add(this.checkUseVia);
 			this.Controls.Add(this.labelGridValue);
 			this.Controls.Add(this.labelGrid);
@@ -313,6 +325,7 @@
 		private System.Windows.Forms.Label labelGrid;
 		private System.Windows.Forms.Label labelGridValue;
 		private System.Windows.Forms.CheckBox checkUseVia;
+		private System.Windows.Forms.CheckBox checkNoResistMask;
 		private System.Windows.Forms.Label labelViaDrill;
 		private System.Windows.Forms.TextBox textViaDrill;
 		private System.Windows.Forms.Label labelViaDrillUnit;

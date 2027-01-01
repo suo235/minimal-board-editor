@@ -38,6 +38,7 @@ namespace mbe
 			allow45 = true;
 			layerMask = LAYER_BIT_CMP | LAYER_BIT_SOL;
 			useVia = false;
+			noResistMask = false;
 			viaDrill = DEFAULT_VIA_DRILL;
 			viaPad = DEFAULT_VIA_PAD;
 			keepConnections = true;
@@ -83,6 +84,15 @@ namespace mbe
 		}
 
 		/// <summary>
+		/// 追加するビアのレジストを開けない設定と取得
+		/// </summary>
+		public bool NoResistMask
+		{
+			get { return noResistMask; }
+			set { noResistMask = value; }
+		}
+
+		/// <summary>
 		/// 追加するビアのドリル径の設定と取得
 		/// </summary>
 		public int ViaDrill
@@ -116,6 +126,7 @@ namespace mbe
 		private bool allow45;
 		private int layerMask;
 		private bool useVia;
+		private bool noResistMask;
 		private int viaDrill;
 		private int viaPad;
 		private bool keepConnections;
