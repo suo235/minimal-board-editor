@@ -13,7 +13,7 @@ namespace mbe
 	/// 位置ロックしていない、部品に属さないCMP/SOLの線を仮配線とみなして引き直す。
 	/// 仮配線が結んでいた接続点を保つ設定のときは、その接続点どうしを接続ごとに結ぶ。
 	/// </remarks>
-	public class AutoRouteJob
+	class AutoRouteJob
 	{
 		/// <summary>
 		/// 基板外形がないときに、図面要素の外接矩形の周囲に加える余白

@@ -11,7 +11,7 @@ namespace mbe
 	/// <summary>
 	/// 自動配線の設定ダイアログ
 	/// </summary>
-	public partial class AutoRouteForm : Form
+	partial class AutoRouteForm : Form
 	{
 		/// <summary>
 		/// コンストラクタ

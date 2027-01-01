@@ -8,7 +8,7 @@ namespace mbe
 	/// <summary>
 	/// 自動配線の障害物の種類
 	/// </summary>
-	public enum AutoRouteShapeKind
+	enum AutoRouteShapeKind
 	{
 		Segment,
 		Rect
@@ -17,7 +17,7 @@ namespace mbe
 	/// <summary>
 	/// 自動配線の障害物の由来
 	/// </summary>
-	public enum AutoRouteShapeSource
+	enum AutoRouteShapeSource
 	{
 		Static = 0x01,		//配線対象外の銅箔、穴、基板外形など
 		Routed = 0x02,		//自動配線で引いた配線
@@ -27,7 +27,7 @@ namespace mbe
 	/// <summary>
 	/// 自動配線の障害物の図形
 	/// </summary>
-	public class AutoRouteShape
+	class AutoRouteShape
 	{
 		public AutoRouteShapeKind kind;
 		public Point p0;
@@ -126,7 +126,7 @@ namespace mbe
 	/// <summary>
 	/// 自動配線で使う幾何計算
 	/// </summary>
-	public static class AutoRouteGeom
+	static class AutoRouteGeom
 	{
 		/// <summary>
 		/// 点と線分の距離を返す
@@ -280,7 +280,7 @@ namespace mbe
 	/// <remarks>
 	/// 同じネットの図形を障害物とするかどうかの判定に使う
 	/// </remarks>
-	public class AutoRouteConnectionScope
+	class AutoRouteConnectionScope
 	{
 		public bool[] passableIsland;		//通過してよいネットの島(配線中の接続が結ぶ島)
 		public int connection;				//配線中の接続の番号
@@ -305,7 +305,7 @@ namespace mbe
 	/// <remarks>
 	/// 図形を格子状のバケットに登録して、近くにある図形だけを調べる
 	/// </remarks>
-	public class AutoRouteObstacleMap
+	class AutoRouteObstacleMap
 	{
 		/// <summary>
 		/// コンストラクタ

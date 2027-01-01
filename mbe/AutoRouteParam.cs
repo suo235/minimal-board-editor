@@ -7,7 +7,7 @@ namespace mbe
 	/// <summary>
 	/// 自動配線の設定値
 	/// </summary>
-	public class AutoRouteParam
+	class AutoRouteParam
 	{
 		/// <summary>
 		/// 部品面(CMP)を表す配線層のビット

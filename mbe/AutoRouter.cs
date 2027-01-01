@@ -8,7 +8,7 @@ namespace mbe
 	/// <summary>
 	/// 自動配線の接続点
 	/// </summary>
-	public class AutoRouteTerminal
+	class AutoRouteTerminal
 	{
 		public Point pt;
 		public int layerMask;
@@ -28,7 +28,7 @@ namespace mbe
 	/// <summary>
 	/// 自動配線で引いた線分
 	/// </summary>
-	public class AutoRouteSegment
+	class AutoRouteSegment
 	{
 		public Point p0;
 		public Point p1;
@@ -54,7 +54,7 @@ namespace mbe
 	/// <remarks>
 	/// 仮配線が結んでいた接続点を、ネットの島ごとにまとめたもの
 	/// </remarks>
-	public class AutoRouteConnection
+	class AutoRouteConnection
 	{
 		public List<List<AutoRouteTerminal>> islands;	//島ごとの、仮配線が結んでいた接続点
 		public List<int> islandIndex;					//islandsの各要素に対応するネットの島の番号
@@ -72,7 +72,7 @@ namespace mbe
 	/// <summary>
 	/// 自動配線の対象のネット
 	/// </summary>
-	public class AutoRouteNet
+	class AutoRouteNet
 	{
 		public int id;
 		public int width;
@@ -106,7 +106,7 @@ namespace mbe
 	/// <summary>
 	/// 自動配線の実行結果
 	/// </summary>
-	public enum AutoRouteStatus
+	enum AutoRouteStatus
 	{
 		NoError,
 		GridTooFine,
@@ -122,7 +122,7 @@ namespace mbe
 	/// 配線できなかったネットは、邪魔になっているネットの配線を引き剥がして再配線する。
 	/// ビアを使うときは、格子点にビアを置いて表裏の層を切り替える。
 	/// </remarks>
-	public class AutoRouter
+	class AutoRouter
 	{
 		/// <summary>
 		/// 配線層ごとのグリッドの格子点の上限
@@ -1025,7 +1025,7 @@ namespace mbe
 	/// <summary>
 	/// 自動配線の探索で使う優先度付きキュー(二分ヒープ)
 	/// </summary>
-	public class AutoRouteHeap
+	class AutoRouteHeap
 	{
 		/// <summary>
 		/// コンストラクタ
