@@ -37,6 +37,8 @@ namespace mbe
 		public int layerMask;
 		public int net;
 		public AutoRouteShapeSource source;
+		public int island;		//配線対象外の銅箔の島の番号。島に属さないときは-1
+		public int connection;	//自動配線で引いた配線の接続の番号。接続ごとに配線しないときは-1
 		public bool alive;
 		public int queryStamp;
 		public int left;
@@ -67,6 +69,8 @@ namespace mbe
 			shape.layerMask = layerMask;
 			shape.net = net;
 			shape.source = source;
+			shape.island = -1;
+			shape.connection = -1;
 			shape.alive = true;
 			int half = (width + 1) / 2;
 			shape.left = Math.Min(p0.X, p1.X) - half;
@@ -92,6 +96,8 @@ namespace mbe
 			shape.layerMask = layerMask;
 			shape.net = net;
 			shape.source = source;
+			shape.island = -1;
+			shape.connection = -1;
 			shape.alive = true;
 			shape.left = rc.L;
 			shape.right = rc.R;
@@ -269,6 +275,31 @@ namespace mbe
 	}
 
 	/// <summary>
+	/// 接続ごとに配線するときの、配線中の接続の情報
+	/// </summary>
+	/// <remarks>
+	/// 同じネットの図形を障害物とするかどうかの判定に使う
+	/// </remarks>
+	public class AutoRouteConnectionScope
+	{
+		public bool[] passableIsland;		//通過してよいネットの島(配線中の接続が結ぶ島)
+		public int connection;				//配線中の接続の番号
+		public List<Point> terminalPoints;	//配線中の接続の接続点
+
+		/// <summary>
+		/// コンストラクタ
+		/// </summary>
+		/// <param name="islandCount">ネットの島の数</param>
+		/// <param name="connection">配線中の接続の番号</param>
+		public AutoRouteConnectionScope(int islandCount, int connection)
+		{
+			passableIsland = new bool[islandCount];
+			this.connection = connection;
+			terminalPoints = new List<Point>();
+		}
+	}
+
+	/// <summary>
 	/// 自動配線の障害物の管理
 	/// </summary>
 	/// <remarks>
@@ -344,10 +375,12 @@ namespace mbe
 		/// <param name="clearance">確保する間隔</param>
 		/// <param name="sourceMask">調べる図形の由来(AutoRouteShapeSourceの組み合わせ)</param>
 		/// <param name="blockOwnStatic">同じネットの配線対象外の図形も障害物とするときtrue</param>
+		/// <param name="scope">接続ごとに配線するときの、配線中の接続の情報。ネット全体を配線するときはnull</param>
 		/// <returns>間隔が確保されるときtrueを返す</returns>
-		public bool IsClear(Point a, Point b, int w, int layerMask, int net, int clearance, int sourceMask, bool blockOwnStatic)
+		public bool IsClear(Point a, Point b, int w, int layerMask, int net, int clearance, int sourceMask, bool blockOwnStatic,
+							AutoRouteConnectionScope scope)
 		{
-			return Scan(a, b, w, layerMask, net, clearance, sourceMask, blockOwnStatic, null);
+			return Scan(a, b, w, layerMask, net, clearance, sourceMask, blockOwnStatic, scope, null);
 		}
 
 		/// <summary>
@@ -363,7 +396,7 @@ namespace mbe
 		/// <param name="conflictNets">ネット番号を追加する集合</param>
 		public void CollectConflicts(Point a, Point b, int w, int layerMask, int net, int clearance, int sourceMask, HashSet<int> conflictNets)
 		{
-			Scan(a, b, w, layerMask, net, clearance, sourceMask, false, conflictNets);
+			Scan(a, b, w, layerMask, net, clearance, sourceMask, false, null, conflictNets);
 		}
 
 		/// <summary>
@@ -377,9 +410,11 @@ namespace mbe
 		/// <param name="clearance">確保する間隔</param>
 		/// <param name="sourceMask">調べる図形の由来</param>
 		/// <param name="blockOwnStatic">同じネットの配線対象外の図形も障害物とするときtrue</param>
+		/// <param name="scope">接続ごとに配線するときの、配線中の接続の情報。ネット全体を配線するときはnull</param>
 		/// <param name="conflictNets">nullでないときは、間隔が確保されない図形のネット番号をすべて集める</param>
 		/// <returns>間隔が確保されない図形がないときtrueを返す</returns>
-		private bool Scan(Point a, Point b, int w, int layerMask, int net, int clearance, int sourceMask, bool blockOwnStatic, HashSet<int> conflictNets)
+		private bool Scan(Point a, Point b, int w, int layerMask, int net, int clearance, int sourceMask, bool blockOwnStatic,
+						  AutoRouteConnectionScope scope, HashSet<int> conflictNets)
 		{
 			stamp++;
 			int reach = w / 2 + clearance + 2;
@@ -398,9 +433,10 @@ namespace mbe
 						if (shape.queryStamp == stamp) continue;
 						shape.queryStamp = stamp;
 						if ((shape.layerMask & layerMask) == 0) continue;
-						if (((int)shape.source & sourceMask) == 0) continue;
 						if (net >= 0 && shape.net == net) {
-							if (!(blockOwnStatic && shape.source == AutoRouteShapeSource.Static)) continue;
+							if (!IsOwnNetObstacle(shape, a, b, sourceMask, blockOwnStatic, scope)) continue;
+						} else if (((int)shape.source & sourceMask) == 0) {
+							continue;
 						}
 						if (shape.right < l || shape.left > r || shape.top < bm || shape.bottom > t) continue;
 						//DRCでの丸めの影響を避けるため、1単位の余裕を持たせる
@@ -413,6 +449,53 @@ namespace mbe
 				}
 			}
 			return clear;
+		}
+
+		/// <summary>
+		/// 配線するネットと同じネットの図形を障害物とするかどうかを返す
+		/// </summary>
+		/// <param name="shape">同じネットの図形</param>
+		/// <param name="a">線分の端点</param>
+		/// <param name="b">線分の端点</param>
+		/// <param name="sourceMask">調べる図形の由来</param>
+		/// <param name="blockOwnStatic">同じネットの配線対象外の図形も障害物とするときtrue</param>
+		/// <param name="scope">接続ごとに配線するときの、配線中の接続の情報。ネット全体を配線するときはnull</param>
+		/// <returns>障害物とするときtrueを返す</returns>
+		/// <remarks>
+		/// 接続ごとに配線するときは、配線中の接続が結ぶ島以外の銅箔と、ほかの接続の配線を障害物とする。
+		/// ほかの接続の配線のうち、配線中の接続と同じ接続点で終わるものは、その接続点で終わる線分とは干渉しないものとする
+		/// </remarks>
+		private static bool IsOwnNetObstacle(AutoRouteShape shape, Point a, Point b, int sourceMask, bool blockOwnStatic,
+											 AutoRouteConnectionScope scope)
+		{
+			switch (shape.source) {
+				case AutoRouteShapeSource.Static:
+					if ((sourceMask & (int)AutoRouteShapeSource.Static) == 0) return false;
+					if (blockOwnStatic) return true;
+					if (scope == null || shape.island < 0 || shape.island >= scope.passableIsland.Length) return false;
+					return !scope.passableIsland[shape.island];
+				case AutoRouteShapeSource.Routed:
+					//引き剥がしのために他のネットの配線を無視するときも、同じネットのほかの接続の配線は避ける
+					if (scope == null || shape.connection == scope.connection) return false;
+					return !SharesTerminal(shape, a, b, scope.terminalPoints);
+			}
+			return false;
+		}
+
+		/// <summary>
+		/// 図形と線分が配線中の接続の接続点を端点として共有しているかどうかを返す
+		/// </summary>
+		/// <param name="shape">図形</param>
+		/// <param name="a">線分の端点</param>
+		/// <param name="b">線分の端点</param>
+		/// <param name="terminalPoints">配線中の接続の接続点</param>
+		/// <returns>図形の端点と線分の端点が一致し、その点が接続点のときtrueを返す</returns>
+		private static bool SharesTerminal(AutoRouteShape shape, Point a, Point b, List<Point> terminalPoints)
+		{
+			if (shape.kind != AutoRouteShapeKind.Segment) return false;
+			if ((a == shape.p0 || a == shape.p1) && terminalPoints.Contains(a)) return true;
+			if ((b == shape.p0 || b == shape.p1) && terminalPoints.Contains(b)) return true;
+			return false;
 		}
 
 		/// <summary>

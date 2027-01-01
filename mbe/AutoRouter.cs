@@ -49,6 +49,27 @@ namespace mbe
 	}
 
 	/// <summary>
+	/// 自動配線の接続
+	/// </summary>
+	/// <remarks>
+	/// 仮配線が結んでいた接続点を、ネットの島ごとにまとめたもの
+	/// </remarks>
+	public class AutoRouteConnection
+	{
+		public List<List<AutoRouteTerminal>> islands;	//島ごとの、仮配線が結んでいた接続点
+		public List<int> islandIndex;					//islandsの各要素に対応するネットの島の番号
+
+		/// <summary>
+		/// コンストラクタ
+		/// </summary>
+		public AutoRouteConnection()
+		{
+			islands = new List<List<AutoRouteTerminal>>();
+			islandIndex = new List<int>();
+		}
+	}
+
+	/// <summary>
 	/// 自動配線の対象のネット
 	/// </summary>
 	public class AutoRouteNet
@@ -56,6 +77,7 @@ namespace mbe
 		public int id;
 		public int width;
 		public List<List<AutoRouteTerminal>> islands;
+		public List<AutoRouteConnection> connections;	//空のときはネット全体を配線する
 		public List<AutoRouteShape> originalShapes;
 		public bool routed;
 		public List<AutoRouteSegment> segments;
@@ -72,6 +94,7 @@ namespace mbe
 			this.id = id;
 			this.width = width;
 			islands = new List<List<AutoRouteTerminal>>();
+			connections = new List<AutoRouteConnection>();
 			originalShapes = new List<AutoRouteShape>();
 			routed = false;
 			segments = new List<AutoRouteSegment>();
@@ -95,6 +118,7 @@ namespace mbe
 	/// </summary>
 	/// <remarks>
 	/// ネットごとに、固定の銅箔のかたまり(島)どうしを1つずつ配線でつなぐ。
+	/// ネットに接続が指定されているときは、接続ごとに、仮配線が結んでいた接続点どうしをつなぐ。
 	/// 配線できなかったネットは、邪魔になっているネットの配線を引き剥がして再配線する。
 	/// ビアを使うときは、格子点にビアを置いて表裏の層を切り替える。
 	/// </remarks>
@@ -334,7 +358,7 @@ namespace mbe
 					bool conflict = false;
 					foreach (AutoRouteShape shape in net.routedShapes) {
 						if (!obstacles.IsClear(shape.p0, shape.p1, shape.width, shape.layerMask, net.id, clearance,
-											   (int)AutoRouteShapeSource.Restored, false)) {
+											   (int)AutoRouteShapeSource.Restored, false, null)) {
 							conflict = true;
 							break;
 						}
@@ -403,29 +427,86 @@ namespace mbe
 		/// </summary>
 		/// <param name="net">配線するネット</param>
 		/// <param name="sourceMask">障害物とする図形の由来</param>
-		/// <returns>すべての島をつなげたときtrueを返す</returns>
+		/// <returns>すべての島(接続ごとに配線するときはすべての接続)をつなげたときtrueを返す</returns>
 		/// <remarks>
 		/// 配線できなかったときは、途中まで引いた配線を取り除く
 		/// </remarks>
 		private bool RouteNet(AutoRouteNet net, int sourceMask)
 		{
 			RipUp(net);
-			int islandCount = net.islands.Count;
-			bool[] connected = new bool[islandCount];
+			if (net.connections.Count == 0) {
+				currentScope = null;
+				if (!RouteIslands(net, net.islands, -1, sourceMask)) {
+					RipUp(net);
+					return false;
+				}
+				net.segments = SplitAtJunctions(net.segments, net.vias, net.islands);
+				return true;
+			}
+
+			List<AutoRouteSegment> result = new List<AutoRouteSegment>();
+			for (int i = 0; i < net.connections.Count; i++) {
+				AutoRouteConnection conn = net.connections[i];
+				currentScope = CreateScope(net, conn, i);
+				int segmentStart = net.segments.Count;
+				int viaStart = net.vias.Count;
+				bool routed = RouteIslands(net, conn.islands, i, sourceMask);
+				currentScope = null;
+				if (!routed) {
+					RipUp(net);
+					return false;
+				}
+				//接続ごとに分割し、ほかの接続の配線との交点では接続しない
+				result.AddRange(SplitAtJunctions(net.segments.GetRange(segmentStart, net.segments.Count - segmentStart),
+												 net.vias.GetRange(viaStart, net.vias.Count - viaStart), conn.islands));
+			}
+			net.segments = result;
+			return true;
+		}
+
+		/// <summary>
+		/// 配線中の接続の情報を返す
+		/// </summary>
+		/// <param name="net">配線するネット</param>
+		/// <param name="conn">配線する接続</param>
+		/// <param name="connection">接続の番号</param>
+		/// <returns>接続が結ぶ島と接続点を設定した情報を返す</returns>
+		private static AutoRouteConnectionScope CreateScope(AutoRouteNet net, AutoRouteConnection conn, int connection)
+		{
+			AutoRouteConnectionScope scope = new AutoRouteConnectionScope(net.islands.Count, connection);
+			foreach (int index in conn.islandIndex) {
+				scope.passableIsland[index] = true;
+			}
+			foreach (List<AutoRouteTerminal> island in conn.islands) {
+				foreach (AutoRouteTerminal term in island) {
+					scope.terminalPoints.Add(term.pt);
+				}
+			}
+			return scope;
+		}
+
+		/// <summary>
+		/// 島どうしを1つずつ配線でつなぐ
+		/// </summary>
+		/// <param name="net">配線するネット</param>
+		/// <param name="islands">島ごとの接続点</param>
+		/// <param name="connection">配線する接続の番号。接続ごとに配線しないときは-1</param>
+		/// <param name="sourceMask">障害物とする図形の由来</param>
+		/// <returns>すべての島をつなげたときtrueを返す</returns>
+		private bool RouteIslands(AutoRouteNet net, List<List<AutoRouteTerminal>> islands, int connection, int sourceMask)
+		{
+			int islandCount = islands.Count;
 			if (islandCount == 0) return true;
+			bool[] connected = new bool[islandCount];
 			connected[0] = true;
 			HashSet<int> treeNodes = new HashSet<int>();
 			for (int count = 1; count < islandCount; count++) {
 				List<PathVertex> path;
 				int island;
-				if (!SearchConnection(net, connected, treeNodes, sourceMask, out path, out island)) {
-					RipUp(net);
-					return false;
-				}
-				CommitPath(net, path, treeNodes);
+				if (!SearchConnection(net, islands, connected, treeNodes, sourceMask, out path, out island)) return false;
+				CommitPath(net, path, treeNodes, connection);
 				connected[island] = true;
 			}
-			net.segments = SplitAtJunctions(net);
 			return true;
 		}
 
@@ -476,14 +557,15 @@ namespace mbe
 		/// つながっている島から、つながっていない島のいずれかまでの経路の探索
 		/// </summary>
 		/// <param name="net">配線するネット</param>
+		/// <param name="islands">島ごとの接続点</param>
 		/// <param name="connected">島ごとの接続状態</param>
 		/// <param name="treeNodes">このネットの配線が通る格子点</param>
 		/// <param name="sourceMask">障害物とする図形の由来</param>
 		/// <param name="path">見つけた経路</param>
 		/// <param name="island">経路の終点の島の番号</param>
 		/// <returns>経路が見つかったときtrueを返す</returns>
-		private bool SearchConnection(AutoRouteNet net, bool[] connected, HashSet<int> treeNodes, int sourceMask,
-									  out List<PathVertex> path, out int island)
+		private bool SearchConnection(AutoRouteNet net, List<List<AutoRouteTerminal>> islands, bool[] connected, HashSet<int> treeNodes,
+									  int sourceMask, out List<PathVertex> path, out int island)
 		{
 			path = null;
 			island = -1;
@@ -496,9 +578,9 @@ namespace mbe
 			currentNet = net;
 			currentSourceMask = sourceMask;
 
-			for (int i = 0; i < net.islands.Count; i++) {
+			for (int i = 0; i < islands.Count; i++) {
 				if (connected[i]) continue;
-				foreach (AutoRouteTerminal term in net.islands[i]) {
+				foreach (AutoRouteTerminal term in islands[i]) {
 					targetPoints.Add(term.pt);
 					ForEachEntry(term, delegate(int nodeLayer, double cost, bool escape) {
 						TargetInfo info;
@@ -516,9 +598,9 @@ namespace mbe
 			foreach (int nodeLayer in treeNodes) {
 				PushSource(nodeLayer, 0, false, new Point());
 			}
-			for (int i = 0; i < net.islands.Count; i++) {
+			for (int i = 0; i < islands.Count; i++) {
 				if (!connected[i]) continue;
-				foreach (AutoRouteTerminal term in net.islands[i]) {
+				foreach (AutoRouteTerminal term in islands[i]) {
 					Point termPt = term.pt;
 					ForEachEntry(term, delegate(int nodeLayer, double cost, bool escape) {
 						PushSource(nodeLayer, cost, escape, termPt);
@@ -616,7 +698,7 @@ namespace mbe
 						if (ix < 0 || ix >= nx) continue;
 						int node = (int)iy * nx + (int)ix;
 						Point nodePt = NodePoint(node);
-						if (!obstacles.IsClear(term.pt, nodePt, currentNet.width, bit, currentNet.id, clearance, currentSourceMask, false)) continue;
+						if (!obstacles.IsClear(term.pt, nodePt, currentNet.width, bit, currentNet.id, clearance, currentSourceMask, false, currentScope)) continue;
 						handler(node * LAYER_COUNT + layer, AutoRouteGeom.Dist(term.pt, nodePt), true);
 					}
 				}
@@ -699,7 +781,7 @@ namespace mbe
 				int layer = nodeLayer % LAYER_COUNT;
 				Point a = NodePoint(node);
 				Point b = new Point(a.X + dirX[dir] * pitchX, a.Y + dirY[dir] * pitchY);
-				bool clear = obstacles.IsClear(a, b, currentNet.width, 1 << layer, currentNet.id, clearance, currentSourceMask, false);
+				bool clear = obstacles.IsClear(a, b, currentNet.width, 1 << layer, currentNet.id, clearance, currentSourceMask, false, currentScope);
 				value = (byte)(clear ? 1 : 2);
 				edgeValue[nodeLayer * 8 + dir] = value;
 			}
@@ -719,7 +801,7 @@ namespace mbe
 			if (viaStamp[node] != searchStamp) {
 				viaStamp[node] = searchStamp;
 				Point pt = NodePoint(node);
-				bool clear = obstacles.IsClear(pt, pt, viaPad, (1 << LAYER_COUNT) - 1, currentNet.id, clearance, currentSourceMask, true);
+				bool clear = obstacles.IsClear(pt, pt, viaPad, (1 << LAYER_COUNT) - 1, currentNet.id, clearance, currentSourceMask, true, currentScope);
 				viaValue[node] = (byte)(clear ? 1 : 2);
 			}
 			return viaValue[node] == 1;
@@ -763,7 +845,8 @@ namespace mbe
 		/// <param name="net">配線するネット</param>
 		/// <param name="path">経路</param>
 		/// <param name="treeNodes">このネットの配線が通る格子点</param>
-		private void CommitPath(AutoRouteNet net, List<PathVertex> path, HashSet<int> treeNodes)
+		/// <param name="connection">配線する接続の番号。接続ごとに配線しないときは-1</param>
+		private void CommitPath(AutoRouteNet net, List<PathVertex> path, HashSet<int> treeNodes, int connection)
 		{
 			foreach (PathVertex v in path) {
 				if (v.nodeLayer >= 0) {
@@ -778,6 +861,7 @@ namespace mbe
 					if (va.layer != vb.layer && !net.vias.Contains(va.pt)) {
 						net.vias.Add(va.pt);
 						AutoRouteShape viaShape = AutoRouteShape.CreateSegment(va.pt, va.pt, viaPad, (1 << LAYER_COUNT) - 1, net.id, AutoRouteShapeSource.Routed);
+						viaShape.connection = connection;
 						net.routedShapes.Add(viaShape);
 						obstacles.Add(viaShape);
 					}
@@ -795,6 +879,7 @@ namespace mbe
 			foreach (AutoRouteSegment seg in segments) {
 				net.segments.Add(seg);
 				AutoRouteShape shape = AutoRouteShape.CreateSegment(seg.p0, seg.p1, net.width, 1 << seg.layer, net.id, AutoRouteShapeSource.Routed);
+				shape.connection = connection;
 				net.routedShapes.Add(shape);
 				obstacles.Add(shape);
 			}
@@ -815,30 +900,33 @@ namespace mbe
 		}
 
 		/// <summary>
-		/// 線分の途中にある接続点で線分を分割したネットの配線を返す
+		/// 線分の途中にある接続点で線分を分割した配線を返す
 		/// </summary>
-		/// <param name="net">配線したネット</param>
+		/// <param name="segments">分割する配線</param>
+		/// <param name="vias">配線のビアの位置</param>
+		/// <param name="islands">配線が結ぶ島ごとの接続点</param>
 		/// <returns>分割した線分の並びを返す</returns>
 		/// <remarks>
 		/// MBEでは端点の座標が一致するときだけ接続とみなすため、
 		/// 配線の分岐点や接続点が線分の途中にあるときは、その点で線分を分割する
 		/// </remarks>
-		private static List<AutoRouteSegment> SplitAtJunctions(AutoRouteNet net)
+		private static List<AutoRouteSegment> SplitAtJunctions(List<AutoRouteSegment> segments, List<Point> vias,
+															   List<List<AutoRouteTerminal>> islands)
 		{
 			List<Point>[] junctions = new List<Point>[LAYER_COUNT];
 			for (int layer = 0; layer < LAYER_COUNT; layer++) {
 				junctions[layer] = new List<Point>();
 			}
-			foreach (AutoRouteSegment seg in net.segments) {
+			foreach (AutoRouteSegment seg in segments) {
 				junctions[seg.layer].Add(seg.p0);
 				junctions[seg.layer].Add(seg.p1);
 			}
-			foreach (Point via in net.vias) {
+			foreach (Point via in vias) {
 				for (int layer = 0; layer < LAYER_COUNT; layer++) {
 					junctions[layer].Add(via);
 				}
 			}
-			foreach (List<AutoRouteTerminal> island in net.islands) {
+			foreach (List<AutoRouteTerminal> island in islands) {
 				foreach (AutoRouteTerminal term in island) {
 					for (int layer = 0; layer < LAYER_COUNT; layer++) {
 						if ((term.layerMask & (1 << layer)) != 0) {
@@ -849,7 +937,7 @@ namespace mbe
 			}
 
 			List<AutoRouteSegment> result = new List<AutoRouteSegment>();
-			foreach (AutoRouteSegment seg in net.segments) {
+			foreach (AutoRouteSegment seg in segments) {
 				List<Point> inner = new List<Point>();
 				foreach (Point pt in junctions[seg.layer]) {
 					if (AutoRouteGeom.IsInsideSegment(pt, seg.p0, seg.p1) && !inner.Contains(pt)) {
@@ -931,6 +1019,7 @@ namespace mbe
 		private Dictionary<int, Point> sourceEscape;
 		private AutoRouteNet currentNet;
 		private int currentSourceMask;
+		private AutoRouteConnectionScope currentScope;
 	}
 
 	/// <summary>

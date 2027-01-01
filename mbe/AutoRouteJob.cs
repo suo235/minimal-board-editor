@@ -11,6 +11,7 @@ namespace mbe
 	/// <remarks>
 	/// 図面要素から配線対象のネットと障害物を作り、AutoRouterの配線結果を図面要素に変換する。
 	/// 位置ロックしていない、部品に属さないCMP/SOLの線を仮配線とみなして引き直す。
+	/// 仮配線が結んでいた接続点を保つ設定のときは、その接続点どうしを接続ごとに結ぶ。
 	/// </remarks>
 	public class AutoRouteJob
 	{
@@ -145,11 +146,12 @@ namespace mbe
 			}
 
 			//配線対象のネットの作成
+			Dictionary<MbeObj, int> islandOf = new Dictionary<MbeObj, int>();
 			List<AutoRouteNet> routeNets = new List<AutoRouteNet>();
 			foreach (KeyValuePair<int, List<MbeObjLine>> pair in reroutableByNet) {
 				LinkedList<MbeObj> fixedList;
 				if (!fixedByNet.TryGetValue(pair.Key, out fixedList)) continue;
-				List<List<AutoRouteTerminal>> islands = GetIslands(fixedList);
+				List<List<AutoRouteTerminal>> islands = GetIslands(fixedList, islandOf);
 				if (islands.Count < 2) continue;
 				int width = 0;
 				foreach (MbeObjLine line in pair.Value) {
@@ -157,6 +159,10 @@ namespace mbe
 				}
 				AutoRouteNet routeNet = new AutoRouteNet(pair.Key, width);
 				routeNet.islands = islands;
+				if (param.KeepConnections) {
+					routeNet.connections = BuildConnections(pair.Value, islands);
+					if (routeNet.connections.Count == 0) continue;
+				}
 				LinkedList<MbeGapChkObj> chkList = new LinkedList<MbeGapChkObj>();
 				foreach (MbeObjLine line in pair.Value) {
 					line.GenerateGapChkData(chkList, pair.Key);
@@ -179,7 +185,14 @@ namespace mbe
 				if (reroutableSet.Contains(obj) && routeNetById.ContainsKey(net)) continue;
 				LinkedList<MbeGapChkObj> chkList = new LinkedList<MbeGapChkObj>();
 				obj.GenerateGapChkData(chkList, net);
-				staticShapes.AddRange(ConvertShapes(chkList, net));
+				List<AutoRouteShape> shapes = ConvertShapes(chkList, net);
+				int island;
+				if (islandOf.TryGetValue(obj, out island)) {
+					foreach (AutoRouteShape shape in shapes) {
+						shape.island = island;
+					}
+				}
+				staticShapes.AddRange(shapes);
 			}
 			bool noOutline = true;
 			MbeRect outlineRect = new MbeRect();
@@ -273,8 +286,9 @@ namespace mbe
 		/// 固定の銅箔のつながっているかたまり(島)ごとの接続点を返す
 		/// </summary>
 		/// <param name="fixedList">1つのネットに属する固定の銅箔</param>
+		/// <param name="islandOf">図面要素ごとの島の番号を追加する辞書</param>
 		/// <returns>島ごとの接続点のリストを返す</returns>
-		private static List<List<AutoRouteTerminal>> GetIslands(LinkedList<MbeObj> fixedList)
+		private static List<List<AutoRouteTerminal>> GetIslands(LinkedList<MbeObj> fixedList, Dictionary<MbeObj, int> islandOf)
 		{
 			List<List<AutoRouteTerminal>> islands = new List<List<AutoRouteTerminal>>();
 			HashSet<MbeObj> assigned = new HashSet<MbeObj>();
@@ -284,21 +298,194 @@ namespace mbe
 				conChk.Clear();
 				conChk.ScanData(startObj, fixedList);
 				List<AutoRouteTerminal> terminals = new List<AutoRouteTerminal>();
+				List<MbeObj> members = new List<MbeObj>();
 				foreach (MbeObj obj in fixedList) {
 					if (!obj.ConnectionCheckActive) continue;
 					assigned.Add(obj);
+					members.Add(obj);
 					AddTerminals(obj, terminals);
 				}
 				assigned.Add(startObj);
+				if (!members.Contains(startObj)) {
+					members.Add(startObj);
+				}
 				AddTerminals(startObj, terminals);
 				foreach (MbeObj obj in fixedList) {
 					obj.ClearConnectCheck();
 				}
 				if (terminals.Count > 0) {
+					foreach (MbeObj obj in members) {
+						islandOf[obj] = islands.Count;
+					}
 					islands.Add(terminals);
 				}
 			}
 			return islands;
+		}
+
+		/// <summary>
+		/// 仮配線が結んでいた接続点を接続ごとにまとめた結果を返す
+		/// </summary>
+		/// <param name="lines">1つのネットの仮配線</param>
+		/// <param name="islands">ネットの島ごとの接続点</param>
+		/// <returns>2つ以上の島を結ぶ接続のリストを返す</returns>
+		/// <remarks>
+		/// 接続点以外の点で端点が一致する仮配線を1つの接続にまとめる。
+		/// 接続点で端点が一致する仮配線は、その接続点で別の接続に分ける
+		/// </remarks>
+		private static List<AutoRouteConnection> BuildConnections(List<MbeObjLine> lines, List<List<AutoRouteTerminal>> islands)
+		{
+			int count = lines.Count;
+			int[] root = new int[count];
+			for (int i = 0; i < count; i++) {
+				root[i] = i;
+			}
+			Dictionary<Point, int>[] freeEnds = { new Dictionary<Point, int>(), new Dictionary<Point, int>() };
+			for (int i = 0; i < count; i++) {
+				int layerBit = LayerBit(lines[i].Layer);
+				Dictionary<Point, int> ends = freeEnds[layerBit == AutoRouteParam.LAYER_BIT_CMP ? 0 : 1];
+				for (int e = 0; e < 2; e++) {
+					Point pt = lines[i].GetPos(e);
+					int island;
+					AutoRouteTerminal term;
+					if (FindTerminal(islands, pt, layerBit, out island, out term)) continue;
+					int other;
+					if (ends.TryGetValue(pt, out other)) {
+						root[FindRoot(root, i)] = FindRoot(root, other);
+					} else {
+						ends[pt] = i;
+					}
+				}
+			}
+
+			Dictionary<int, AutoRouteConnection> connByRoot = new Dictionary<int, AutoRouteConnection>();
+			List<AutoRouteConnection> order = new List<AutoRouteConnection>();
+			for (int i = 0; i < count; i++) {
+				int r = FindRoot(root, i);
+				AutoRouteConnection conn;
+				if (!connByRoot.TryGetValue(r, out conn)) {
+					conn = new AutoRouteConnection();
+					connByRoot[r] = conn;
+					order.Add(conn);
+				}
+				int layerBit = LayerBit(lines[i].Layer);
+				for (int e = 0; e < 2; e++) {
+					int island;
+					AutoRouteTerminal term;
+					if (!FindTerminal(islands, lines[i].GetPos(e), layerBit, out island, out term)) continue;
+					int index = conn.islandIndex.IndexOf(island);
+					if (index < 0) {
+						conn.islandIndex.Add(island);
+						conn.islands.Add(new List<AutoRouteTerminal>());
+						index = conn.islands.Count - 1;
+					}
+					if (!conn.islands[index].Contains(term)) {
+						conn.islands[index].Add(term);
+					}
+				}
+			}
+
+			//1つの島だけに触れる仮配線は島どうしを結ばないので除き、同じ接続点を結ぶ接続は1つにまとめる
+			List<AutoRouteConnection> result = new List<AutoRouteConnection>();
+			HashSet<string> keys = new HashSet<string>();
+			foreach (AutoRouteConnection conn in order) {
+				if (conn.islands.Count < 2) continue;
+				if (!keys.Add(ConnectionKey(conn))) continue;
+				result.Add(conn);
+			}
+			result.Sort(CompareConnectionSize);
+			return result;
+		}
+
+		/// <summary>
+		/// 座標と配線層が一致する接続点を探す
+		/// </summary>
+		/// <param name="islands">ネットの島ごとの接続点</param>
+		/// <param name="pt">座標</param>
+		/// <param name="layerBit">配線層のビット</param>
+		/// <param name="island">見つけた接続点の島の番号</param>
+		/// <param name="term">見つけた接続点</param>
+		/// <returns>見つかったときtrueを返す</returns>
+		private static bool FindTerminal(List<List<AutoRouteTerminal>> islands, Point pt, int layerBit, out int island, out AutoRouteTerminal term)
+		{
+			for (int i = 0; i < islands.Count; i++) {
+				foreach (AutoRouteTerminal t in islands[i]) {
+					if (t.pt == pt && (t.layerMask & layerBit) != 0) {
+						island = i;
+						term = t;
+						return true;
+					}
+				}
+			}
+			island = -1;
+			term = null;
+			return false;
+		}
+
+		/// <summary>
+		/// 仮配線の番号が属するまとまりの代表の番号を返す
+		/// </summary>
+		/// <param name="root">仮配線ごとの親の番号</param>
+		/// <param name="i">仮配線の番号</param>
+		/// <returns>まとまりの代表の番号を返す</returns>
+		private static int FindRoot(int[] root, int i)
+		{
+			while (root[i] != i) {
+				root[i] = root[root[i]];
+				i = root[i];
+			}
+			return i;
+		}
+
+		/// <summary>
+		/// 接続が結ぶ接続点を表す文字列を返す
+		/// </summary>
+		/// <param name="conn">接続</param>
+		/// <returns>接続点の座標を並べ替えて連結した文字列を返す</returns>
+		private static string ConnectionKey(AutoRouteConnection conn)
+		{
+			List<string> points = new List<string>();
+			foreach (List<AutoRouteTerminal> island in conn.islands) {
+				foreach (AutoRouteTerminal term in island) {
+					points.Add(String.Format("{0},{1}", term.pt.X, term.pt.Y));
+				}
+			}
+			points.Sort(String.CompareOrdinal);
+			return String.Join(";", points.ToArray());
+		}
+
+		/// <summary>
+		/// 接続の大きさを比較した結果を返す
+		/// </summary>
+		/// <param name="conn1">比較する接続</param>
+		/// <param name="conn2">比較する接続</param>
+		/// <returns>接続点の外接矩形の半周長が小さいほうを前にする比較結果を返す</returns>
+		private static int CompareConnectionSize(AutoRouteConnection conn1, AutoRouteConnection conn2)
+		{
+			return HalfPerimeter(conn1).CompareTo(HalfPerimeter(conn2));
+		}
+
+		/// <summary>
+		/// 接続の接続点の外接矩形の半周長を返す
+		/// </summary>
+		/// <param name="conn">接続</param>
+		/// <returns>外接矩形の幅と高さの和を返す</returns>
+		private static long HalfPerimeter(AutoRouteConnection conn)
+		{
+			long l = long.MaxValue;
+			long r = long.MinValue;
+			long b = long.MaxValue;
+			long t = long.MinValue;
+			foreach (List<AutoRouteTerminal> island in conn.islands) {
+				foreach (AutoRouteTerminal term in island) {
+					l = Math.Min(l, term.pt.X);
+					r = Math.Max(r, term.pt.X);
+					b = Math.Min(b, term.pt.Y);
+					t = Math.Max(t, term.pt.Y);
+				}
+			}
+			if (l > r) return 0;
+			return (r - l) + (t - b);
 		}
 
 		/// <summary>

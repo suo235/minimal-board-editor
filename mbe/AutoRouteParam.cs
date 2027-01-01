@@ -40,6 +40,7 @@ namespace mbe
 			useVia = false;
 			viaDrill = DEFAULT_VIA_DRILL;
 			viaPad = DEFAULT_VIA_PAD;
+			keepConnections = false;
 		}
 
 		/// <summary>
@@ -99,11 +100,24 @@ namespace mbe
 			set { viaPad = Util.LimitRange(value, MbeObjPTH.MIN_PAD_SIZE, MbeObjPin.MAX_PAD_SIZE); }
 		}
 
+		/// <summary>
+		/// 仮配線が結んでいた接続点どうしを結ぶかどうかの設定と取得
+		/// </summary>
+		/// <remarks>
+		/// falseのときは、ネットの接続点を最短に近い経路で結び直す
+		/// </remarks>
+		public bool KeepConnections
+		{
+			get { return keepConnections; }
+			set { keepConnections = value; }
+		}
+
 		private int clearance;
 		private bool allow45;
 		private int layerMask;
 		private bool useVia;
 		private int viaDrill;
 		private int viaPad;
+		private bool keepConnections;
 	}
 }
