@@ -433,14 +433,21 @@ namespace mbe
 						if (shape.queryStamp == stamp) continue;
 						shape.queryStamp = stamp;
 						if ((shape.layerMask & layerMask) == 0) continue;
-						if (net >= 0 && shape.net == net) {
-							if (!IsOwnNetObstacle(shape, a, b, sourceMask, blockOwnStatic, scope)) continue;
+						bool ownNet = (net >= 0 && shape.net == net);
+						if (ownNet) {
+							if (!IsOwnNetObstacle(shape, sourceMask, blockOwnStatic, scope)) continue;
 						} else if (((int)shape.source & sourceMask) == 0) {
 							continue;
 						}
 						if (shape.right < l || shape.left > r || shape.top < bm || shape.bottom > t) continue;
+						double gap;
+						if (ownNet && shape.source == AutoRouteShapeSource.Routed) {
+							gap = GapToOtherConnection(shape, a, b, w, clearance, scope.terminalPoints);
+						} else {
+							gap = shape.GapTo(a, b, w);
+						}
 						//DRCでの丸めの影響を避けるため、1単位の余裕を持たせる
-						if (shape.GapTo(a, b, w) < clearance + 1) {
+						if (gap < clearance + 1) {
 							if (conflictNets == null) return false;
 							clear = false;
 							conflictNets.Add(shape.net);
@@ -455,18 +462,14 @@ namespace mbe
 		/// 配線するネットと同じネットの図形を障害物とするかどうかを返す
 		/// </summary>
 		/// <param name="shape">同じネットの図形</param>
-		/// <param name="a">線分の端点</param>
-		/// <param name="b">線分の端点</param>
 		/// <param name="sourceMask">調べる図形の由来</param>
 		/// <param name="blockOwnStatic">同じネットの配線対象外の図形も障害物とするときtrue</param>
 		/// <param name="scope">接続ごとに配線するときの、配線中の接続の情報。ネット全体を配線するときはnull</param>
 		/// <returns>障害物とするときtrueを返す</returns>
 		/// <remarks>
-		/// 接続ごとに配線するときは、配線中の接続が結ぶ島以外の銅箔と、ほかの接続の配線を障害物とする。
-		/// ほかの接続の配線のうち、配線中の接続と同じ接続点で終わるものは、その接続点で終わる線分とは干渉しないものとする
+		/// 接続ごとに配線するときは、配線中の接続が結ぶ島以外の銅箔と、ほかの接続の配線を障害物とする
 		/// </remarks>
-		private static bool IsOwnNetObstacle(AutoRouteShape shape, Point a, Point b, int sourceMask, bool blockOwnStatic,
-											 AutoRouteConnectionScope scope)
+		private static bool IsOwnNetObstacle(AutoRouteShape shape, int sourceMask, bool blockOwnStatic, AutoRouteConnectionScope scope)
 		{
 			switch (shape.source) {
 				case AutoRouteShapeSource.Static:
@@ -476,26 +479,44 @@ namespace mbe
 					return !scope.passableIsland[shape.island];
 				case AutoRouteShapeSource.Routed:
 					//引き剥がしのために他のネットの配線を無視するときも、同じネットのほかの接続の配線は避ける
-					if (scope == null || shape.connection == scope.connection) return false;
-					return !SharesTerminal(shape, a, b, scope.terminalPoints);
+					return scope != null && shape.connection != scope.connection;
 			}
 			return false;
 		}
 
 		/// <summary>
-		/// 図形と線分が配線中の接続の接続点を端点として共有しているかどうかを返す
+		/// 同じネットのほかの接続の配線と、幅のある線分との間隔を返す
 		/// </summary>
-		/// <param name="shape">図形</param>
+		/// <param name="shape">ほかの接続の配線の図形</param>
 		/// <param name="a">線分の端点</param>
 		/// <param name="b">線分の端点</param>
+		/// <param name="w">線分の幅</param>
+		/// <param name="clearance">確保する間隔</param>
 		/// <param name="terminalPoints">配線中の接続の接続点</param>
-		/// <returns>図形の端点と線分の端点が一致し、その点が接続点のときtrueを返す</returns>
-		private static bool SharesTerminal(AutoRouteShape shape, Point a, Point b, List<Point> terminalPoints)
+		/// <returns>図形の縁どうしの最短距離を返す。間隔を調べる必要がないときはdouble.MaxValueを返す</returns>
+		/// <remarks>
+		/// 配線中の接続と共有する接続点では両方の配線が同じ点で終わるため、
+		/// 図形の端点が接続点のときは、接続点の近くで間隔が確保できない部分を除いて調べる
+		/// </remarks>
+		private static double GapToOtherConnection(AutoRouteShape shape, Point a, Point b, int w, int clearance, List<Point> terminalPoints)
 		{
-			if (shape.kind != AutoRouteShapeKind.Segment) return false;
-			if ((a == shape.p0 || a == shape.p1) && terminalPoints.Contains(a)) return true;
-			if ((b == shape.p0 || b == shape.p1) && terminalPoints.Contains(b)) return true;
-			return false;
+			if (shape.kind != AutoRouteShapeKind.Segment) return shape.GapTo(a, b, w);
+			bool trim0 = terminalPoints.Contains(shape.p0);
+			bool trim1 = terminalPoints.Contains(shape.p1);
+			if (!trim0 && !trim1) return shape.GapTo(a, b, w);
+
+			//判定の余裕と座標の丸めの分を加えた長さだけ除く
+			double trim = w / 2.0 + shape.width / 2.0 + clearance + 2;
+			double len = AutoRouteGeom.Dist(shape.p0, shape.p1);
+			double remain = len - (trim0 ? trim : 0) - (trim1 ? trim : 0);
+			if (remain <= 0) return double.MaxValue;
+			double ux = (shape.p1.X - shape.p0.X) / len;
+			double uy = (shape.p1.Y - shape.p0.Y) / len;
+			double t0 = (trim0 ? trim : 0);
+			double t1 = len - (trim1 ? trim : 0);
+			Point q0 = new Point((int)Math.Round(shape.p0.X + ux * t0), (int)Math.Round(shape.p0.Y + uy * t0));
+			Point q1 = new Point((int)Math.Round(shape.p0.X + ux * t1), (int)Math.Round(shape.p0.Y + uy * t1));
+			return AutoRouteGeom.DistSegSeg(a, b, q0, q1) - w / 2.0 - shape.width / 2.0;
 		}
 
 		/// <summary>
