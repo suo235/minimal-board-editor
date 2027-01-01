@@ -697,6 +697,18 @@ namespace mbe
         }
 
 		/// <summary>
+		/// Toolメニューの自動配線を選択したときの処理
+		/// </summary>
+		/// <param name="sender"></param>
+		/// <param name="e"></param>
+		private void OnMenuToolAutoRoute(object sender, EventArgs e)
+		{
+			if (mbeView.AutoRoute()) {
+				SetTitle();
+			}
+		}
+
+		/// <summary>
 		/// SetLayerWindowで選択レイヤーを変更したときの処理
 		/// </summary>
 		/// <param name="sender"></param>

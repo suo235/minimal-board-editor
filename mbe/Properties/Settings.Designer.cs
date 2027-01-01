@@ -1354,5 +1354,41 @@ namespace mbe.Properties {
                 this["EliminateZeoWidthOnCopper"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2000")]
+        public int AutoRouteClearance {
+            get {
+                return ((int)(this["AutoRouteClearance"]));
+            }
+            set {
+                this["AutoRouteClearance"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool AutoRouteAllow45 {
+            get {
+                return ((bool)(this["AutoRouteAllow45"]));
+            }
+            set {
+                this["AutoRouteAllow45"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("3")]
+        public int AutoRouteLayerMask {
+            get {
+                return ((int)(this["AutoRouteLayerMask"]));
+            }
+            set {
+                this["AutoRouteLayerMask"] = value;
+            }
+        }
     }
 }

@@ -96,6 +96,8 @@
             this.MenuToolText = new System.Windows.Forms.ToolStripMenuItem();
             this.MenuToolPolygon = new System.Windows.Forms.ToolStripMenuItem();
             this.MenuToolComponent = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator11 = new System.Windows.Forms.ToolStripSeparator();
+            this.MenuToolAutoRoute = new System.Windows.Forms.ToolStripMenuItem();
             this.MenuSet = new System.Windows.Forms.ToolStripMenuItem();
             this.MenuSetGrid = new System.Windows.Forms.ToolStripMenuItem();
             this.MenuSetGridValue = new System.Windows.Forms.ToolStripMenuItem();
@@ -586,7 +588,9 @@
             this.MenuToolArc,
             this.MenuToolText,
             this.MenuToolPolygon,
-            this.MenuToolComponent});
+            this.MenuToolComponent,
+            this.toolStripSeparator11,
+            this.MenuToolAutoRoute});
             this.toolToolStripMenuItem.Name = "toolToolStripMenuItem";
             this.toolToolStripMenuItem.Size = new System.Drawing.Size(44, 22);
             this.toolToolStripMenuItem.Text = "&Tool";
@@ -668,6 +672,18 @@
             this.MenuToolComponent.Size = new System.Drawing.Size(177, 22);
             this.MenuToolComponent.Text = "Compo&nent";
             this.MenuToolComponent.Click += new System.EventHandler(this.OnMenuToolComponent);
+            // 
+            // toolStripSeparator11
+            // 
+            this.toolStripSeparator11.Name = "toolStripSeparator11";
+            this.toolStripSeparator11.Size = new System.Drawing.Size(174, 6);
+            // 
+            // MenuToolAutoRoute
+            // 
+            this.MenuToolAutoRoute.Name = "MenuToolAutoRoute";
+            this.MenuToolAutoRoute.Size = new System.Drawing.Size(177, 22);
+            this.MenuToolAutoRoute.Text = "Auto &route...";
+            this.MenuToolAutoRoute.Click += new System.EventHandler(this.OnMenuToolAutoRoute);
             // 
             // MenuSet
             // 
@@ -1115,6 +1131,8 @@
         private System.Windows.Forms.ToolStripButton TBarComponent;
         private System.Windows.Forms.ToolStripMenuItem libraryToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem MenuToolComponent;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator11;
+        private System.Windows.Forms.ToolStripMenuItem MenuToolAutoRoute;
         private System.Windows.Forms.ToolStripStatusLabel toolStripSnapPointProperty;
         private System.Windows.Forms.ToolStripMenuItem MenuSetToolMarkFile;
         private System.Windows.Forms.ToolStripMenuItem MenuEditFind;

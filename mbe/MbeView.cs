@@ -3027,6 +3027,66 @@ namespace mbe
 		}
 
 
+		/// <summary>
+		/// 自動配線
+		/// </summary>
+		/// <returns>図面を変更したときtrueを返す</returns>
+		/// <remarks>
+		/// 設定ダイアログを表示して自動配線を実行し、結果をDRCで確認する
+		/// </remarks>
+		public bool AutoRoute()
+		{
+			AutoRouteParam param = new AutoRouteParam();
+			param.Clearance = Properties.Settings.Default.AutoRouteClearance;
+			param.Allow45 = Properties.Settings.Default.AutoRouteAllow45;
+			param.LayerMask = Properties.Settings.Default.AutoRouteLayerMask;
+			if (param.LayerMask == 0) {
+				param.LayerMask = AutoRouteParam.LAYER_BIT_CMP | AutoRouteParam.LAYER_BIT_SOL;
+			}
+
+			AutoRouteForm dlg = new AutoRouteForm();
+			dlg.Param = param;
+			dlg.GridPitchX = currentGridInfo.Horizontal;
+			dlg.GridPitchY = currentGridInfo.Vertical;
+			if (dlg.ShowDialog() != DialogResult.OK) {
+				RedrawAll();
+				return false;
+			}
+			param = dlg.Param;
+			Properties.Settings.Default.AutoRouteClearance = param.Clearance;
+			Properties.Settings.Default.AutoRouteAllow45 = param.Allow45;
+			Properties.Settings.Default.AutoRouteLayerMask = param.LayerMask;
+			Properties.Settings.Default.Save();
+
+			AutoRouteJob job = new AutoRouteJob(param, gridOrigin, currentGridInfo.Horizontal, currentGridInfo.Vertical);
+#if !MONO
+			Cursor.Current = Cursors.WaitCursor;
+#endif
+			bool changed = document.AutoRoute(job);
+
+			string msg;
+			if (job.Status == AutoRouteStatus.GridTooFine) {
+				msg = "The grid is too fine for the board size. Select a coarser grid.";
+			} else if (job.Status != AutoRouteStatus.NoError) {
+				msg = "The grid is not valid.";
+			} else if (job.RoutedNetCount + job.FailedNetCount == 0) {
+				msg = "There are no lines to route.";
+			} else {
+				msg = String.Format("{0} nets routed, {1} nets not routed.", job.RoutedNetCount, job.FailedNetCount);
+				if (changed) {
+					MbeDrcParam drcParam = new MbeDrcParam();
+					drcParam.patternGap = Properties.Settings.Default.DrcPatternGap;
+					drcParam.checkLimit = Properties.Settings.Default.DrcErrorCheckLimit;
+					int errCount = document.Drc(drcParam);
+					DisplayDrcMark = true;
+					msg += String.Format("\n{0} DRC errors found.", errCount);
+				}
+			}
+			RedrawAll();
+			MessageBox.Show(msg, "Auto route", MessageBoxButtons.OK);
+			return changed;
+		}
+
 		private void InitializeComponent()
 		{
             this.components = new System.ComponentModel.Container();
