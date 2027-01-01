@@ -1772,6 +1772,34 @@ namespace mbe
 
 
 		/// <summary>
+		/// 自動配線の実行
+		/// </summary>
+		/// <param name="job">設定を済ませた自動配線</param>
+		/// <returns>図面を変更したときtrueを返す</returns>
+		/// <remarks>
+		/// 仮配線の削除と配線の追加を、1回の操作として記録する
+		/// </remarks>
+		public bool AutoRoute(AutoRouteJob job)
+		{
+			ReleaseTemp();
+			job.Execute(mainList);
+			if (job.RemoveList.Count == 0 && job.AddList.Count == 0) return false;
+			foreach (MbeObj obj in job.RemoveList) {
+				obj.DeleteCount = opCount;
+			}
+			foreach (MbeObj obj in job.AddList) {
+				obj.AddCount = opCount;
+				mainList.AddLast(obj);
+			}
+			pointSelectNode = null;
+			opCount++;	//自動配線によるopCountのインクリメント
+			DiscardRedo();
+			docModified = true;
+			return true;
+		}
+
+
+		/// <summary>
 		/// 接続フラグをクリアする
 		/// </summary>
 		public void ClearConnectCheckFlag()

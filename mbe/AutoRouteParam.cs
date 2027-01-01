@@ -1,0 +1,66 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace mbe
+{
+	/// <summary>
+	/// 自動配線の設定値
+	/// </summary>
+	public class AutoRouteParam
+	{
+		/// <summary>
+		/// 部品面(CMP)を表す配線層のビット
+		/// </summary>
+		public const int LAYER_BIT_CMP = 0x01;
+
+		/// <summary>
+		/// 半田面(SOL)を表す配線層のビット
+		/// </summary>
+		public const int LAYER_BIT_SOL = 0x02;
+
+		/// <summary>
+		/// コンストラクタ
+		/// </summary>
+		public AutoRouteParam()
+		{
+			clearance = MbeGapChk.MIN_GAP;
+			allow45 = true;
+			layerMask = LAYER_BIT_CMP | LAYER_BIT_SOL;
+		}
+
+		/// <summary>
+		/// 配線と他の銅箔との間隔の設定と取得
+		/// </summary>
+		public int Clearance
+		{
+			get { return clearance; }
+			set { clearance = Util.LimitRange(value, MbeGapChk.MIN_GAP, MbeGapChk.MAX_GAP); }
+		}
+
+		/// <summary>
+		/// 45度の配線を使うかどうかの設定と取得
+		/// </summary>
+		public bool Allow45
+		{
+			get { return allow45; }
+			set { allow45 = value; }
+		}
+
+		/// <summary>
+		/// 配線に使う層の設定と取得
+		/// </summary>
+		/// <remarks>
+		/// LAYER_BIT_CMPとLAYER_BIT_SOLの組み合わせ
+		/// </remarks>
+		public int LayerMask
+		{
+			get { return layerMask; }
+			set { layerMask = value & (LAYER_BIT_CMP | LAYER_BIT_SOL); }
+		}
+
+		private int clearance;
+		private bool allow45;
+		private int layerMask;
+	}
+}

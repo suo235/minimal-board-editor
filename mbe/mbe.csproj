@@ -73,6 +73,8 @@
       <DependentUpon>AboutBoxForm.cs</DependentUpon>
     </Compile>
     <Compile Include="ArcInfo.cs" />
+    <Compile Include="AutoRouteJob.cs" />
+    <Compile Include="AutoRouteParam.cs" />
     <Compile Include="AutoRouteObstacle.cs" />
     <Compile Include="AutoRouter.cs" />
     <Compile Include="FindForm.cs">
