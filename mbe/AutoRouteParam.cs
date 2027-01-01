@@ -40,7 +40,7 @@ namespace mbe
 			useVia = false;
 			viaDrill = DEFAULT_VIA_DRILL;
 			viaPad = DEFAULT_VIA_PAD;
-			keepConnections = false;
+			keepConnections = true;
 		}
 
 		/// <summary>
