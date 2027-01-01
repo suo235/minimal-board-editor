@@ -20,6 +20,16 @@ namespace mbe
 		public const int LAYER_BIT_SOL = 0x02;
 
 		/// <summary>
+		/// ビアのドリル径の初期値
+		/// </summary>
+		public const int DEFAULT_VIA_DRILL = 6000;		//0.6mm
+
+		/// <summary>
+		/// ビアのパッド径の初期値
+		/// </summary>
+		public const int DEFAULT_VIA_PAD = 12000;		//1.2mm
+
+		/// <summary>
 		/// コンストラクタ
 		/// </summary>
 		public AutoRouteParam()
@@ -27,6 +37,9 @@ namespace mbe
 			clearance = MbeGapChk.MIN_GAP;
 			allow45 = true;
 			layerMask = LAYER_BIT_CMP | LAYER_BIT_SOL;
+			useVia = false;
+			viaDrill = DEFAULT_VIA_DRILL;
+			viaPad = DEFAULT_VIA_PAD;
 		}
 
 		/// <summary>
@@ -59,8 +72,38 @@ namespace mbe
 			set { layerMask = value & (LAYER_BIT_CMP | LAYER_BIT_SOL); }
 		}
 
+		/// <summary>
+		/// ビアを追加するかどうかの設定と取得
+		/// </summary>
+		public bool UseVia
+		{
+			get { return useVia; }
+			set { useVia = value; }
+		}
+
+		/// <summary>
+		/// 追加するビアのドリル径の設定と取得
+		/// </summary>
+		public int ViaDrill
+		{
+			get { return viaDrill; }
+			set { viaDrill = Util.LimitRange(value, MbeObjPTH.MIN_DIA, MbeObjPTH.MAX_DIA); }
+		}
+
+		/// <summary>
+		/// 追加するビアのパッド径の設定と取得
+		/// </summary>
+		public int ViaPad
+		{
+			get { return viaPad; }
+			set { viaPad = Util.LimitRange(value, MbeObjPTH.MIN_PAD_SIZE, MbeObjPin.MAX_PAD_SIZE); }
+		}
+
 		private int clearance;
 		private bool allow45;
 		private int layerMask;
+		private bool useVia;
+		private int viaDrill;
+		private int viaPad;
 	}
 }

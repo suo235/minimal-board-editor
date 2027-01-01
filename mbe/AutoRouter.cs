@@ -59,6 +59,7 @@ namespace mbe
 		public List<AutoRouteShape> originalShapes;
 		public bool routed;
 		public List<AutoRouteSegment> segments;
+		public List<Point> vias;
 		public List<AutoRouteShape> routedShapes;
 
 		/// <summary>
@@ -74,6 +75,7 @@ namespace mbe
 			originalShapes = new List<AutoRouteShape>();
 			routed = false;
 			segments = new List<AutoRouteSegment>();
+			vias = new List<Point>();
 			routedShapes = new List<AutoRouteShape>();
 		}
 	}
@@ -94,6 +96,7 @@ namespace mbe
 	/// <remarks>
 	/// ネットごとに、固定の銅箔のかたまり(島)どうしを1つずつ配線でつなぐ。
 	/// 配線できなかったネットは、邪魔になっているネットの配線を引き剥がして再配線する。
+	/// ビアを使うときは、格子点にビアを置いて表裏の層を切り替える。
 	/// </remarks>
 	public class AutoRouter
 	{
@@ -106,6 +109,14 @@ namespace mbe
 		/// 1つのネットを引き剥がせる回数の上限
 		/// </summary>
 		public const int MAX_RIPUP_PER_NET = 3;
+
+		/// <summary>
+		/// ビアのコストの、グリッド間隔に対する倍率
+		/// </summary>
+		/// <remarks>
+		/// ビアを1つ追加するのは、この倍率のグリッド間隔だけ配線を延ばすのと同じとみなす
+		/// </remarks>
+		public const int VIA_COST_FACTOR = 10;
 
 		private const int LAYER_COUNT = 2;
 		private const int DIR_COUNT = 9;
@@ -124,11 +135,14 @@ namespace mbe
 		/// <param name="clearance">配線と他の銅箔との間隔</param>
 		/// <param name="allow45">45度の配線を使うときtrue</param>
 		/// <param name="layerMask">配線に使う層のビット</param>
-		public AutoRouter(MbeRect area, Point gridOrigin, int pitchX, int pitchY, int clearance, bool allow45, int layerMask)
+		/// <param name="viaPad">追加するビアのパッド径。ビアを追加しないときは0</param>
+		public AutoRouter(MbeRect area, Point gridOrigin, int pitchX, int pitchY, int clearance, bool allow45, int layerMask, int viaPad)
 		{
 			this.clearance = clearance;
 			this.allow45 = allow45;
 			this.layerMask = layerMask;
+			this.viaPad = viaPad;
+			useVia = (viaPad > 0 && layerMask == (1 << LAYER_COUNT) - 1);
 			this.pitchX = pitchX;
 			this.pitchY = pitchY;
 			nets = new List<AutoRouteNet>();
@@ -172,6 +186,7 @@ namespace mbe
 				}
 			}
 			bendCost = Math.Min(pitchX, pitchY) * 0.5;
+			viaCost = (double)Math.Max(pitchX, pitchY) * VIA_COST_FACTOR;
 
 			int nodeLayerCount = nx * ny * LAYER_COUNT;
 			int stateCount = nodeLayerCount * DIR_COUNT;
@@ -181,6 +196,8 @@ namespace mbe
 			closedStamp = new int[stateCount];
 			edgeStamp = new int[nodeLayerCount];
 			edgeValue = new byte[nodeLayerCount * 8];
+			viaStamp = new int[nx * ny];
+			viaValue = new byte[nx * ny];
 			searchStamp = 0;
 			heap = new AutoRouteHeap();
 			goalList = new List<GoalCandidate>();
@@ -229,7 +246,7 @@ namespace mbe
 		/// 自動配線の実行
 		/// </summary>
 		/// <remarks>
-		/// 配線できたネットは routed が true になり、segments に配線が入る
+		/// 配線できたネットは routed が true になり、segments に配線、vias にビアの位置が入る
 		/// </remarks>
 		public void Route()
 		{
@@ -377,6 +394,7 @@ namespace mbe
 			}
 			net.routedShapes.Clear();
 			net.segments.Clear();
+			net.vias.Clear();
 			net.routed = false;
 		}
 
@@ -551,6 +569,10 @@ namespace mbe
 					double cost = g + stepLen[nd] + bendCost * turn;
 					Relax(nextNodeLayer * DIR_COUNT + nd, cost, state);
 				}
+				if (useVia && IsViaClear(node)) {
+					int otherNodeLayer = node * LAYER_COUNT + (LAYER_COUNT - 1 - layer);
+					Relax(otherNodeLayer * DIR_COUNT + DIR_NONE, g + viaCost, state);
+				}
 			}
 			return false;
 		}
@@ -685,6 +707,25 @@ namespace mbe
 		}
 
 		/// <summary>
+		/// 格子点にビアを置けるかどうかを返す
+		/// </summary>
+		/// <param name="node">格子点の番号</param>
+		/// <returns>両面で間隔を確保してビアを置けるときtrueを返す</returns>
+		/// <remarks>
+		/// 同じネットのパッドなど、配線対象外の銅箔とも間隔を確保する
+		/// </remarks>
+		private bool IsViaClear(int node)
+		{
+			if (viaStamp[node] != searchStamp) {
+				viaStamp[node] = searchStamp;
+				Point pt = NodePoint(node);
+				bool clear = obstacles.IsClear(pt, pt, viaPad, (1 << LAYER_COUNT) - 1, currentNet.id, clearance, currentSourceMask, true);
+				viaValue[node] = (byte)(clear ? 1 : 2);
+			}
+			return viaValue[node] == 1;
+		}
+
+		/// <summary>
 		/// 目的地から始点までたどった経路を返す
 		/// </summary>
 		/// <param name="goal">目的地に到達した候補</param>
@@ -733,7 +774,15 @@ namespace mbe
 			for (int i = 0; i + 1 < path.Count; i++) {
 				PathVertex va = path[i];
 				PathVertex vb = path[i + 1];
-				if (va.pt == vb.pt) continue;
+				if (va.pt == vb.pt) {
+					if (va.layer != vb.layer && !net.vias.Contains(va.pt)) {
+						net.vias.Add(va.pt);
+						AutoRouteShape viaShape = AutoRouteShape.CreateSegment(va.pt, va.pt, viaPad, (1 << LAYER_COUNT) - 1, net.id, AutoRouteShapeSource.Routed);
+						net.routedShapes.Add(viaShape);
+						obstacles.Add(viaShape);
+					}
+					continue;
+				}
 				if (segments.Count > 0) {
 					AutoRouteSegment last = segments[segments.Count - 1];
 					if (last.layer == va.layer && last.p1 == va.pt && IsSameDirection(last.p0, last.p1, vb.pt)) {
@@ -783,6 +832,11 @@ namespace mbe
 			foreach (AutoRouteSegment seg in net.segments) {
 				junctions[seg.layer].Add(seg.p0);
 				junctions[seg.layer].Add(seg.p1);
+			}
+			foreach (Point via in net.vias) {
+				for (int layer = 0; layer < LAYER_COUNT; layer++) {
+					junctions[layer].Add(via);
+				}
 			}
 			foreach (List<AutoRouteTerminal> island in net.islands) {
 				foreach (AutoRouteTerminal term in island) {
@@ -844,6 +898,8 @@ namespace mbe
 		private int clearance;
 		private bool allow45;
 		private int layerMask;
+		private int viaPad;
+		private bool useVia;
 		private int pitchX;
 		private int pitchY;
 		private long ixMin;
@@ -858,12 +914,15 @@ namespace mbe
 
 		private double[] stepLen;
 		private double bendCost;
+		private double viaCost;
 		private double[] gScore;
 		private int[] parent;
 		private int[] gStamp;
 		private int[] closedStamp;
 		private int[] edgeStamp;
 		private byte[] edgeValue;
+		private int[] viaStamp;
+		private byte[] viaValue;
 		private int searchStamp;
 		private AutoRouteHeap heap;
 		private List<GoalCandidate> goalList;

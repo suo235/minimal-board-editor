@@ -37,6 +37,7 @@ namespace mbe
 			status = AutoRouteStatus.NoError;
 			routedNetCount = 0;
 			failedNetCount = 0;
+			viaCount = 0;
 		}
 
 		/// <summary>
@@ -77,6 +78,14 @@ namespace mbe
 		public int FailedNetCount
 		{
 			get { return failedNetCount; }
+		}
+
+		/// <summary>
+		/// 追加したビアの数の取得
+		/// </summary>
+		public int ViaCount
+		{
+			get { return viaCount; }
 		}
 
 		/// <summary>
@@ -204,7 +213,8 @@ namespace mbe
 								   new Point(area.R + AREA_MARGIN, area.B - AREA_MARGIN));
 			}
 
-			AutoRouter router = new AutoRouter(area, gridOrigin, pitchX, pitchY, param.Clearance, param.Allow45, param.LayerMask);
+			AutoRouter router = new AutoRouter(area, gridOrigin, pitchX, pitchY, param.Clearance, param.Allow45, param.LayerMask,
+											   (param.UseVia ? param.ViaPad : 0));
 			status = router.Status;
 			if (status != AutoRouteStatus.NoError) return;
 			foreach (AutoRouteShape shape in staticShapes) {
@@ -233,6 +243,15 @@ namespace mbe
 					line.SetPos(seg.p0, 0);
 					line.SetPos(seg.p1, 1);
 					addList.Add(line);
+				}
+				foreach (Point pt in routeNet.vias) {
+					MbeObjPTH via = new MbeObjPTH();
+					via.Diameter = param.ViaDrill;
+					via.PadSize = new Size(param.ViaPad, param.ViaPad);
+					via.Shape = MbeObjPin.PadShape.Obround;
+					via.SetPos(pt, 0);
+					addList.Add(via);
+					viaCount++;
 				}
 			}
 		}
@@ -453,5 +472,6 @@ namespace mbe
 		private AutoRouteStatus status;
 		private int routedNetCount;
 		private int failedNetCount;
+		private int viaCount;
 	}
 }
