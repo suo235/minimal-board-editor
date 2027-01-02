@@ -12,16 +12,19 @@ namespace mbe
 	{
 		public Point pt;
 		public int layerMask;
+		public int reach;	//接続点から、接続点を持つ銅箔の縁までの最大の距離
 
 		/// <summary>
 		/// コンストラクタ
 		/// </summary>
 		/// <param name="pt">接続点の座標</param>
 		/// <param name="layerMask">接続できる配線層のビット</param>
-		public AutoRouteTerminal(Point pt, int layerMask)
+		/// <param name="reach">接続点から、接続点を持つ銅箔の縁までの最大の距離</param>
+		public AutoRouteTerminal(Point pt, int layerMask, int reach)
 		{
 			this.pt = pt;
 			this.layerMask = layerMask;
+			this.reach = reach;
 		}
 	}
 
@@ -141,6 +144,11 @@ namespace mbe
 		/// ビアを1つ追加するのは、この倍率のグリッド間隔だけ配線を延ばすのと同じとみなす
 		/// </remarks>
 		public const int VIA_COST_FACTOR = 10;
+
+		/// <summary>
+		/// 引き出し線を引く格子点を探す範囲の、接続点から各方向への格子の数の上限
+		/// </summary>
+		public const int MAX_ESCAPE_CELLS = 8;
 
 		private const int LAYER_COUNT = 2;
 		private const int DIR_COUNT = 9;
@@ -687,10 +695,14 @@ namespace mbe
 		/// <param name="term">接続点</param>
 		/// <param name="handler">格子点ごとに呼び出す処理</param>
 		/// <remarks>
-		/// 接続点が格子点の上にあるときはその格子点、そうでないときは引き出し線を引ける周囲の格子点が対象
+		/// 接続点が格子点の上にあるときはその格子点、そうでないときは引き出し線を引ける周囲の格子点が対象。
+		/// 周囲の範囲は、接続点を持つ銅箔の縁から配線の線幅の半分と間隔だけ離れた位置まで届くように広げる
 		/// </remarks>
 		private void ForEachEntry(AutoRouteTerminal term, EntryHandler handler)
 		{
+			double reach = term.reach + currentNet.width / 2.0 + clearance;
+			int kx = EscapeCells(reach, pitchX);
+			int ky = EscapeCells(reach, pitchY);
 			for (int layer = 0; layer < LAYER_COUNT; layer++) {
 				int bit = 1 << layer;
 				if ((term.layerMask & bit & layerMask) == 0) continue;
@@ -706,15 +718,29 @@ namespace mbe
 				}
 				long cx = FloorDiv(fx, pitchX) - ixMin;
 				long cy = FloorDiv(fy, pitchY) - iyMin;
-				for (long iy = cy - 1; iy <= cy + 2; iy++) {
+				for (long iy = cy - ky + 1; iy <= cy + ky; iy++) {
 					if (iy < 0 || iy >= ny) continue;
-					for (long ix = cx - 1; ix <= cx + 2; ix++) {
+					for (long ix = cx - kx + 1; ix <= cx + kx; ix++) {
 						if (ix < 0 || ix >= nx) continue;
 						int node = (int)iy * nx + (int)ix;
 						ForEachEscape(term.pt, NodePoint(node), bit, node * LAYER_COUNT + layer, handler);
 					}
 				}
 			}
+		}
+
+		/// <summary>
+		/// 引き出し線を引く格子点を探す範囲の、接続点から各方向への格子の数を返す
+		/// </summary>
+		/// <param name="reach">引き出し線が届く必要のある、接続点からの距離</param>
+		/// <param name="pitch">グリッドの間隔</param>
+		/// <returns>2以上MAX_ESCAPE_CELLS以下の格子の数を返す</returns>
+		private static int EscapeCells(double reach, int pitch)
+		{
+			double cells = Math.Ceiling(reach / pitch) + 1;
+			if (cells > MAX_ESCAPE_CELLS) return MAX_ESCAPE_CELLS;
+			if (cells < 2) return 2;
+			return (int)cells;
 		}
 
 		/// <summary>

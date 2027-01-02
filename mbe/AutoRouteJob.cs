@@ -499,20 +499,48 @@ namespace mbe
 			int layerBit = LayerBit(obj.Layer);
 			switch (obj.Id()) {
 				case MbeObjID.MbePTH:
-					AddTerminal(terminals, obj.GetPos(0), AutoRouteParam.LAYER_BIT_CMP | AutoRouteParam.LAYER_BIT_SOL);
+					AddTerminal(terminals, obj.GetPos(0), AutoRouteParam.LAYER_BIT_CMP | AutoRouteParam.LAYER_BIT_SOL, TerminalReach(obj, obj.GetPos(0)));
 					break;
 				case MbeObjID.MbePinSMD:
-					AddTerminal(terminals, obj.GetPos(0), layerBit);
+					AddTerminal(terminals, obj.GetPos(0), layerBit, TerminalReach(obj, obj.GetPos(0)));
 					break;
 				case MbeObjID.MbeLine:
-					AddTerminal(terminals, obj.GetPos(0), layerBit);
-					AddTerminal(terminals, obj.GetPos(1), layerBit);
+					AddTerminal(terminals, obj.GetPos(0), layerBit, TerminalReach(obj, obj.GetPos(0)));
+					AddTerminal(terminals, obj.GetPos(1), layerBit, TerminalReach(obj, obj.GetPos(1)));
 					break;
 				case MbeObjID.MbeArc:
-					AddTerminal(terminals, obj.GetPos(1), layerBit);
-					AddTerminal(terminals, obj.GetPos(2), layerBit);
+					AddTerminal(terminals, obj.GetPos(1), layerBit, TerminalReach(obj, obj.GetPos(1)));
+					AddTerminal(terminals, obj.GetPos(2), layerBit, TerminalReach(obj, obj.GetPos(2)));
 					break;
 			}
+		}
+
+		/// <summary>
+		/// 接続点から、接続点を持つ銅箔の縁までの最大の距離を返す
+		/// </summary>
+		/// <param name="obj">固定の銅箔の図面要素</param>
+		/// <param name="pt">接続点の座標</param>
+		/// <returns>パッドは接続点から最も遠い縁までの距離、線と円弧は線幅の半分を返す</returns>
+		private static int TerminalReach(MbeObj obj, Point pt)
+		{
+			LinkedList<MbeGapChkObj> chkList = new LinkedList<MbeGapChkObj>();
+			obj.GenerateGapChkData(chkList, -1);
+			bool isWire = (obj.Id() == MbeObjID.MbeLine || obj.Id() == MbeObjID.MbeArc);
+			double reach = 0;
+			foreach (AutoRouteShape shape in ConvertShapes(chkList, -1)) {
+				double d;
+				if (shape.kind == AutoRouteShapeKind.Segment) {
+					d = shape.width / 2.0;
+					if (!isWire) {
+						d += Math.Max(AutoRouteGeom.Dist(pt, shape.p0), AutoRouteGeom.Dist(pt, shape.p1));
+					}
+				} else {
+					d = Math.Max(Math.Max(AutoRouteGeom.Dist(pt, new Point(shape.rc.L, shape.rc.B)), AutoRouteGeom.Dist(pt, new Point(shape.rc.R, shape.rc.B))),
+								 Math.Max(AutoRouteGeom.Dist(pt, new Point(shape.rc.L, shape.rc.T)), AutoRouteGeom.Dist(pt, new Point(shape.rc.R, shape.rc.T))));
+				}
+				reach = Math.Max(reach, d);
+			}
+			return (int)Math.Ceiling(reach);
 		}
 
 		/// <summary>
@@ -521,19 +549,21 @@ namespace mbe
 		/// <param name="terminals">接続点を追加するリスト</param>
 		/// <param name="pt">接続点の座標</param>
 		/// <param name="layerMask">接続できる配線層のビット</param>
+		/// <param name="reach">接続点から、接続点を持つ銅箔の縁までの最大の距離</param>
 		/// <remarks>
-		/// 同じ座標の接続点があるときは、接続できる配線層をまとめる
+		/// 同じ座標の接続点があるときは、接続できる配線層と銅箔の縁までの距離をまとめる
 		/// </remarks>
-		private static void AddTerminal(List<AutoRouteTerminal> terminals, Point pt, int layerMask)
+		private static void AddTerminal(List<AutoRouteTerminal> terminals, Point pt, int layerMask, int reach)
 		{
 			if (layerMask == 0) return;
 			foreach (AutoRouteTerminal term in terminals) {
 				if (term.pt == pt) {
 					term.layerMask |= layerMask;
+					term.reach = Math.Max(term.reach, reach);
 					return;
 				}
 			}
-			terminals.Add(new AutoRouteTerminal(pt, layerMask));
+			terminals.Add(new AutoRouteTerminal(pt, layerMask, reach));
 		}
 
 		/// <summary>
