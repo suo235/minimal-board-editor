@@ -225,9 +225,9 @@ namespace mbe
 			searchStamp = 0;
 			heap = new AutoRouteHeap();
 			goalList = new List<GoalCandidate>();
-			targetMap = new Dictionary<int, TargetInfo>();
+			targetMap = new Dictionary<int, List<TargetInfo>>();
 			targetPoints = new List<Point>();
-			sourceEscape = new Dictionary<int, Point>();
+			sourceEscape = new Dictionary<int, EscapeRoute>();
 		}
 
 		/// <summary>
@@ -534,14 +534,28 @@ namespace mbe
 		}
 
 		/// <summary>
+		/// 接続点と格子点を結ぶ引き出し線
+		/// </summary>
+		/// <remarks>
+		/// 引き出し線は、水平、垂直、45度の1本の線分か、1回だけ曲がる2本の線分
+		/// </remarks>
+		private struct EscapeRoute
+		{
+			public bool used;		//接続点が格子点の上になく、引き出し線が必要なときtrue
+			public Point terminal;
+			public bool hasBend;
+			public Point bend;
+			public int dir;			//格子点に入る線分の、接続点の側から格子点へ向かう方向
+		}
+
+		/// <summary>
 		/// 探索の目的地の情報
 		/// </summary>
 		private struct TargetInfo
 		{
 			public int island;
-			public Point terminal;
 			public double extra;
-			public bool escape;
+			public EscapeRoute escape;
 		}
 
 		/// <summary>
@@ -582,28 +596,21 @@ namespace mbe
 				if (connected[i]) continue;
 				foreach (AutoRouteTerminal term in islands[i]) {
 					targetPoints.Add(term.pt);
-					ForEachEntry(term, delegate(int nodeLayer, double cost, bool escape) {
-						TargetInfo info;
-						if (targetMap.TryGetValue(nodeLayer, out info) && info.extra <= cost) return;
-						info.island = i;
-						info.terminal = term.pt;
-						info.extra = cost;
-						info.escape = escape;
-						targetMap[nodeLayer] = info;
+					ForEachEntry(term, delegate(int nodeLayer, double cost, EscapeRoute escape) {
+						AddTarget(nodeLayer, i, cost, escape);
 					});
 				}
 			}
 			if (targetMap.Count == 0) return false;
 
 			foreach (int nodeLayer in treeNodes) {
-				PushSource(nodeLayer, 0, false, new Point());
+				PushSource(nodeLayer, 0, new EscapeRoute());
 			}
 			for (int i = 0; i < islands.Count; i++) {
 				if (!connected[i]) continue;
 				foreach (AutoRouteTerminal term in islands[i]) {
-					Point termPt = term.pt;
-					ForEachEntry(term, delegate(int nodeLayer, double cost, bool escape) {
-						PushSource(nodeLayer, cost, escape, termPt);
+					ForEachEntry(term, delegate(int nodeLayer, double cost, EscapeRoute escape) {
+						PushSource(nodeLayer, cost, escape);
 					});
 				}
 			}
@@ -624,13 +631,21 @@ namespace mbe
 				int node = nodeLayer / LAYER_COUNT;
 				int layer = nodeLayer % LAYER_COUNT;
 
-				TargetInfo target;
-				if (targetMap.TryGetValue(nodeLayer, out target)) {
-					GoalCandidate goal;
-					goal.state = state;
-					goal.target = target;
-					goalList.Add(goal);
-					heap.Push(-goalList.Count, g + target.extra, 0);
+				List<TargetInfo> targets;
+				if (targetMap.TryGetValue(nodeLayer, out targets)) {
+					foreach (TargetInfo target in targets) {
+						int targetTurn = 0;
+						if (dir != DIR_NONE && target.escape.used) {
+							//格子点から接続点へ向かう引き出し線が、到達した向きから鋭く曲がらないようにする
+							targetTurn = TurnCount(dir, (target.escape.dir + 4) % 8);
+							if (targetTurn > 2) continue;
+						}
+						GoalCandidate goal;
+						goal.state = state;
+						goal.target = target;
+						goalList.Add(goal);
+						heap.Push(-goalList.Count, g + target.extra + bendCost * targetTurn, 0);
+					}
 				}
 
 				int ix = node % nx;
@@ -639,8 +654,7 @@ namespace mbe
 					if (!allow45 && (nd % 2) != 0) continue;
 					int turn = 0;
 					if (dir != DIR_NONE) {
-						turn = Math.Abs(nd - dir);
-						if (turn > 4) turn = 8 - turn;
+						turn = TurnCount(dir, nd);
 						if (turn > 2) continue;
 					}
 					int jx = ix + dirX[nd];
@@ -663,9 +677,9 @@ namespace mbe
 		/// 接続点から格子点へ入るときの処理
 		/// </summary>
 		/// <param name="nodeLayer">格子点と配線層の番号</param>
-		/// <param name="cost">接続点から格子点までの長さ</param>
-		/// <param name="escape">接続点から格子点まで引き出し線が必要なときtrue</param>
-		private delegate void EntryHandler(int nodeLayer, double cost, bool escape);
+		/// <param name="cost">接続点から格子点までの引き出し線のコスト</param>
+		/// <param name="escape">接続点から格子点までの引き出し線</param>
+		private delegate void EntryHandler(int nodeLayer, double cost, EscapeRoute escape);
 
 		/// <summary>
 		/// 接続点から入ることのできる格子点ごとの処理
@@ -686,7 +700,7 @@ namespace mbe
 					long ix = fx / pitchX - ixMin;
 					long iy = fy / pitchY - iyMin;
 					if (ix >= 0 && ix < nx && iy >= 0 && iy < ny) {
-						handler(((int)iy * nx + (int)ix) * LAYER_COUNT + layer, 0, false);
+						handler(((int)iy * nx + (int)ix) * LAYER_COUNT + layer, 0, new EscapeRoute());
 					}
 					continue;
 				}
@@ -697,30 +711,171 @@ namespace mbe
 					for (long ix = cx - 1; ix <= cx + 2; ix++) {
 						if (ix < 0 || ix >= nx) continue;
 						int node = (int)iy * nx + (int)ix;
-						Point nodePt = NodePoint(node);
-						if (!obstacles.IsClear(term.pt, nodePt, currentNet.width, bit, currentNet.id, clearance, currentSourceMask, false, currentScope)) continue;
-						handler(node * LAYER_COUNT + layer, AutoRouteGeom.Dist(term.pt, nodePt), true);
+						ForEachEscape(term.pt, NodePoint(node), bit, node * LAYER_COUNT + layer, handler);
 					}
 				}
 			}
 		}
 
 		/// <summary>
+		/// 接続点から格子点へ引ける引き出し線ごとの処理
+		/// </summary>
+		/// <param name="terminal">接続点の座標</param>
+		/// <param name="nodePt">格子点の座標</param>
+		/// <param name="bit">配線層のビット</param>
+		/// <param name="nodeLayer">格子点と配線層の番号</param>
+		/// <param name="handler">引き出し線ごとに呼び出す処理</param>
+		/// <remarks>
+		/// 引き出し線は水平、垂直、45度(45度の配線を使うとき)の線分だけで作る。
+		/// 1本の線分で結べないときは、45度(45度の配線を使わないときは90度)曲がる2本の線分で結ぶ
+		/// </remarks>
+		private void ForEachEscape(Point terminal, Point nodePt, int bit, int nodeLayer, EntryHandler handler)
+		{
+			long dx = (long)nodePt.X - terminal.X;
+			long dy = (long)nodePt.Y - terminal.Y;
+			long adx = Math.Abs(dx);
+			long ady = Math.Abs(dy);
+			EscapeRoute escape = new EscapeRoute();
+			escape.used = true;
+			escape.terminal = terminal;
+			if (dx == 0 || dy == 0 || (allow45 && adx == ady)) {
+				if (!IsEscapeClear(terminal, nodePt, bit)) return;
+				escape.dir = DirOf(terminal, nodePt);
+				handler(nodeLayer, AutoRouteGeom.Dist(terminal, nodePt), escape);
+				return;
+			}
+
+			Point[] bends;
+			if (allow45) {
+				long m = Math.Min(adx, ady);
+				int sx = Math.Sign(dx);
+				int sy = Math.Sign(dy);
+				Point diagonalFirst = new Point((int)(terminal.X + sx * m), (int)(terminal.Y + sy * m));
+				Point straightFirst;
+				if (adx > ady) {
+					straightFirst = new Point((int)(nodePt.X - sx * m), terminal.Y);
+				} else {
+					straightFirst = new Point(terminal.X, (int)(nodePt.Y - sy * m));
+				}
+				bends = new Point[] { diagonalFirst, straightFirst };
+			} else {
+				bends = new Point[] { new Point(nodePt.X, terminal.Y), new Point(terminal.X, nodePt.Y) };
+			}
+			foreach (Point bend in bends) {
+				if (!IsEscapeClear(terminal, bend, bit) || !IsEscapeClear(bend, nodePt, bit)) continue;
+				int firstDir = DirOf(terminal, bend);
+				escape.hasBend = true;
+				escape.bend = bend;
+				escape.dir = DirOf(bend, nodePt);
+				double cost = AutoRouteGeom.Dist(terminal, bend) + AutoRouteGeom.Dist(bend, nodePt) + bendCost * TurnCount(firstDir, escape.dir);
+				handler(nodeLayer, cost, escape);
+			}
+		}
+
+		/// <summary>
+		/// 引き出し線の線分を引けるかどうかを返す
+		/// </summary>
+		/// <param name="a">線分の端点</param>
+		/// <param name="b">線分の端点</param>
+		/// <param name="bit">配線層のビット</param>
+		/// <returns>間隔を確保して線分を引けるときtrueを返す</returns>
+		private bool IsEscapeClear(Point a, Point b, int bit)
+		{
+			return obstacles.IsClear(a, b, currentNet.width, bit, currentNet.id, clearance, currentSourceMask, false, currentScope);
+		}
+
+		/// <summary>
+		/// 線分の方向を返す
+		/// </summary>
+		/// <param name="a">線分の始点</param>
+		/// <param name="b">線分の終点</param>
+		/// <returns>aからbへ向かう方向の番号(dirX、dirYの添字)を返す</returns>
+		/// <remarks>
+		/// 水平、垂直、斜めのいずれかの線分であること
+		/// </remarks>
+		private static int DirOf(Point a, Point b)
+		{
+			int sx = Math.Sign(b.X - a.X);
+			int sy = Math.Sign(b.Y - a.Y);
+			for (int d = 0; d < 8; d++) {
+				if (dirX[d] == sx && dirY[d] == sy) return d;
+			}
+			return DIR_NONE;
+		}
+
+		/// <summary>
+		/// 2つの方向の間の曲がりの大きさを返す
+		/// </summary>
+		/// <param name="from">曲がる前の方向</param>
+		/// <param name="to">曲がった後の方向</param>
+		/// <returns>曲がる角度を45度単位で表した0から4までの値を返す</returns>
+		private static int TurnCount(int from, int to)
+		{
+			int turn = Math.Abs(to - from);
+			if (turn > 4) turn = 8 - turn;
+			return turn;
+		}
+
+		/// <summary>
+		/// 探索の目的地の追加
+		/// </summary>
+		/// <param name="nodeLayer">格子点と配線層の番号</param>
+		/// <param name="island">接続点の島の番号</param>
+		/// <param name="cost">格子点から接続点までの引き出し線のコスト</param>
+		/// <param name="escape">格子点から接続点までの引き出し線</param>
+		/// <remarks>
+		/// 1つの格子点に、格子点から出る方向の異なる引き出し線をそれぞれ登録する
+		/// </remarks>
+		private void AddTarget(int nodeLayer, int island, double cost, EscapeRoute escape)
+		{
+			TargetInfo info;
+			info.island = island;
+			info.extra = cost;
+			info.escape = escape;
+			List<TargetInfo> targets;
+			if (!targetMap.TryGetValue(nodeLayer, out targets)) {
+				targets = new List<TargetInfo>();
+				targetMap[nodeLayer] = targets;
+			}
+			int dir = EntryDir(escape);
+			for (int i = 0; i < targets.Count; i++) {
+				if (EntryDir(targets[i].escape) != dir) continue;
+				if (targets[i].extra > cost) {
+					targets[i] = info;
+				}
+				return;
+			}
+			targets.Add(info);
+		}
+
+		/// <summary>
+		/// 引き出し線が格子点に入る方向を返す
+		/// </summary>
+		/// <param name="escape">引き出し線</param>
+		/// <returns>引き出し線が格子点に入る方向を返す。引き出し線がないときはDIR_NONEを返す</returns>
+		private static int EntryDir(EscapeRoute escape)
+		{
+			return escape.used ? escape.dir : DIR_NONE;
+		}
+
+		/// <summary>
 		/// 探索の始点の追加
 		/// </summary>
 		/// <param name="nodeLayer">格子点と配線層の番号</param>
-		/// <param name="cost">始点までの長さ</param>
-		/// <param name="escape">接続点から引き出し線を引くときtrue</param>
-		/// <param name="terminal">引き出し線を引く接続点</param>
-		private void PushSource(int nodeLayer, double cost, bool escape, Point terminal)
+		/// <param name="cost">始点までのコスト</param>
+		/// <param name="escape">接続点から格子点までの引き出し線</param>
+		/// <remarks>
+		/// 引き出し線があるときは、引き出し線が格子点に入る方向から探索を始める
+		/// </remarks>
+		private void PushSource(int nodeLayer, double cost, EscapeRoute escape)
 		{
-			int state = nodeLayer * DIR_COUNT + DIR_NONE;
+			int state = nodeLayer * DIR_COUNT + EntryDir(escape);
 			if (gStamp[state] == searchStamp && gScore[state] <= cost) return;
 			gStamp[state] = searchStamp;
 			gScore[state] = cost;
 			parent[state] = -1;
-			if (escape) {
-				sourceEscape[state] = terminal;
+			if (escape.used) {
+				sourceEscape[state] = escape;
 			} else {
 				sourceEscape.Remove(state);
 			}
@@ -823,18 +978,25 @@ namespace mbe
 			states.Reverse();
 
 			List<PathVertex> path = new List<PathVertex>();
-			Point escapeFrom;
+			EscapeRoute sourceRoute;
 			int firstNodeLayer = states[0] / DIR_COUNT;
-			if (sourceEscape.TryGetValue(states[0], out escapeFrom)) {
-				path.Add(new PathVertex(escapeFrom, firstNodeLayer % LAYER_COUNT, -1));
+			if (sourceEscape.TryGetValue(states[0], out sourceRoute)) {
+				path.Add(new PathVertex(sourceRoute.terminal, firstNodeLayer % LAYER_COUNT, -1));
+				if (sourceRoute.hasBend) {
+					path.Add(new PathVertex(sourceRoute.bend, firstNodeLayer % LAYER_COUNT, -1));
+				}
 			}
 			foreach (int s in states) {
 				int nodeLayer = s / DIR_COUNT;
 				path.Add(new PathVertex(NodePoint(nodeLayer / LAYER_COUNT), nodeLayer % LAYER_COUNT, nodeLayer));
 			}
-			if (goal.target.escape) {
-				int lastNodeLayer = states[states.Count - 1] / DIR_COUNT;
-				path.Add(new PathVertex(goal.target.terminal, lastNodeLayer % LAYER_COUNT, -1));
+			EscapeRoute targetRoute = goal.target.escape;
+			if (targetRoute.used) {
+				int lastLayer = (states[states.Count - 1] / DIR_COUNT) % LAYER_COUNT;
+				if (targetRoute.hasBend) {
+					path.Add(new PathVertex(targetRoute.bend, lastLayer, -1));
+				}
+				path.Add(new PathVertex(targetRoute.terminal, lastLayer, -1));
 			}
 			return path;
 		}
@@ -1014,9 +1176,9 @@ namespace mbe
 		private int searchStamp;
 		private AutoRouteHeap heap;
 		private List<GoalCandidate> goalList;
-		private Dictionary<int, TargetInfo> targetMap;
+		private Dictionary<int, List<TargetInfo>> targetMap;
 		private List<Point> targetPoints;
-		private Dictionary<int, Point> sourceEscape;
+		private Dictionary<int, EscapeRoute> sourceEscape;
 		private AutoRouteNet currentNet;
 		private int currentSourceMask;
 		private AutoRouteConnectionScope currentScope;
